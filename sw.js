@@ -1,6 +1,6 @@
 /* Panel Forestal: guarda la app en el teléfono y la actualiza cuando se sube una versión nueva.
    Para publicar una versión nueva, cambiá VERSION (por ejemplo 4.21.0-2) y subí la carpeta otra vez. */
-const VERSION = '4.21.0-1';
+const VERSION = '4.22.0-1';
 const CACHE = 'panel-forestal-' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest',

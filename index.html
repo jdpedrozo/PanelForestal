@@ -3225,6 +3225,67 @@
         .ra-podio { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #EEF1F4; font-size: 12.8px; flex-wrap: wrap; }
         @media (max-width: 1100px) { .ra-kp { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .ra-podios { grid-template-columns: 1fr; } }
     </style>
+<style>
+/* ===================== v4.22.0 — Unidades ===================== */
+.un-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.x-chip.rj{background:#FEF3F2;color:#B42318;border:1px solid #FECDCA}
+.x-chip.az{background:#EFF4FF;color:#1D4ED8}
+.un-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.un-tabla td,.un-tabla th{padding:7px 10px!important;font-size:12.8px!important;vertical-align:middle}
+.un-tabla td.num,.un-tabla th.num{text-align:right;font-variant-numeric:tabular-nums}
+.un-tabla tbody tr.un-fila{cursor:pointer}
+.un-tabla tbody tr.un-fila:hover td{background:#F8FAFB}
+.un-tabla th.un-th{cursor:pointer}
+.un-tabla th.un-th.on{box-shadow:inset 0 -2px 0 #0F766E!important;color:#0B5F59!important}
+.un-mat{font-weight:700;color:#14181F;letter-spacing:.2px}
+.un-sub{font-size:11px;color:#7B8794}
+.un-prox{min-width:180px}
+.un-barra{height:7px;background:#EEF1F4;border-radius:99px;overflow:hidden;margin:3px 0 2px}
+.un-barra>i{display:block;height:100%;border-radius:99px;background:#0F766E}
+.un-barra.am>i{background:#F79009}.un-barra.rj>i{background:#D92D20}
+.un-prox .t{display:flex;justify-content:space-between;gap:8px;font-size:11.3px;color:#4B5563}
+.un-prox .t b{color:#14181F}
+.un-aviso{display:flex;gap:10px;align-items:flex-start;background:#FFFAEB;border:1px solid #FEDF89;color:#93370D;border-radius:10px;padding:9px 14px;font-size:12.8px;margin-top:12px}
+.un-aviso b{color:#7A2E0E}
+.un-aviso.az{background:#EFF8FF;border-color:#B2DDFF;color:#175CD3}
+.un-aviso.az b{color:#1849A9}
+.un-aviso .un-acc-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.un-aviso input{padding:5px 8px;font-size:12.5px;width:110px}
+.un-sec{padding:14px 16px}
+.un-hist{width:100%;border-collapse:collapse;margin-top:10px}
+.un-hist td,.un-hist th{border-bottom:1px solid #EEF1F4;padding:7px 6px;font-size:12.5px;text-align:left;vertical-align:middle}
+.un-hist th{font-size:11px;color:#7B8794;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.un-hist td.num,.un-hist th.num{text-align:right;font-variant-numeric:tabular-nums}
+.un-big{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.un-big div span{display:block;font-size:11.5px;color:#7B8794}
+.un-big div b{font-size:22px;color:#14181F;font-variant-numeric:tabular-nums}
+.un-acc{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.un-btn-p{background:#0F766E!important;color:#fff!important;border-color:#0F766E!important}
+.un-btn-rojo{background:#fff!important;color:#B42318!important;border-color:#FECDCA!important}
+.un-mini{background:#F8FAFB;border:1px solid #DDE3E8;border-radius:10px;padding:10px 12px;margin-top:10px}
+.un-chart{height:220px;display:flex;align-items:flex-end;gap:8px;padding:10px 6px 0;border-bottom:1px solid #DDE3E8}
+.un-chart .g{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.un-chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.un-chart .c i{display:block;width:100%;background:#0F766E;border-radius:4px 4px 0 0;min-height:1px}
+.un-chart .c i.s{background:#9ED3CC}
+.un-chart .c em{font-style:normal;font-size:10px;color:#4B5563;margin-bottom:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.un-ejes{display:flex;gap:8px;padding:4px 6px 0}.un-ejes span{flex:1;text-align:center;font-size:11px;color:#7B8794}
+.un-ley{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#4B5563;margin-top:8px}.un-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.un-vacio{padding:28px;text-align:center;color:#7B8794}
+.un-cards{display:none}
+.un-tabla-top input[type=number]{width:90px}
+@media (max-width:900px){
+ .un-grid{grid-template-columns:1fr}
+ .un-grid>.un-sec:nth-child(2){order:-1}
+ .un-tabla-wrap{display:none}
+ .un-cards{display:block;padding:2px 12px 12px}
+ .un-card{border:1px solid #DDE3E8;border-radius:12px;padding:11px 12px;margin-top:9px;background:#fff;cursor:pointer}
+ .un-card .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .un-chart .c em{display:none}
+ .un-anual-wrap{overflow-x:auto}
+}
+</style>
+
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3267,6 +3328,7 @@
 <button class="side-nav-item" id="navBuscarViaje" onclick="mostrarPantalla('buscarViaje')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>Buscar Viaje</button>
 <button class="side-nav-item" id="navMontes" onclick="mostrarPantalla('montes')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>Montes y jornales</button>
 <button class="side-nav-item" id="navChoferes" onclick="mostrarPantalla('choferes')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path><path d="M18 8l2 2 3-3"></path></svg></span>Choferes</button>
+<button class="side-nav-item" id="navUnidades" onclick="mostrarPantalla('unidades')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1"></rect><path d="M14 9h4l3 3.5V16h-7z"></path><circle cx="5.5" cy="17.5" r="2"></circle><circle cx="17.5" cy="17.5" r="2"></circle></svg></span>Unidades</button>
 <button class="side-nav-item" id="navRevisionDatos" onclick="mostrarPantalla('revisionDatos')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>Revisión de datos</button>
 </div>
 <div class="nav-group">
@@ -3300,7 +3362,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.21.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.22.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -4532,6 +4594,19 @@
 </div>
 </div>
 <div class="modal" id="chofUnirModal"><div class="modal-content" id="chofUnirBody" style="max-width:640px;"></div></div>
+<!-- ===================== v4.22.0: UNIDADES (camiones, km y services) ===================== -->
+<div class="modal screen-mode" id="unidadesModal">
+<div class="modal-content x-wide">
+<span class="close" onclick="cerrarModal('unidadesModal')">×</span>
+<div class="x-top">
+<div><h2><svg class="svg-ic" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1"></rect><path d="M14 9h4l3 3.5V16h-7z"></path><circle cx="5.5" cy="17.5" r="2"></circle><circle cx="17.5" cy="17.5" r="2"></circle></svg> <span id="unTitulo">Unidades</span></h2>
+<p class="x-sub" id="unSub"></p></div>
+<div class="x-acciones" id="unAcciones"></div>
+</div>
+<div id="unCuerpo"></div>
+</div>
+</div>
+
 <!-- ===================== v4.14.0: RESUMEN ANUAL ===================== -->
 <div class="modal screen-mode" id="resumenAnualModal">
 <div class="modal-content x-wide">
@@ -14528,6 +14603,397 @@ ${inaTile('Asignaciones promedio del año', inaNf(pa) + ' %', `semis ${inaNf(A.a
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') revisar(); });
   }).catch(function (e) { console.log('Sin modo app:', e && e.message); });
 })();
+
+</script>
+<script>
+
+        /* =====================================================================
+           v4.22.0 — UNIDADES
+           Ficha de cada camión (actuales y futuros), km actuales, próximo service y resumen anual.
+           Los km salen de la última lectura del odómetro (o service con km) + los km de los viajes
+           de la planilla cargada posteriores a esa fecha, por matrícula. Se guarda en
+           panelForestal_unidades (entra en el respaldo).
+           ===================================================================== */
+        const UN_KEY = 'panelForestal_unidades';
+        const UN_MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const UN_ESTADOS = { activa: ['Activa', 'ok'], taller: ['En taller', 'pe'], futura: ['Próxima a llegar', 'az'], baja: ['De baja', 'gr'] };
+        let unVista = 'lista', unSelId = null, unForm = null, unMov = null, unAnio = null, unCache = null, unOrden = { k: 'mat', asc: true };
+        const unNorm = m => String(m == null ? '' : m).toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const unValida = m => /^[A-Z]{2,4}\d{3,5}$/.test(m);
+        const unHoyIso = () => { const h = new Date(); return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`; };
+        const unFechaCorta = iso => iso ? iso.split('-').reverse().join('/') : '—';
+        const unNum = v => { const n = Number(String(v == null ? '' : v).replace(/\./g, '').replace(',', '.').trim()); return isFinite(n) && n > 0 ? Math.round(n) : 0; };
+        const unId = () => 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const unPuedeEditar = () => typeof usrPuedeEditar !== 'function' || usrPuedeEditar();
+
+        function unLeer() {
+            try { const d = JSON.parse(localStorage.getItem(UN_KEY) || '{}'); return { lista: Array.isArray(d.lista) ? d.lista : [], aviso: Number(d.aviso) > 0 ? Number(d.aviso) : 3000 }; }
+            catch (e) { return { lista: [], aviso: 3000 }; }
+        }
+        function unGuardar(d) {
+            if (!unPuedeEditar()) { mostrarAviso('Tu usuario es de solo lectura: el cambio no se guardó.', 'error'); return false; }
+            try { const t = JSON.stringify(d); localStorage.setItem(UN_KEY, t); return localStorage.getItem(UN_KEY) === t; }
+            catch (e) { showError('No se pudo guardar en este dispositivo (¿espacio lleno?).'); return false; }
+        }
+        function unBuscar(d, id) { return d.lista.find(u => u.id === id) || null; }
+
+        // Viajes de la planilla cargada, agrupados por matrícula.
+        function unViajes() {
+            if (typeof workbookData === 'undefined' || !workbookData || typeof xRegistrosLibro !== 'function') return null;
+            if (unCache && unCache.wb === workbookData) return unCache;
+            const por = {}, tipos = {}, chof = {}, anios = new Set();
+            xRegistrosLibro().forEach(r => {
+                let m = ''; try { m = unNorm(matriculaLimpiaDeRegistro(r)); } catch (e) { m = unNorm(r.matricula); }
+                if (!unValida(m)) return;
+                const f = r.fechaDescarga instanceof Date && !isNaN(r.fechaDescarga.getTime()) ? r.fechaDescarga : null;
+                if (f) anios.add(f.getFullYear());
+                (por[m] = por[m] || []).push({ f, km: Number(r.km) || 0, lt: Number(r.litros) || 0, ch: String(r.chofer || '').trim() });
+                const t = tipos[m] = tipos[m] || { S: 0, T: 0 }; t[r.esTritren ? 'T' : 'S']++;
+                if (r.chofer) { const c = chof[m] = chof[m] || {}; c[r.chofer] = (c[r.chofer] || 0) + 1; }
+            });
+            unCache = { wb: workbookData, por, tipos, chof, anios: [...anios].sort() };
+            return unCache;
+        }
+        function unChoferPlanilla(mat) {
+            const V = unViajes(), c = V && V.chof[unNorm(mat)]; if (!c) return '';
+            return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || '';
+        }
+        // Estado de km y service de una unidad.
+        function unCalc(u) {
+            const V = unViajes(), vs = (V && V.por[unNorm(u.mat)]) || [];
+            let base = null;
+            (u.movs || []).forEach(mv => { if (mv.km > 0 && mv.fecha && (!base || mv.fecha > base.fecha || (mv.fecha === base.fecha && mv.km > base.km))) base = mv; });
+            let kmPost = 0, nPost = 0;
+            if (base) { const lim = new Date(base.fecha + 'T23:59:59').getTime(); vs.forEach(v => { if (v.f && v.f.getTime() > lim) { kmPost += v.km; nPost++; } }); }
+            const kmAct = base ? base.km + kmPost : null;
+            let ult = null; (u.movs || []).forEach(mv => { if (mv.tipo === 'service' && mv.km > 0 && (!ult || mv.km > ult.km)) ult = mv; });
+            const ultKm = ult ? ult.km : (Number(u.ultServKm) || null);
+            const iv = Number(u.intervalo) || 0;
+            const prox = ultKm && iv ? ultKm + iv : null;
+            const falta = prox != null && kmAct != null ? prox - kmAct : null;
+            return { vs, base, kmPost, nPost, kmAct, ult, ultKm, iv, prox, falta };
+        }
+        function unKmAnio(c, anio) { let k = 0; c.vs.forEach(v => { if (v.f && v.f.getFullYear() === anio) k += v.km; }); return k; }
+        function unAnioDef() { const V = unViajes(); return unAnio || (V && V.anios.length ? V.anios[V.anios.length - 1] : new Date().getFullYear()); }
+
+        function unBarra(u, c, aviso) {
+            if (u.estado === 'futura') return '<span class="x-mut">Empieza a contar cuando llegue</span>';
+            if (u.estado === 'baja') return '<span class="x-mut">—</span>';
+            if (!c.base) return '<span class="x-chip pe">Falta la lectura del odómetro</span>';
+            if (!c.iv) return '<span class="x-chip gr">Falta cada cuántos km</span>';
+            if (!c.ultKm) return '<span class="x-chip gr">Falta el último service</span>';
+            const cls = c.falta < 0 ? 'rj' : (c.falta < aviso ? 'am' : '');
+            const pct = Math.min(100, Math.max(3, Math.round((c.kmAct - c.ultKm) / c.iv * 100)));
+            const txt = c.falta < 0 ? `<b>vencido hace ${xNf(-c.falta)} km</b>` : `faltan <b>${xNf(c.falta)} km</b>`;
+            return `<div class="un-prox"><div class="t"><span>${txt}</span><span>a los ${xNf(c.prox)}</span></div><div class="un-barra ${cls}"><i style="width:${pct}%"></i></div></div>`;
+        }
+        const unChipEstado = e => { const x = UN_ESTADOS[e] || UN_ESTADOS.activa; return `<span class="x-chip ${x[1]}">${x[0]}</span>`; };
+        const unTipoTxt = t => t === 'T' ? 'Tritren' : 'Semirremolque';
+
+        function abrirModalUnidades() {
+            document.getElementById('unidadesModal').style.display = 'block';
+            if (unVista === 'ficha' && !unBuscar(unLeer(), unSelId)) unVista = 'lista';
+            unRender();
+        }
+        function unIr(vista, id) {
+            unVista = vista; unSelId = id || null; unForm = null; unMov = null;
+            if (vista === 'alta') { unVista = 'ficha'; unSelId = null; unForm = 'alta'; }
+            unRender();
+            const m = document.getElementById('unidadesModal'); if (m) m.scrollTop = 0;
+            window.scrollTo(0, 0);
+        }
+        function unRender() {
+            if (unVista === 'anual') return unRenderAnual();
+            if (unVista === 'ficha') return unRenderFicha();
+            return unRenderLista();
+        }
+
+        // ---------- LISTA ----------
+        function unRenderLista() {
+            const d = unLeer(), V = unViajes(), anio = unAnioDef(), ed = unPuedeEditar();
+            document.getElementById('unTitulo').textContent = 'Unidades';
+            document.getElementById('unSub').textContent = 'Camiones de la flota, actuales y futuros. Los km se suman solos con la planilla cargada (km de cada viaje, por matrícula) a partir de la última lectura del odómetro.';
+            document.getElementById('unAcciones').innerHTML = `<div class="nav-tabs un-tabs"><button type="button" class="tab-button active">Lista</button><button type="button" class="tab-button" onclick="unIr('anual')">Resumen anual</button></div>${typeof usrPuedeExportar !== 'function' || usrPuedeExportar() ? '<button type="button" class="btn-export" onclick="unExportar()">⬇ Exportar Excel</button>' : ''}`;
+            const prev = { q: (document.getElementById('unBuscar') || {}).value || '', t: (document.getElementById('unFiltroTipo') || {}).value || '', e: (document.getElementById('unFiltroEstado') || {}).value || 'flota' };
+            const calc = d.lista.map(u => ({ u, c: unCalc(u) }));
+            const flota = calc.filter(x => x.u.estado === 'activa' || x.u.estado === 'taller');
+            const venc = flota.filter(x => x.c.falta != null && x.c.falta < 0), cerca = flota.filter(x => x.c.falta != null && x.c.falta >= 0 && x.c.falta < d.aviso);
+            const sinBase = flota.filter(x => !x.c.base);
+            let h = `<div class="x-card kp-strip"><div><span>Unidades en la flota</span><b>${flota.length}</b></div><div><span>Semirremolques</span><b>${flota.filter(x => x.u.tipo !== 'T').length}</b></div><div><span>Tritrenes</span><b>${flota.filter(x => x.u.tipo === 'T').length}</b></div><div><span>Km en ${anio} (planilla)</span><b>${xNf(flota.reduce((s, x) => s + unKmAnio(x.c, anio), 0))}</b></div><div><span>Service en menos de ${xNf(d.aviso)} km</span><b style="color:#B54708">${cerca.length}</b></div><div><span>Service vencido</span><b style="color:#B42318">${venc.length}</b></div></div>`;
+            if (venc.length || cerca.length) h += `<div class="un-aviso">⚠ <span>${venc.length ? `<b>${venc.map(x => xEsc(x.u.mat)).join(', ')}</b> ${venc.length === 1 ? 'ya pasó' : 'ya pasaron'} el km del service.` : ''}${venc.length && cerca.length ? ' · ' : ''}${cerca.length ? `<b>${cerca.map(x => xEsc(x.u.mat)).join(', ')}</b> ${cerca.length === 1 ? 'llega' : 'llegan'} al service en menos de ${xNf(d.aviso)} km.` : ''}</span></div>`;
+            if (sinBase.length) h += `<div class="un-aviso az">ℹ <span><b>${sinBase.length === 1 ? '1 unidad' : sinBase.length + ' unidades'}</b> todavía no ${sinBase.length === 1 ? 'tiene' : 'tienen'} los km del odómetro (${sinBase.slice(0, 6).map(x => xEsc(x.u.mat)).join(', ')}${sinBase.length > 6 ? '…' : ''}). Cargá una lectura en cada una para empezar a contar los km.</span></div>`;
+            // Matrículas de la planilla que no están cargadas.
+            if (V) {
+                const reg = new Set(d.lista.map(u => unNorm(u.mat)));
+                const nuevas = Object.keys(V.por).filter(m => !reg.has(m)).sort();
+                if (nuevas.length && ed) h += `<div class="un-aviso az">＋ <div><span>En la planilla hay <b>${nuevas.length}</b> ${nuevas.length === 1 ? 'matrícula que no está' : 'matrículas que no están'} en Unidades: ${nuevas.slice(0, 14).map(xEsc).join(', ')}${nuevas.length > 14 ? '…' : ''}.</span>
+<div class="un-acc-in"><label style="font-size:12px;">Service cada <input id="unIvMasivo" inputmode="numeric" placeholder="Ej: 30000"> km</label><button type="button" class="btn-export un-btn-p" onclick="unAgregarDePlanilla()">Agregarlas</button><span class="x-mut">El tipo y el chofer habitual se toman de la planilla. Después completás modelo y odómetro.</span></div></div></div>`;
+            } else h += `<div class="un-aviso az">ℹ <span>Cargá la planilla de viajes para que se sumen los km y para agregar las matrículas que aparecen en ella.</span></div>`;
+            h += `<div class="x-card" style="overflow:hidden;margin-top:12px"><div class="x-tabla-top un-tabla-top"><b>Lista de unidades</b><input type="search" id="unBuscar" autocomplete="off" placeholder="Buscar matrícula, modelo o chofer…" oninput="unRenderFilas()" value="${xEsc(prev.q)}"><select id="unFiltroTipo" onchange="unRenderFilas()"><option value="">Todas</option><option value="S"${prev.t === 'S' ? ' selected' : ''}>Semirremolques</option><option value="T"${prev.t === 'T' ? ' selected' : ''}>Tritrenes</option></select><select id="unFiltroEstado" onchange="unRenderFilas()">${[['flota', 'En la flota'], ['activa', 'Activas'], ['taller', 'En taller'], ['futura', 'Próximas a llegar'], ['baja', 'De baja'], ['', 'Todas']].map(([v, t]) => `<option value="${v}"${prev.e === v ? ' selected' : ''}>${t}</option>`).join('')}</select><label class="x-mut" style="display:flex;gap:6px;align-items:center;">Avisar a <input type="number" min="100" step="500" value="${d.aviso}" onchange="unCambiarAviso(this.value)" aria-label="Km de aviso"> km</label>${ed ? '<button type="button" class="btn-export un-btn-p" style="margin-left:auto" onclick="unIr(\'alta\')">+ Alta de unidad</button>' : ''}</div>
+<div class="un-tabla-wrap" style="overflow-x:auto"><table class="modal-table x-tabla un-tabla"><thead><tr><th>Matrícula</th><th>Tipo</th><th>Chofer habitual</th><th class="num">Km actuales</th><th class="num">Km en ${anio}</th><th>Próximo service</th><th>Estado</th><th class="text-right">Acciones</th></tr></thead><tbody id="unFilas"></tbody></table></div><div class="un-cards" id="unCards"></div></div>`;
+            document.getElementById('unCuerpo').innerHTML = h;
+            unRenderFilas();
+        }
+        function unRenderFilas() {
+            const d = unLeer(), anio = unAnioDef(), ed = unPuedeEditar();
+            const q = unNorm(document.getElementById('unBuscar').value), qt = document.getElementById('unBuscar').value.trim().toUpperCase();
+            const ft = document.getElementById('unFiltroTipo').value, fe = document.getElementById('unFiltroEstado').value;
+            const l = d.lista.filter(u => (!ft || (u.tipo === 'T' ? 'T' : 'S') === ft) && (fe === '' || (fe === 'flota' ? u.estado !== 'baja' : u.estado === fe)) &&
+                (!qt || unNorm(u.mat).includes(q) || String(u.modelo || '').toUpperCase().includes(qt) || String(u.chofer || unChoferPlanilla(u.mat)).toUpperCase().includes(qt) || String(u.interno || '').toUpperCase() === qt))
+                .sort((a, b) => (a.tipo === b.tipo ? 0 : (a.tipo === 'T' ? 1 : -1)) || unNorm(a.mat).localeCompare(unNorm(b.mat)));
+            const filas = l.map(u => {
+                const c = unCalc(u), id = xEsc(u.id), ch = u.chofer || unChoferPlanilla(u.mat), kmA = unKmAnio(c, anio);
+                const sub = [u.modelo, u.anio, u.interno ? 'N° ' + u.interno : ''].filter(Boolean).map(xEsc).join(' · ');
+                return { u, c, ch, kmA, sub, id };
+            });
+            document.getElementById('unFilas').innerHTML = filas.length ? filas.map(x => `<tr class="un-fila" onclick="unIr('ficha','${x.id}')"><td><span class="un-mat">${xEsc(x.u.mat)}</span>${x.sub ? `<div class="un-sub">${x.sub}</div>` : ''}</td><td>${unTipoTxt(x.u.tipo)}</td><td>${x.ch ? xEsc(x.ch) + (x.u.chofer ? '' : ' <span class="un-sub">según planilla</span>') : '—'}</td>
+<td class="num">${x.c.kmAct != null ? xNf(x.c.kmAct) : '—'}</td><td class="num">${x.kmA ? xNf(x.kmA) : '—'}</td><td>${unBarra(x.u, x.c, d.aviso)}</td><td>${unChipEstado(x.u.estado)}</td>
+<td class="text-right" style="white-space:nowrap">${ed ? `<button type="button" class="chof-ic" title="Editar ficha" onclick="event.stopPropagation(); unIr('ficha','${x.id}')">✎</button>${x.u.estado === 'futura' || x.u.estado === 'baja' ? '' : `<button type="button" class="chof-ic teal" title="Cargar lectura del odómetro" onclick="event.stopPropagation(); unAbrirMov('${x.id}','odometro')">+ km</button><button type="button" class="chof-ic teal" title="Registrar service" onclick="event.stopPropagation(); unAbrirMov('${x.id}','service')">Service</button>`}` : ''}</td></tr>`).join('')
+                : `<tr><td colspan="8" class="un-vacio">${d.lista.length ? 'Ninguna unidad coincide con el filtro.' : 'Todavía no hay unidades. Usá “+ Alta de unidad” o agregá las matrículas de la planilla.'}</td></tr>`;
+            document.getElementById('unCards').innerHTML = filas.length ? filas.map(x => `<div class="un-card" onclick="unIr('ficha','${x.id}')"><div class="h"><div><span class="un-mat">${xEsc(x.u.mat)}</span> <span class="un-sub">· ${unTipoTxt(x.u.tipo)}</span></div>${unChipEstado(x.u.estado)}</div>
+<div class="un-sub" style="margin:3px 0 5px">${[x.u.modelo ? xEsc(x.u.modelo) : '', x.c.kmAct != null ? xNf(x.c.kmAct) + ' km' : '', x.kmA ? 'en ' + anio + ' ' + xNf(x.kmA) + ' km' : '', x.ch ? xEsc(x.ch) : ''].filter(Boolean).join(' · ')}</div>${unBarra(x.u, x.c, d.aviso)}</div>`).join('')
+                : `<div class="un-vacio">${d.lista.length ? 'Ninguna unidad coincide con el filtro.' : 'Todavía no hay unidades.'}</div>`;
+        }
+        function unCambiarAviso(v) { const d = unLeer(), n = unNum(v); if (!n) return; d.aviso = n; if (unGuardar(d)) unRenderLista(); }
+        function unAgregarDePlanilla() {
+            const V = unViajes(); if (!V) return;
+            const d = unLeer(), reg = new Set(d.lista.map(u => unNorm(u.mat))), iv = unNum((document.getElementById('unIvMasivo') || {}).value);
+            const nuevas = Object.keys(V.por).filter(m => !reg.has(m)).sort();
+            nuevas.forEach(m => { const t = V.tipos[m] || { S: 1, T: 0 }; d.lista.push({ id: unId(), mat: m, tipo: t.T > t.S ? 'T' : 'S', modelo: '', anio: '', interno: '', chofer: '', alta: '', estado: 'activa', intervalo: iv || '', ultServKm: '', obs: '', movs: [] }); });
+            if (unGuardar(d)) { mostrarAviso(`Agregué ${nuevas.length} ${nuevas.length === 1 ? 'unidad' : 'unidades'} desde la planilla.`, 'ok'); unRenderLista(); }
+        }
+
+        // ---------- FICHA ----------
+        function unRenderFicha() {
+            const d = unLeer(), u = unSelId ? unBuscar(d, unSelId) : null, ed = unPuedeEditar();
+            if (!u && unForm !== 'alta') { unVista = 'lista'; return unRenderLista(); }
+            document.getElementById('unTitulo').textContent = u ? 'Unidades · ' + u.mat : 'Unidades · Alta';
+            document.getElementById('unSub').textContent = u ? 'Datos fijos a la izquierda, km y services a la derecha. Cada movimiento queda en el historial.' : 'Cargá la unidad nueva. Si todavía no llegó, elegí el estado “Próxima a llegar”.';
+            document.getElementById('unAcciones').innerHTML = `<button type="button" class="btn-toggle" onclick="unIr('lista')">← Volver a la lista</button>`;
+            const v = u || { mat: '', tipo: 'S', modelo: 'Scania ', anio: '', interno: '', chofer: '', alta: unHoyIso(), estado: 'activa', intervalo: '', ultServKm: '', obs: '' };
+            const choferes = new Set(); try { const V = unViajes(); if (V) Object.values(V.chof).forEach(c => Object.keys(c).forEach(n => choferes.add(n))); } catch (e) {}
+            const dis = ed ? '' : ' disabled';
+            let izq = `<div class="x-card un-sec"><div class="x-h3">${u ? 'Ficha de ' + xEsc(u.mat) : 'Alta de unidad'}</div>
+<div class="x-form">
+<label>Matrícula<input id="uf_mat" maxlength="12" autocomplete="off" value="${xEsc(v.mat)}" placeholder="Ej: RTP4395"${dis}></label>
+<label>Tipo<select id="uf_tipo"${dis}><option value="S"${v.tipo !== 'T' ? ' selected' : ''}>Semirremolque</option><option value="T"${v.tipo === 'T' ? ' selected' : ''}>Tritren</option></select></label>
+<label>Marca y modelo<input id="uf_modelo" maxlength="40" autocomplete="off" value="${xEsc(v.modelo)}" placeholder="Ej: Scania R 450"${dis}></label>
+<label>Año<input id="uf_anio" maxlength="4" inputmode="numeric" autocomplete="off" value="${xEsc(v.anio)}" placeholder="Ej: 2021"${dis}></label>
+<label>N° interno (opcional)<input id="uf_interno" maxlength="10" autocomplete="off" value="${xEsc(v.interno)}"${dis}></label>
+<label>Chofer habitual<input id="uf_chofer" maxlength="60" autocomplete="off" list="uf_choferes" value="${xEsc(v.chofer)}" placeholder="${xEsc(u ? unChoferPlanilla(u.mat) || 'Opcional' : 'Opcional')}"${dis}><datalist id="uf_choferes">${[...choferes].sort().map(n => `<option value="${xEsc(n)}">`).join('')}</datalist></label>
+<label>Fecha de alta en la flota<input id="uf_alta" type="date" value="${xEsc(v.alta)}"${dis}></label>
+<label>Estado<select id="uf_estado"${dis}>${Object.keys(UN_ESTADOS).map(k => `<option value="${k}"${v.estado === k ? ' selected' : ''}>${UN_ESTADOS[k][0]}</option>`).join('')}</select></label>
+<label>Service cada (km)<input id="uf_iv" inputmode="numeric" autocomplete="off" value="${v.intervalo ? xNf(v.intervalo) : ''}" placeholder="Ej: 30000"${dis}></label>
+<label>Último service hecho a los (km)<input id="uf_ult" inputmode="numeric" autocomplete="off" value="${v.ultServKm ? xNf(v.ultServKm) : ''}" placeholder="${u && unCalc(u).ult ? 'Se toma del historial' : 'Opcional'}"${dis}></label>
+${u ? '' : `<label>Km del odómetro hoy<input id="uf_km0" inputmode="numeric" autocomplete="off" placeholder="Dejalo vacío si todavía no llegó"></label><label>Fecha de esa lectura<input id="uf_km0f" type="date" value="${unHoyIso()}"></label>`}
+<label class="x-full">Observaciones<input id="uf_obs" maxlength="200" autocomplete="off" value="${xEsc(v.obs)}" placeholder="Opcional"${dis}></label>
+</div>
+${ed ? `<div class="un-acc">${u ? `<button type="button" class="btn-export un-btn-rojo" style="margin-right:auto" onclick="unEliminar('${xEsc(u.id)}')">Eliminar unidad</button>` : ''}<button type="button" class="btn-toggle" onclick="unIr('lista')">Cancelar</button><button type="button" class="btn-export un-btn-p" onclick="unGuardarFicha()">Guardar unidad</button></div>` : ''}</div>`;
+            let der = '';
+            if (u) {
+                const c = unCalc(u);
+                der = `<div class="x-card un-sec"><div class="x-h3">Km y service</div>
+<div class="un-big"><div><span>Km actuales</span><b>${c.kmAct != null ? xNf(c.kmAct) : '—'}</b></div><div><span>Próximo service</span><b>${c.prox ? xNf(c.prox) : '—'}</b></div><div><span>${c.falta != null && c.falta < 0 ? 'Vencido hace' : 'Faltan'}</span><b style="color:${c.falta == null ? '#14181F' : (c.falta < 0 ? '#B42318' : (c.falta < d.aviso ? '#B54708' : '#0F766E'))}">${c.falta != null ? xNf(Math.abs(c.falta)) + ' km' : '—'}</b></div></div>
+<div style="margin-top:8px">${unBarra(u, c, d.aviso)}</div>
+${c.base ? `<div class="un-sub" style="margin-top:6px">Última lectura: ${xNf(c.base.km)} km el ${unFechaCorta(c.base.fecha)}${c.nPost ? ` + ${xNf(c.kmPost)} km de ${c.nPost} ${c.nPost === 1 ? 'viaje' : 'viajes'} posteriores en la planilla` : ''}.</div>` : ''}
+${ed ? `<div class="un-acc" style="justify-content:flex-start"><button type="button" class="btn-export un-btn-p" onclick="unAbrirMov('${xEsc(u.id)}','odometro')">+ Lectura de odómetro</button><button type="button" class="btn-export" onclick="unAbrirMov('${xEsc(u.id)}','service')">+ Registrar service</button></div>` : ''}
+${unMov ? unFormMov(u, c) : ''}
+${unHistorial(u, c)}</div>`;
+            }
+            document.getElementById('unCuerpo').innerHTML = `<div class="un-grid">${izq}${der}</div>`;
+            if (unMov) { const i = document.getElementById('um_km'); if (i) setTimeout(() => i.focus(), 50); }
+        }
+        function unFormMov(u, c) {
+            const srv = unMov === 'service';
+            return `<div class="un-mini"><div class="x-h3">${srv ? 'Registrar service' : 'Lectura del odómetro'}</div>
+<div class="x-form"><label>Fecha<input id="um_fecha" type="date" value="${unHoyIso()}"></label><label>Km del odómetro<input id="um_km" inputmode="numeric" autocomplete="off" placeholder="${c.kmAct != null ? 'Calculado hoy: ' + xNf(c.kmAct) : 'Ej: 612480'}"></label>
+<label class="x-full">${srv ? 'Qué se hizo y dónde' : 'Nota (opcional)'}<input id="um_det" maxlength="120" autocomplete="off" placeholder="${srv ? 'Ej: aceite y filtros · taller' : 'Ej: lectura del tablero'}"></label></div>
+<div class="un-acc"><button type="button" class="btn-toggle" onclick="unMov=null; unRenderFicha();">Cancelar</button><button type="button" class="btn-export un-btn-p" onclick="unGuardarMov('${xEsc(u.id)}')">Guardar</button></div></div>`;
+        }
+        function unHistorial(u, c) {
+            const filas = (u.movs || []).map(mv => ({ fecha: mv.fecha, orden: 1, html: `<td>${unFechaCorta(mv.fecha)}</td><td>${mv.tipo === 'service' ? '<span class="x-chip ok">Service</span>' : '<span class="x-chip az">Odómetro</span>'}</td><td class="num">${xNf(mv.km)}</td><td>${xEsc(mv.det || '')}</td><td class="text-right">${unPuedeEditar() ? `<button type="button" class="chof-ic rojo" title="Borrar este movimiento" onclick="unBorrarMov('${xEsc(u.id)}','${xEsc(mv.id)}')">✕</button>` : ''}</td>` }));
+            const meses = {};
+            c.vs.forEach(v => { if (!v.f) return; const k = `${v.f.getFullYear()}-${String(v.f.getMonth() + 1).padStart(2, '0')}`; const m = meses[k] = meses[k] || { km: 0, n: 0, ult: '' }; m.km += v.km; m.n++; const di = `${k}-${String(v.f.getDate()).padStart(2, '0')}`; if (di > m.ult) m.ult = di; });
+            Object.keys(meses).forEach(k => { const m = meses[k], [a, mm] = k.split('-'); filas.push({ fecha: m.ult, orden: 0, html: `<td>${unFechaCorta(m.ult).slice(0, 5)}</td><td><span class="x-chip j">Planilla</span></td><td class="num">+${xNf(m.km)}</td><td>${UN_MESES[+mm - 1]} ${a}: ${m.n} ${m.n === 1 ? 'viaje' : 'viajes'}</td><td></td>` }); });
+            filas.sort((a, b) => b.fecha.localeCompare(a.fecha) || b.orden - a.orden);
+            return `<table class="un-hist"><thead><tr><th>Fecha</th><th>Movimiento</th><th class="num">Km</th><th>Detalle</th><th></th></tr></thead><tbody>${filas.length ? filas.map(f => `<tr>${f.html}</tr>`).join('') : '<tr><td colspan="5" class="un-vacio">Sin movimientos todavía.</td></tr>'}</tbody></table>`;
+        }
+        function unGuardarFicha() {
+            const g = id => (document.getElementById(id) || {}).value || '';
+            const mat = unNorm(g('uf_mat'));
+            if (!mat) { showError('Escribí la matrícula.'); return; }
+            const d = unLeer();
+            if (d.lista.some(u => unNorm(u.mat) === mat && u.id !== unSelId)) { showError(`La matrícula ${mat} ya está cargada.`); return; }
+            const anio = g('uf_anio').trim();
+            if (anio && !/^\d{4}$/.test(anio)) { showError('El año tiene que tener 4 números, por ejemplo 2021.'); return; }
+            let u = unSelId ? unBuscar(d, unSelId) : null;
+            const nuevo = !u;
+            if (nuevo) { u = { id: unId(), movs: [] }; d.lista.push(u); }
+            Object.assign(u, { mat, tipo: g('uf_tipo') === 'T' ? 'T' : 'S', modelo: g('uf_modelo').trim(), anio, interno: g('uf_interno').trim(), chofer: g('uf_chofer').trim(), alta: g('uf_alta'), estado: UN_ESTADOS[g('uf_estado')] ? g('uf_estado') : 'activa', intervalo: unNum(g('uf_iv')) || '', ultServKm: unNum(g('uf_ult')) || '', obs: g('uf_obs').trim() });
+            if (nuevo) { const k0 = unNum(g('uf_km0')); if (k0) u.movs.push({ id: unId(), tipo: 'odometro', fecha: g('uf_km0f') || unHoyIso(), km: k0, det: 'Km al dar de alta' }); }
+            if (unGuardar(d)) { mostrarAviso(nuevo ? `Unidad ${mat} agregada.` : `Ficha de ${mat} guardada.`, 'ok'); unSelId = u.id; unForm = null; unVista = 'ficha'; unRenderFicha(); }
+        }
+        function unEliminar(id) {
+            const d = unLeer(), u = unBuscar(d, id); if (!u) return;
+            confirmarEnPagina(`¿Eliminar la unidad ${u.mat} y todo su historial de km y services?\n\nSi el camión dejó la flota, conviene cambiar el estado a “De baja” para que quede en los resúmenes.`, 'Eliminar').then(ok => {
+                if (!ok) return; d.lista = d.lista.filter(x => x.id !== id);
+                if (unGuardar(d)) { mostrarAviso(`Unidad ${u.mat} eliminada.`, 'ok'); unIr('lista'); }
+            });
+        }
+        function unAbrirMov(id, tipo) { unVista = 'ficha'; unSelId = id; unForm = null; unMov = tipo; unRenderFicha(); const m = document.getElementById('unidadesModal'); if (m) m.scrollTop = 0; }
+        function unGuardarMov(id) {
+            const d = unLeer(), u = unBuscar(d, id); if (!u) return;
+            const fecha = (document.getElementById('um_fecha') || {}).value, km = unNum((document.getElementById('um_km') || {}).value), det = ((document.getElementById('um_det') || {}).value || '').trim();
+            if (!fecha) { showError('Elegí la fecha.'); return; }
+            if (!km) { showError('Escribí los km del odómetro.'); return; }
+            const c = unCalc(u);
+            const seguir = () => {
+                u.movs = u.movs || []; u.movs.push({ id: unId(), tipo: unMov === 'service' ? 'service' : 'odometro', fecha, km, det });
+                if (unGuardar(d)) { mostrarAviso(unMov === 'service' ? 'Service registrado.' : 'Lectura guardada.', 'ok'); unMov = null; unRenderFicha(); }
+            };
+            if (c.base && fecha >= c.base.fecha && km < c.base.km) confirmarEnPagina(`Los km que escribiste (${xNf(km)}) son menos que la lectura anterior (${xNf(c.base.km)} el ${unFechaCorta(c.base.fecha)}).\n\n¿Guardarlos igual?`, 'Guardar').then(ok => { if (ok) seguir(); });
+            else seguir();
+        }
+        function unBorrarMov(id, mid) {
+            const d = unLeer(), u = unBuscar(d, id); if (!u) return;
+            const mv = (u.movs || []).find(m => m.id === mid); if (!mv) return;
+            confirmarEnPagina(`¿Borrar ${mv.tipo === 'service' ? 'el service' : 'la lectura'} del ${unFechaCorta(mv.fecha)} (${xNf(mv.km)} km)?`, 'Borrar').then(ok => {
+                if (!ok) return; u.movs = u.movs.filter(m => m.id !== mid); if (unGuardar(d)) unRenderFicha();
+            });
+        }
+
+        // ---------- RESUMEN ANUAL ----------
+        function unDatosAnio(anio) {
+            const d = unLeer(), filas = [];
+            d.lista.forEach(u => {
+                const c = unCalc(u), mes = Array(12).fill(0), dias = new Set(); let km = 0, n = 0, lt = 0, kmL = 0;
+                c.vs.forEach(v => { if (!v.f || v.f.getFullYear() !== anio) return; km += v.km; n++; mes[v.f.getMonth()] += v.km; dias.add(v.f.toDateString()); if (v.km > 0 && v.lt > 0) { lt += v.lt; kmL += v.km; } });
+                const serv = (u.movs || []).filter(m => m.tipo === 'service' && String(m.fecha).startsWith(String(anio))).length;
+                if (!n && !serv && (u.estado === 'futura' || u.estado === 'baja')) return;
+                const mesesCon = mes.filter(x => x > 0).length;
+                filas.push({ u, km, n, dias: dias.size, lt, kml: lt > 0 ? kmL / lt : 0, serv, mes, prom: mesesCon ? km / mesesCon : 0 });
+            });
+            return filas;
+        }
+        function unRenderAnual() {
+            const V = unViajes(), d = unLeer(), anios = V && V.anios.length ? V.anios : [new Date().getFullYear()];
+            if (!unAnio || !anios.includes(unAnio)) unAnio = anios[anios.length - 1];
+            const anio = unAnio;
+            document.getElementById('unTitulo').textContent = 'Unidades · Resumen anual';
+            document.getElementById('unSub').textContent = 'Lo que hizo cada camión en el año según la planilla cargada: km, viajes, combustible y services.';
+            document.getElementById('unAcciones').innerHTML = `<div class="nav-tabs un-tabs"><button type="button" class="tab-button" onclick="unIr('lista')">Lista</button><button type="button" class="tab-button active">Resumen anual</button></div>${anios.length > 1 ? `<select onchange="unAnio=+this.value; unRenderAnual();" aria-label="Año">${anios.map(a => `<option${a === anio ? ' selected' : ''}>${a}</option>`).join('')}</select>` : ''}${typeof usrPuedeExportar !== 'function' || usrPuedeExportar() ? '<button type="button" class="btn-export" onclick="unExportar()">⬇ Exportar Excel</button>' : ''}`;
+            if (!V) { document.getElementById('unCuerpo').innerHTML = '<div class="x-card un-vacio">Cargá la planilla del año para ver el resumen de cada unidad.</div>'; return; }
+            if (!d.lista.length) { document.getElementById('unCuerpo').innerHTML = `<div class="x-card un-vacio">Todavía no hay unidades cargadas. <button type="button" class="btn-export un-btn-p" onclick="unIr('lista')">Ir a la lista</button></div>`; return; }
+            const filas = unDatosAnio(anio);
+            const tot = filas.reduce((t, f) => { t.km += f.km; t.n += f.n; t.dias += f.dias; t.lt += f.lt; t.serv += f.serv; return t; }, { km: 0, n: 0, dias: 0, lt: 0, serv: 0 });
+            let kmL = 0, ltL = 0; filas.forEach(f => { if (f.kml > 0) { kmL += f.kml * f.lt; ltL += f.lt; } });
+            const conKm = filas.filter(f => f.km > 0), mas = conKm.slice().sort((a, b) => b.km - a.km)[0];
+            const taller = d.lista.filter(u => u.estado === 'taller').length;
+            const h = [];
+            h.push(`<div class="x-card kp-strip"><div><span>Km de la flota en ${anio}</span><b>${xNf(tot.km)}</b></div><div><span>Promedio por unidad</span><b>${xNf(conKm.length ? tot.km / conKm.length : 0)}</b></div><div><span>Unidad con más km</span><b>${mas ? xEsc(mas.u.mat) : '—'}</b></div><div><span>Services registrados</span><b>${tot.serv}</b></div><div><span>KM/L promedio</span><b>${ltL ? xNf(kmL / ltL, 2) : '—'}</b></div><div><span>En taller hoy</span><b>${taller}</b></div></div>`);
+            const mS = Array(12).fill(0), mT = Array(12).fill(0);
+            filas.forEach(f => f.mes.forEach((k, i) => { (f.u.tipo === 'T' ? mT : mS)[i] += k; }));
+            const mx = Math.max(1, ...mS, ...mT), kk = v => v >= 1000 ? xNf(v / 1000, 0) + 'k' : (v ? xNf(v) : '');
+            h.push(`<div class="x-card un-sec" style="margin-top:12px"><div class="x-h3">Km por mes · ${anio}</div><div class="un-chart">${mS.map((s, i) => `<div class="g"><div class="c"><em>${kk(s)}</em><i style="height:${s / mx * 85}%"></i></div><div class="c"><em>${kk(mT[i])}</em><i class="s" style="height:${mT[i] / mx * 85}%"></i></div></div>`).join('')}</div>
+<div class="un-ejes">${UN_MESES.map(m => `<span>${m}</span>`).join('')}</div><div class="un-ley"><span><i style="background:#0F766E"></i>Semirremolques</span><span><i style="background:#9ED3CC"></i>Tritrenes</span><span class="x-mut">Solo las unidades cargadas en Unidades</span></div></div>`);
+            const cols = [['mat', 'Unidad', 0], ['km', 'Km del año', 1], ['n', 'Viajes', 1], ['dias', 'Días trabajados', 1], ['lt', 'Litros', 1], ['kml', 'KM/L', 1], ['serv', 'Services', 1], ['prom', 'Km por mes (prom.)', 1]];
+            const o = unOrden, val = (f, k) => k === 'mat' ? unNorm(f.u.mat) : f[k];
+            filas.sort((a, b) => { const x = val(a, o.k), y = val(b, o.k); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (o.asc ? 1 : -1); });
+            h.push(`<div class="x-card" style="overflow:hidden;margin-top:12px"><div class="x-tabla-top"><b>Por unidad</b><span class="x-mut">Tocá un encabezado para ordenar</span></div><div class="un-anual-wrap"><table class="modal-table x-tabla un-tabla"><thead><tr>${cols.map(([k, t, n]) => `<th class="un-th${n ? ' num' : ''}${o.k === k ? ' on' : ''}" onclick="unOrdenar('${k}')">${t}${o.k === k ? (o.asc ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead><tbody>
+${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')"><td><span class="un-mat">${xEsc(f.u.mat)}</span> <span class="un-sub">· ${unTipoTxt(f.u.tipo)}</span></td><td class="num">${xNf(f.km)}</td><td class="num">${xNf(f.n)}</td><td class="num">${xNf(f.dias)}</td><td class="num">${xNf(f.lt)}</td><td class="num">${f.kml ? xNf(f.kml, 2) : '—'}</td><td class="num">${f.serv}</td><td class="num">${xNf(f.prom)}</td></tr>`).join('')}
+<tr class="ra-total"><td>Total</td><td class="num">${xNf(tot.km)}</td><td class="num">${xNf(tot.n)}</td><td class="num">${xNf(tot.dias)}</td><td class="num">${xNf(tot.lt)}</td><td class="num">${ltL ? xNf(kmL / ltL, 2) : '—'}</td><td class="num">${tot.serv}</td><td class="num">${xNf(conKm.length ? filas.reduce((s, f) => s + f.prom, 0) : 0)}</td></tr></tbody></table></div></div>`);
+            document.getElementById('unCuerpo').innerHTML = h.join('');
+        }
+        function unOrdenar(k) { unOrden = unOrden.k === k ? { k, asc: !unOrden.asc } : { k, asc: k === 'mat' }; unRenderAnual(); }
+
+        // ---------- EXCEL ----------
+        async function unExportar() {
+            if (typeof ExcelJS === 'undefined') { showError('No se pudo cargar la librería de Excel.'); return; }
+            const d = unLeer(); if (!d.lista.length) { showError('Todavía no hay unidades cargadas.'); return; }
+            const anio = unAnioDef(), wb = new ExcelJS.Workbook(), gen = 'Generado el ' + new Date().toLocaleString('es-ES', { hour12: false });
+            const ws = wb.addWorksheet('Unidades');
+            const cols = [{ h: 'Matrícula', w: 12 }, { h: 'Tipo', w: 14 }, { h: 'Modelo', w: 16 }, { h: 'Año', w: 7, num: true, fmt: '0' }, { h: 'N° interno', w: 9 }, { h: 'Chofer habitual', w: 18 }, { h: 'Estado', w: 14 }, { h: 'Km actuales', w: 12, num: true, fmt: LX_N0 }, { h: 'Km en ' + anio, w: 12, num: true, fmt: LX_N0 }, { h: 'Service cada', w: 11, num: true, fmt: LX_N0 }, { h: 'Próximo service', w: 13, num: true, fmt: LX_N0 }, { h: 'Faltan (km)', w: 11, num: true, fmt: LX_N0 }];
+            lxPrepararHoja(ws, cols.map(c => c.w));
+            let r = lxBanda(ws, 2, cols.length + 1, 'Unidades', gen); r = lxEncabezado(ws, r, cols);
+            d.lista.slice().sort((a, b) => unNorm(a.mat).localeCompare(unNorm(b.mat))).forEach((u, i) => {
+                const c = unCalc(u);
+                r = lxFila(ws, r, [u.mat, unTipoTxt(u.tipo), u.modelo || '', u.anio ? Number(u.anio) : null, u.interno || '', u.chofer || unChoferPlanilla(u.mat), (UN_ESTADOS[u.estado] || UN_ESTADOS.activa)[0], c.kmAct, unKmAnio(c, anio) || null, c.iv || null, c.prox, c.falta], cols, { zebra: i % 2 === 1, colores: c.falta != null && c.falta < 0 ? { 11: LX.rojo } : (c.falta != null && c.falta < d.aviso ? { 11: LX.amb } : {}) });
+            });
+            if (unViajes()) {
+                const wa = wb.addWorksheet('Resumen ' + anio);
+                const ca = [{ h: 'Unidad', w: 12 }, { h: 'Tipo', w: 13 }, ...UN_MESES.map(m => ({ h: m, w: 9, num: true, fmt: LX_N0 })), { h: 'Km del año', w: 12, num: true, fmt: LX_N0 }, { h: 'Viajes', w: 8, num: true, fmt: LX_N0 }, { h: 'Días', w: 7, num: true, fmt: '0' }, { h: 'Litros', w: 10, num: true, fmt: LX_N0 }, { h: 'KM/L', w: 7, num: true, fmt: '0.00' }, { h: 'Services', w: 8, num: true, fmt: '0' }];
+                lxPrepararHoja(wa, ca.map(c => c.w));
+                let ra = lxBanda(wa, 2, ca.length + 1, 'Resumen anual de unidades · ' + anio, 'Km según la planilla cargada · ' + gen); ra = lxEncabezado(wa, ra, ca);
+                const fs = unDatosAnio(anio).sort((a, b) => unNorm(a.u.mat).localeCompare(unNorm(b.u.mat)));
+                const t = { mes: Array(12).fill(0), km: 0, n: 0, dias: 0, lt: 0, kmL: 0, serv: 0 };
+                fs.forEach((f, i) => { ra = lxFila(wa, ra, [f.u.mat, unTipoTxt(f.u.tipo), ...f.mes.map(x => x || null), f.km, f.n, f.dias, f.lt, f.kml || null, f.serv], ca, { zebra: i % 2 === 1 }); f.mes.forEach((x, j) => t.mes[j] += x); t.km += f.km; t.n += f.n; t.dias += f.dias; t.lt += f.lt; t.kmL += f.kml * f.lt; t.serv += f.serv; });
+                lxFila(wa, ra, ['TOTAL', '', ...t.mes, t.km, t.n, t.dias, t.lt, t.lt ? t.kmL / t.lt : null, t.serv], ca, { negrita: true, fondo: LX.osc, color: LX.blanco, borde: {}, alto: 24 });
+            }
+            const wm = wb.addWorksheet('Historial');
+            const cm = [{ h: 'Matrícula', w: 12 }, { h: 'Fecha', w: 12 }, { h: 'Movimiento', w: 12 }, { h: 'Km', w: 12, num: true, fmt: LX_N0 }, { h: 'Detalle', w: 40 }];
+            lxPrepararHoja(wm, cm.map(c => c.w));
+            let rm = lxBanda(wm, 2, cm.length + 1, 'Lecturas de odómetro y services', gen); rm = lxEncabezado(wm, rm, cm);
+            const movs = []; d.lista.forEach(u => (u.movs || []).forEach(m => movs.push([u.mat, unFechaCorta(m.fecha), m.tipo === 'service' ? 'Service' : 'Odómetro', m.km, m.det || ''])));
+            movs.sort((a, b) => a[0].localeCompare(b[0]) || b[1].split('/').reverse().join('').localeCompare(a[1].split('/').reverse().join(''))).forEach((m, i) => { rm = lxFila(wm, rm, m, cm, { zebra: i % 2 === 1 }); });
+            await xDescargarLibro(wb, 'Unidades');
+        }
+
+        // --- Integración ---
+        PANTALLA_IDS.push('unidadesModal');
+        NAV_BTN_IDS.unidades = 'navUnidades';
+        CMDK_ITEMS.push({ label: 'Unidades (km y services)', ic: '<svg class="svg-ic" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1"></rect><path d="M14 9h4l3 3.5V16h-7z"></path><circle cx="5.5" cy="17.5" r="2"></circle><circle cx="17.5" cy="17.5" r="2"></circle></svg>', grupo: 'Principal', accion: () => mostrarPantalla('unidades') });
+        (function () {
+            const orig = window.mostrarPantalla;
+            window.mostrarPantalla = function (nombre) {
+                if (nombre === 'unidades') {
+                    if (typeof usrPuedeVer === 'function' && !usrPuedeVer('unidades')) return orig.apply(this, arguments);
+                    ocultarTodasLasPantallas(); actualizarVisibilidadPanelDashboard(false); marcarNavActivo('unidades');
+                    abrirModalUnidades(); return;
+                }
+                return orig.apply(this, arguments);
+            };
+            // Si cambia la planilla con la pantalla abierta, se recalcula.
+            const ps = window.processSheet;
+            window.processSheet = function () { const r = ps.apply(this, arguments); setTimeout(() => { try { unCache = null; if (document.getElementById('unidadesModal').style.display === 'block') unRender(); } catch (e) {} }, 80); return r; };
+            if (typeof window.aplicarPermisosUsuario === 'function' && typeof usuarioSesion !== 'undefined' && usuarioSesion) window.aplicarPermisosUsuario();
+        })();
+
+        /* =====================================================================
+           v4.22.0 — DATOS GUARDADOS EN ESTE DISPOSITIVO
+           1) Pide al navegador que no borre los datos del panel (almacenamiento persistente).
+           2) Guarda la última planilla elegida (solo en este dispositivo, IndexedDB) y la vuelve a
+              abrir sola al entrar, para no tener que cargarla cada vez.
+           ===================================================================== */
+        (function () {
+            try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) return navigator.storage.persist(); }).catch(() => {}); } catch (e) {}
+            const DB = 'panelForestalArchivos', ST = 'archivos', CLAVE = 'ultimaPlanilla';
+            const abrir = () => new Promise((res, rej) => { try { const q = indexedDB.open(DB, 1); q.onupgradeneeded = () => q.result.createObjectStore(ST); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); } catch (e) { rej(e); } });
+            const guardar = (obj) => abrir().then(db => new Promise((res, rej) => { const tx = db.transaction(ST, 'readwrite'); tx.objectStore(ST).put(obj, CLAVE); tx.oncomplete = () => { db.close(); res(); }; tx.onerror = () => { db.close(); rej(tx.error); }; }));
+            const leer = () => abrir().then(db => new Promise((res, rej) => { const tx = db.transaction(ST, 'readonly'), q = tx.objectStore(ST).get(CLAVE); q.onsuccess = () => { db.close(); res(q.result || null); }; q.onerror = () => { db.close(); rej(q.error); }; }));
+            window.olvidarPlanillaGuardada = () => abrir().then(db => { const tx = db.transaction(ST, 'readwrite'); tx.objectStore(ST).delete(CLAVE); tx.oncomplete = () => db.close(); }).catch(() => {});
+            let abriendoGuardada = false, intentado = false;
+            const input = document.getElementById('excelFile');
+            if (input) input.addEventListener('change', e => {
+                if (abriendoGuardada) return;
+                const f = e.target.files && e.target.files[0]; if (!f || !f.arrayBuffer) return;
+                f.arrayBuffer().then(buf => guardar({ buf, nombre: f.name, mod: f.lastModified || Date.now(), guardado: Date.now() })).catch(() => {});
+            });
+            const reabrir = () => {
+                if (intentado) return;
+                const main = document.getElementById('dashboardMain');
+                if (!main || main.style.display !== 'block') return;
+                intentado = true;
+                if (typeof workbookData !== 'undefined' && workbookData) return;
+                leer().then(g => {
+                    if (!g || !g.buf || (typeof workbookData !== 'undefined' && workbookData) || typeof handleFile !== 'function') return;
+                    let f; try { f = new File([g.buf], g.nombre || 'planilla.xlsx', { lastModified: g.mod || Date.now() }); } catch (e) { f = new Blob([g.buf]); f.name = g.nombre; f.lastModified = g.mod; }
+                    abriendoGuardada = true;
+                    try { handleFile({ target: { files: [f], value: '' } }); } finally { abriendoGuardada = false; }
+                    setTimeout(() => mostrarAviso(`Abrí la última planilla que cargaste en este dispositivo (${g.nombre || 'planilla'}). Para usar otra, cargala de nuevo.`, 'info'), 900);
+                }).catch(() => {});
+            };
+            setInterval(reabrir, 700);
+        })();
 
 </script>
 </body>
