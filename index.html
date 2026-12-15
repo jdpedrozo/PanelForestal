@@ -3316,6 +3316,28 @@
 .av-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;background:#E6F3F1;border-radius:10px;padding:9px 12px;font-size:12.3px;color:#0B5F59}
 .av-sum b{color:#14181F}
 .av-del{align-self:flex-start;font-size:10px;font-weight:700;color:#0F766E;background:#E6F3F1;border-radius:99px;padding:0 6px;margin-left:4px}
+/* v4.24.0 — Acopios por número de viaje */
+.vj-busca{grid-column:1/-1}
+.vj-busca input{font-size:16px!important;padding:10px 12px 10px 36px!important;font-weight:600;letter-spacing:.3px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237B8794' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px 50%!important;border:2px solid #0F766E!important}
+.vj-sub{font-weight:400;color:#7B8794;font-size:11px}
+.vj-dd{grid-column:1/-1;border:1px solid #DDE3E8;border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(16,24,40,.10);padding:6px;margin-top:-6px}
+.vj-dd .av-h{padding:2px 6px 4px;margin-bottom:2px}
+.vj-row{display:grid;grid-template-columns:64px 84px 120px minmax(0,1fr) 92px;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-size:12.3px;cursor:pointer}
+.vj-row:hover,.vj-row.on{background:#E6F3F1}
+.vj-row b{color:#14181F}.vj-row .r{font-size:11px;color:#4B5563;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vj-row .u{font-size:11.5px;color:#4B5563;line-height:1.3}.vj-row .k{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.vj-row mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
+.vj-chip{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:0 6px;white-space:nowrap}
+.vj-chip.falta{background:#FEF3C7;color:#B54708}.vj-chip.curso{background:#EFF4FF;color:#1D4ED8}.vj-chip.ya{background:#EEF1F4;color:#4B5563}
+.vj-ok{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#E6F3F1;border-radius:10px;padding:9px 12px;font-size:12.3px;color:#0B5F59}
+.vj-ok b{color:#14181F}.vj-ok.warn{background:#FFFBEB;color:#92400E}
+.vj-ok .x{margin-left:auto;font-size:11.5px;color:#0F766E;font-weight:600;text-decoration:underline;cursor:pointer}
+.x-form label .av-del{align-self:flex-start;margin-left:0}
+.av-falta input,.av-falta select{border-color:#F79009!important;background:#FFFBEB!important}
+.av-del.fal{color:#B54708;background:#FEF3C7}.av-del.cam{color:#1D4ED8;background:#EFF4FF}
+.vj-hint{font-size:10.5px;font-weight:400;color:#7B8794}
+.vj-row>b:first-child{white-space:nowrap}
+@media (max-width:900px){.vj-row{grid-template-columns:66px minmax(0,1fr) 84px}.vj-row .fe,.vj-row .r{display:none}}
 @media (max-width:900px){.av-row{grid-template-columns:16px 52px minmax(0,1fr) 66px}.av-row .fe{display:none}.av-row .r{white-space:normal;line-height:1.3}.co-ch .m em{display:none}}
 .un-col{display:flex;flex-direction:column;min-width:0}
 .av-row .x-chip{margin-left:4px;font-size:10px}
@@ -3396,7 +3418,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.23.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.24.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -4531,14 +4553,14 @@
 <div class="x-h3" id="acoFormTitulo">Registrar madera dejada</div>
 <input id="acoEditId" type="hidden" value=""/>
 <div class="x-form">
+<label class="vj-busca">N° de viaje <span class="vj-sub">Escribilo y elegí el viaje: se completa todo lo demás</span><input autocomplete="off" enterkeyhint="search" id="acoViaje" inputmode="text" maxlength="20" placeholder="Ej: 4030" type="text"/></label>
+<div class="vj-dd" id="acoVjDD" style="display:none"></div><div class="vj-ok" id="acoVjOk" style="display:none"></div>
 <label>Fecha y hora<input id="acoFecha" type="datetime-local"/></label>
 <label>Acopio<select id="acoAcopio"></select></label>
 <label>Unidad (matrícula)<input autocomplete="off" id="acoUnidad" list="acoListaUnidades" maxlength="20" placeholder="Ej: RTP3355" type="text"/></label>
-<div class="av-box" id="acoViajesBox" style="display:none"></div><div class="av-sum" id="acoViajeSum" style="display:none"></div>
 <label>Chofer<input autocomplete="off" id="acoChofer" list="acoListaChoferes" maxlength="60" placeholder="Ej: BOCA" type="text"/></label>
-<label>Kg dejados<input id="acoKg" min="0" placeholder="Ej: 12500" step="1" type="number"/></label>
-<label>N° de viaje<input autocomplete="off" id="acoViaje" maxlength="20" placeholder="Se completa al elegir el viaje" type="text"/></label>
-<label>Monte de origen<input autocomplete="off" id="acoMonte" maxlength="80" placeholder="Se completa al elegir el viaje" type="text"/></label>
+<label>Kg dejados<input id="acoKg" min="0" placeholder="Los que quedaron en el acopio" step="1" type="number"/></label>
+<label>Monte de origen<input autocomplete="off" id="acoMonte" maxlength="80" placeholder="Se completa con el viaje" type="text"/></label>
 <label class="x-full">Observación<input autocomplete="off" id="acoObs" maxlength="200" placeholder="Opcional" type="text"/></label>
 </div>
 <details class="aco-lev" id="acoLevBox"><summary>Datos de levantado</summary>
@@ -15101,72 +15123,136 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             };
         })();
 
-        /* ---------- Acopios: elegir el viaje que dejó la madera ---------- */
-        let acoViajeSel = null, acoViajesMas = false;
-        const acoViajeClave = r => `${r.viajeNum == null ? '' : String(r.viajeNum).trim()}|${r.fechaDescarga ? r.fechaDescarga.getTime() : ''}|${unNorm(r.matricula)}`;
+        /* ---------- Acopios v4.24: el viaje se busca por su número ---------- */
+        let acoVjSel = null, acoVjCache = null;
         const acoFechaCorta = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
         const acoFechaInput = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
         const acoKgDePeso = p => { const n = Number(p) || 0; return n > 0 && n < 200 ? Math.round(n * 1000) : Math.round(n); };
-        function acoViajesDeUnidad(texto) {
-            const q = unNorm(texto); if (q.length < 3 || typeof workbookData === 'undefined' || !workbookData) return [];
-            return xRegistrosLibro().filter(r => {
-                if (!(r.fechaDescarga instanceof Date) || isNaN(r.fechaDescarga.getTime())) return false;
-                let m = ''; try { m = unNorm(matriculaLimpiaDeRegistro(r)); } catch (e) { m = unNorm(r.matricula); }
-                return m === q || unNorm(r.matricula) === q || unNorm(r.chofer) === q;
-            }).sort((a, b) => b.fechaDescarga - a.fechaDescarga);
+        // Todos los viajes con número de la planilla, aunque les falten datos (chofer, peso, destino...).
+        function acoTodosLosViajes() {
+            if (typeof workbookData === 'undefined' || !workbookData) return [];
+            if (acoVjCache && acoVjCache.wb === workbookData && acoVjCache.n === workbookData.SheetNames.length) return acoVjCache.lista;
+            const out = [];
+            xHojasDelLibro().forEach(h => {
+                let x; try { x = extraerColumnasDeHoja(h); } catch (e) { return; }
+                const c = x.columnas; if (!c.viaje) return;
+                x.rows.forEach(row => {
+                    const num = String(row[c.viaje] == null ? '' : row[c.viaje]).trim();
+                    if (!num || /TOTAL/i.test(num)) return;
+                    const chofer = c.disp ? String(row[c.disp] == null ? '' : row[c.disp]).trim() : '';
+                    if (/TOTAL/i.test(chofer)) return;
+                    let fecha = null;
+                    try {
+                        const f0 = c.fecha && String(row[c.fecha]).trim() !== '' ? parseFechaHoraCompleta(row[c.fecha], null) : null;
+                        fecha = f0; const hv = c.hora ? row[c.hora] : '';
+                        if (f0 && hv != null && String(hv).trim() !== '') { const rs = calcularDuracionViaje(f0, hv); if (rs) fecha = rs.fechaFin; }
+                        if (!(fecha instanceof Date) || isNaN(fecha.getTime())) fecha = null;
+                    } catch (e) { fecha = null; }
+                    const txt = k => c[k] ? String(row[c[k]] == null ? '' : row[c[k]]).trim() : '';
+                    const v = { num, hoja: h, chofer: chofer.toUpperCase(), matricula: txt('matricula').toUpperCase(), fecha, kgDesc: acoKgDePeso(c.peso ? parseNum(row[c.peso]) : 0), origen: txt('origen'), destino: txt('destino'), estado: txt('estado') };
+                    v.faltan = [];
+                    if (!v.fecha) v.faltan.push('fecha'); if (!v.matricula) v.faltan.push('unidad'); if (!v.chofer) v.faltan.push('chofer');
+                    if (!v.origen) v.faltan.push('monte'); if (!v.destino) v.faltan.push('destino');
+                    out.push(v);
+                });
+            });
+            acoVjCache = { wb: workbookData, n: workbookData.SheetNames.length, lista: out };
+            return out;
         }
-        function acoRenderViajes() {
-            const box = document.getElementById('acoViajesBox'); if (!box) return;
-            const uni = document.getElementById('acoUnidad').value, todos = acoViajesDeUnidad(uni);
-            if (!todos.length) { box.style.display = 'none'; box.innerHTML = ''; box._lista = []; box._uni = unNorm(uni); return; }
-            const modo = (document.getElementById('acoViajesModo') || {}).value || 'acopio';
-            const aAco = todos.filter(r => /ACOPIO/i.test(String(r.destino)));
-            const base = (modo === 'todos' || !aAco.length ? todos : aAco), lista = base.slice(0, acoViajesMas ? 15 : 6);
-            const usados = new Set(acoRegistros().filter(r => r.id !== document.getElementById('acoEditId').value && r.viaje).map(r => unNorm(r.unidad) + '|' + String(r.viaje).trim()));
-            box.style.display = 'block';
-            box.innerHTML = `<div class="av-h"><span>Viaje que dejó la madera · ${(modo === 'todos' || !aAco.length ? todos : aAco).length} ${todos.length === 1 ? 'viaje' : 'viajes'} de ${xEsc(unNorm(uni))}</span><select id="acoViajesModo" onchange="acoRenderViajes()"><option value="acopio"${modo !== 'todos' ? ' selected' : ''}${aAco.length ? '' : ' disabled'}>Solo viajes a acopios</option><option value="todos"${modo === 'todos' || !aAco.length ? ' selected' : ''}>Todos los viajes</option></select></div>` +
-                lista.map((r, i) => {
-                    const k = acoViajeClave(r), usado = r.viajeNum != null && String(r.viajeNum).trim() && usados.has(unNorm(uni) + '|' + String(r.viajeNum).trim());
-                    return `<div class="av-row${acoViajeSel === k ? ' sel' : ''}" role="button" tabindex="0" onclick="acoElegirViaje(${i})"><span class="rd"></span><b>N° ${xEsc(r.viajeNum == null || r.viajeNum === '' ? '—' : r.viajeNum)}</b><span class="fe">${acoFechaCorta(r.fechaDescarga)}</span><span class="r">${xEsc(r.origen)} → <b>${xEsc(r.destino)}</b>${usado ? ' <span class="x-chip gr">ya cargado</span>' : ''}</span><span class="k">${xNf(acoKgDePeso(r.peso))} kg</span></div>`;
-                }).join('') + (base.length > lista.length && !acoViajesMas ? '<button type="button" class="x-btn-mini" style="margin:6px 8px 2px" onclick="acoViajesMas=true; acoRenderViajes();">Ver más viajes</button>' : (base.length > lista.length ? '<div class="un-sub" style="padding:4px 8px">Se muestran los 15 más recientes.</div>' : ''));
-            box._lista = lista; box._uni = unNorm(uni);
+        function acoBuscarViajes(q) {
+            q = String(q || '').trim().toUpperCase(); if (!q) return [];
+            const todos = acoTodosLosViajes(), ex = todos.filter(v => v.num.toUpperCase() === q), pre = todos.filter(v => v.num.toUpperCase() !== q && v.num.toUpperCase().startsWith(q));
+            const ord = (a, b) => (parseFloat(b.num) || 0) - (parseFloat(a.num) || 0) || ((b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0));
+            return ex.sort(ord).concat(pre.sort(ord));
         }
-        function acoMarcarDelViaje(on) {
-            ['acoFecha', 'acoAcopio', 'acoChofer', 'acoKg', 'acoViaje', 'acoMonte'].forEach(id => {
-                const el = document.getElementById(id); if (!el) return; const l = el.closest('label'); if (!l) return;
-                let t = l.querySelector('.av-del'); if (on && !t) { t = document.createElement('span'); t.className = 'av-del'; t.textContent = 'del viaje'; l.insertBefore(t, el); }
-                if (!on && t) t.remove();
+        function acoAcopioDeDestino(dest) { const d = xNormMonte(xLimpio(dest)); return d ? acoNombres().find(x => xNormMonte(x.nombre) === d) : null; }
+        function acoRenderBusqueda() {
+            const dd = document.getElementById('acoVjDD'), inp = document.getElementById('acoViaje'); if (!dd || !inp) return;
+            const q = inp.value.trim();
+            if (!q || acoVjSel) { dd.style.display = 'none'; dd.innerHTML = ''; dd._lista = []; return; }
+            if (typeof workbookData === 'undefined' || !workbookData) { dd.style.display = 'block'; dd._lista = []; dd.innerHTML = '<div class="av-h"><span>Cargá la planilla para buscar el viaje. Si no, completá los datos a mano.</span></div>'; return; }
+            const todos = acoBuscarViajes(q), lista = todos.slice(0, 8);
+            const idEd = document.getElementById('acoEditId').value;
+            const usados = new Set(acoRegistros().filter(r => r.id !== idEd && r.viaje).map(r => String(r.viaje).trim().toUpperCase()));
+            dd.style.display = 'block'; dd._lista = lista;
+            if (!lista.length) { dd.innerHTML = `<div class="av-h"><span>El N° ${xEsc(q)} no está en la planilla cargada. Podés guardarlo igual completando los datos a mano.</span></div>`; return; }
+            const hl = s => { const n = q.length; return '<mark>' + xEsc(s.slice(0, n)) + '</mark>' + xEsc(s.slice(n)); };
+            dd.innerHTML = `<div class="av-h"><span>${todos.length === 1 ? '1 viaje' : todos.length + ' viajes'}${todos.length > lista.length ? ` · se muestran ${lista.length}, seguí escribiendo para achicar la lista` : ' · del más nuevo al más viejo'}</span></div>` +
+                lista.map((v, i) => `<div class="vj-row${i === 0 ? ' on' : ''}" role="button" tabindex="0" onmousedown="event.preventDefault()" onclick="acoElegirViaje(${i})"><b>N° ${hl(v.num)}</b><span class="fe">${v.fecha ? acoFechaCorta(v.fecha) : 'sin fecha'}${/CURSO/i.test(v.estado) ? '<br><span class="vj-chip curso">en curso</span>' : ''}</span><span class="u"><b>${xEsc(v.matricula || 'sin unidad')}</b><br>${xEsc(v.chofer || 'sin chofer')}</span><span class="r">${xEsc(v.origen || 'sin monte')} → <b>${xEsc(v.destino || 'sin destino')}</b></span><span class="k">${usados.has(v.num.toUpperCase()) ? '<span class="vj-chip ya">ya cargado</span>' : ''}${v.faltan.length ? '<span class="vj-chip falta">faltan datos</span>' : ''}</span></div>`).join('');
+        }
+        function acoQuitarMarcas() {
+            ['acoFecha', 'acoAcopio', 'acoUnidad', 'acoChofer', 'acoKg', 'acoMonte'].forEach(id => {
+                const el = document.getElementById(id), l = el && el.closest('label'); if (!l) return;
+                l.classList.remove('av-falta'); l.querySelectorAll('.av-del,.vj-hint').forEach(t => t.remove());
             });
         }
+        function acoMarca(id, cls, txt, hint) {
+            const el = document.getElementById(id), l = el && el.closest('label'); if (!l) return;
+            l.querySelectorAll('.av-del,.vj-hint').forEach(t => t.remove());
+            if (txt) l.insertBefore(Object.assign(document.createElement('span'), { className: 'av-del' + (cls ? ' ' + cls : ''), textContent: txt }), el);
+            if (hint) l.appendChild(Object.assign(document.createElement('span'), { className: 'vj-hint', textContent: hint }));
+        }
+        function acoMarcarCambio(id) {
+            const v = acoVjSel; if (!v) return;
+            const campo = id === 'acoUnidad' ? 'matricula' : 'chofer', orig = v[campo], actual = unNorm(document.getElementById(id).value);
+            const l = document.getElementById(id).closest('label');
+            if (!orig) { if (actual) { l.classList.remove('av-falta'); acoMarca(id, '', '', ''); } return; }
+            if (actual === unNorm(orig)) acoMarca(id, '', 'del viaje', id === 'acoUnidad' ? 'Viene del viaje. Si hace falta, elegí otra.' : 'Viene del viaje. Si hace falta, elegí otro.');
+            else acoMarca(id, 'cam', 'cambiado', `En el viaje figura ${orig}.`);
+        }
+        function acoPintarViaje(v) {
+            acoQuitarMarcas();
+            const a = acoAcopioDeDestino(v.destino);
+            const marcas = { acoFecha: v.fecha, acoUnidad: v.matricula, acoChofer: v.chofer, acoMonte: v.origen };
+            Object.keys(marcas).forEach(id => {
+                if (marcas[id]) acoMarca(id, '', 'del viaje', id === 'acoUnidad' ? 'Viene del viaje. Si hace falta, elegí otra.' : (id === 'acoChofer' ? 'Viene del viaje. Si hace falta, elegí otro.' : ''));
+                else if (!document.getElementById(id).value) { document.getElementById(id).closest('label').classList.add('av-falta'); acoMarca(id, 'fal', 'falta en la planilla'); }
+            });
+            if (a) acoMarca('acoAcopio', '', 'del viaje');
+            else if (!document.getElementById('acoAcopio').value) { document.getElementById('acoAcopio').closest('label').classList.add('av-falta'); acoMarca('acoAcopio', 'fal', v.destino ? 'no está en la lista' : 'falta en la planilla', v.destino ? `El destino del viaje es ${v.destino}: elegí el acopio o agregalo a la lista.` : ''); }
+            acoMarca('acoKg', '', '', v.kgDesc ? `Descargados en destino según la planilla: ${xNf(v.kgDesc)} kg (solo referencia).` : '');
+            ['acoUnidad', 'acoChofer'].forEach(acoMarcarCambio);
+            const ok = document.getElementById('acoVjOk'), falt = v.faltan.filter(f => f !== 'destino' || !a);
+            const lista = falt.join(', ').replace(/, ([^,]*)$/, ' ni $1');
+            ok.className = 'vj-ok' + (falt.length ? ' warn' : ''); ok.style.display = 'flex';
+            ok.innerHTML = `<span>Viaje <b>N° ${xEsc(v.num)}</b> · hoja ${xEsc(v.hoja)}</span><span>${xEsc(v.origen || 'sin monte')} → <b>${xEsc(v.destino || 'sin destino')}</b></span>${v.estado ? `<span>Estado: <b>${xEsc(v.estado)}</b></span>` : ''}${falt.length ? `<span>La planilla no trae ${xEsc(lista)} de este viaje: completalo a mano. Lo que escribas queda en Acopios, la planilla no se toca.</span>` : ''}<span class="x" role="button" tabindex="0" onclick="acoOtroViaje()">Elegir otro viaje</span>`;
+        }
         function acoElegirViaje(i) {
-            const box = document.getElementById('acoViajesBox'), r = box && box._lista && box._lista[i]; if (!r) return;
-            acoViajeSel = acoViajeClave(r);
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
-            set('acoFecha', acoFechaInput(r.fechaDescarga));
-            const dest = xNormMonte(xLimpio(r.destino)), a = acoNombres().find(x => xNormMonte(x.nombre) === dest);
-            if (a) set('acoAcopio', a.id);
-            set('acoChofer', xLimpio(r.chofer).toUpperCase()); set('acoKg', acoKgDePeso(r.peso)); set('acoViaje', r.viajeNum == null ? '' : String(r.viajeNum).trim()); set('acoMonte', xLimpio(r.origen));
-            const sum = document.getElementById('acoViajeSum');
-            sum.style.display = 'flex';
-            sum.innerHTML = `<span>Monte de origen: <b>${xEsc(r.origen)}</b></span><span>Viaje: <b>N° ${xEsc(r.viajeNum == null ? '—' : r.viajeNum)}</b></span><span>Chofer: <b>${xEsc(r.chofer)}</b></span><span>Peso: <b>${xNf(acoKgDePeso(r.peso))} kg</b></span><span>Descarga: <b>${acoFechaCorta(r.fechaDescarga)}</b></span>${a ? '' : `<span style="color:#B54708">El destino “${xEsc(r.destino)}” no está en la lista de acopios: elegilo a mano o agregalo.</span>`}`;
-            acoMarcarDelViaje(true); acoRenderViajes();
+            const dd = document.getElementById('acoVjDD'), v = dd && dd._lista && dd._lista[i]; if (!v) return;
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val == null ? '' : val; };
+            set('acoViaje', v.num);
+            set('acoFecha', v.fecha ? acoFechaInput(v.fecha) : '');
+            const a = acoAcopioDeDestino(v.destino); set('acoAcopio', a ? a.id : '');
+            set('acoUnidad', v.matricula); set('acoChofer', v.chofer); set('acoMonte', v.origen);
+            acoVjSel = v; acoRenderBusqueda(); acoPintarViaje(v);
+            const kg = document.getElementById('acoKg'); if (kg && !kg.value) setTimeout(() => { try { kg.focus({ preventScroll: true }); } catch (e) {} }, 50);
         }
         function acoResetViaje() {
-            acoViajeSel = null; acoMarcarDelViaje(false);
-            const s = document.getElementById('acoViajeSum'); if (s) { s.style.display = 'none'; s.innerHTML = ''; }
+            acoVjSel = null; acoQuitarMarcas();
+            const ok = document.getElementById('acoVjOk'); if (ok) { ok.style.display = 'none'; ok.innerHTML = ''; }
+        }
+        function acoOtroViaje() {
+            acoResetViaje(); const inp = document.getElementById('acoViaje'); inp.value = ''; acoRenderBusqueda(); inp.focus();
         }
         (function () {
-            const inp = document.getElementById('acoUnidad');
-            if (inp) { inp.addEventListener('input', () => { acoResetViaje(); acoViajesMas = false; acoRenderViajes(); }); inp.addEventListener('change', () => { const b = document.getElementById('acoViajesBox'); if (!b || b._uni !== unNorm(inp.value)) acoRenderViajes(); }); }
-            const limp = acoLimpiarForm; acoLimpiarForm = function () { limp.apply(this, arguments); acoResetViaje(); acoRenderViajes(); };
+            const inp = document.getElementById('acoViaje');
+            if (inp) {
+                inp.addEventListener('input', () => { if (acoVjSel) acoResetViaje(); acoRenderBusqueda(); });
+                inp.addEventListener('focus', () => acoRenderBusqueda());
+                inp.addEventListener('blur', () => setTimeout(() => { const dd = document.getElementById('acoVjDD'); if (dd && document.activeElement !== inp) dd.style.display = 'none'; }, 150));
+                inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const dd = document.getElementById('acoVjDD'); if (dd && dd._lista && dd._lista.length && dd.style.display !== 'none') { e.preventDefault(); acoElegirViaje(0); } } });
+            }
+            ['acoUnidad', 'acoChofer'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => acoMarcarCambio(id)); });
+            ['acoFecha', 'acoMonte', 'acoAcopio'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => { const l = el.closest('label'); if (el.value && l.classList.contains('av-falta')) { l.classList.remove('av-falta'); acoMarca(id, '', '', ''); } }); });
+            const limp = acoLimpiarForm; acoLimpiarForm = function () { limp.apply(this, arguments); acoResetViaje(); acoRenderBusqueda(); };
             const ed = acoEditar; acoEditar = function (id) {
-                ed.apply(this, arguments); acoResetViaje(); acoRenderViajes();
-                const r = acoRegistros().find(x => x.id === id), box = document.getElementById('acoViajesBox');
-                if (r && r.viaje && box && box._lista) { const i = box._lista.findIndex(v => String(v.viajeNum).trim() === String(r.viaje).trim()); if (i >= 0) { acoViajeSel = acoViajeClave(box._lista[i]); acoRenderViajes(); } }
+                ed.apply(this, arguments); acoResetViaje();
+                const r = acoRegistros().find(x => x.id === id);
+                if (r && r.viaje) { const v = acoBuscarViajes(r.viaje).find(x => x.num.toUpperCase() === String(r.viaje).trim().toUpperCase()); if (v) { acoVjSel = v; acoPintarViaje(v); } }
+                acoRenderBusqueda();
             };
-            const ab = abrirModalAcopios; abrirModalAcopios = function () { ab.apply(this, arguments); acoRenderViajes(); };
             const ps = window.processSheet;
-            window.processSheet = function () { const r = ps.apply(this, arguments); setTimeout(() => { try { if (document.getElementById('acopiosModal').style.display === 'block') acoRenderViajes(); } catch (e) {} }, 100); return r; };
+            window.processSheet = function () { const r = ps.apply(this, arguments); acoVjCache = null; return r; };
         })();
 
 </script>
