@@ -3287,6 +3287,23 @@
 </style>
 
 <style>
+/* ===================== v4.25.0 — Aviso de acopios, nueva pregunta ===================== */
+.al-ban{border:1px solid #F5C77E;background:#FFFBEB;border-radius:14px;padding:14px 16px;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 8px rgba(181,71,8,.08)}
+.al-ban .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;color:#B54708}
+.al-ban .al-top{display:flex;gap:8px;align-items:flex-start}.al-ban .al-top>div{flex:1;min-width:0}
+.al-ban h4{margin:0 0 2px;font-size:15px;color:#7A2E0E}.al-ban p{margin:0 0 8px;font-size:12.5px;color:#92400E}
+.al-ban .rows{display:flex;flex-direction:column;gap:5px}
+.al-ban .rw{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12.5px;color:#4B5563;background:#fff;border:1px solid #FDE7C2;border-radius:9px;padding:6px 10px}
+.al-ban .rw b{color:#14181F}.al-ban .rw .kg{margin-left:auto;font-weight:700;color:#14181F;font-variant-numeric:tabular-nums}
+.al-ban .vj{font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 7px;background:#FEE4E2;color:#B42318}.al-ban .vj.ok{background:#EEF1F4;color:#4B5563}
+.al-ban .acc{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.al-ban .acc button{border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600;border:1px solid #DDE3E8;background:#fff;color:#14181F;cursor:pointer}
+.al-ban .acc button.p{background:#0F766E;border-color:#0F766E;color:#fff}
+.al-ban .cerrar{border:none;background:none;color:#9AA4AF;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.ri-borrar{border:none;background:#EEF1F4;color:#4B5563;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
+.ri-resp .ri-nueva{float:right;margin:-2px 0 6px 10px;display:inline-flex;align-items:center;gap:6px;border:1px solid #0F766E;background:#fff;color:#0F766E;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.ri-resp .ri-nueva .svg-ic{width:14px;height:14px;stroke:#0F766E}
+@media (max-width:900px){.al-ban{padding:12px;gap:10px}.al-ban .ic{display:none}.al-ban .rw .kg{margin-left:0}.ri-resp .ri-nueva{float:none;display:flex;margin:0 0 8px auto}}
 /* ===================== v4.23.0 — Rango de consumo y viaje en Acopios ===================== */
 .co-card{margin-top:12px}
 .co-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
@@ -3376,7 +3393,7 @@
 </button>
 <div class="nav-group">
 <div class="nav-group-label">Principal</div>
-<button class="side-nav-item active" id="navDashboard" onclick="mostrarPantalla('dashboard')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>Dashboard</button>
+<button class="side-nav-item active" id="navDashboard" onclick="mostrarPantalla('dashboard')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>Inicio</button>
 <button class="side-nav-item" id="navAnalytics" onclick="mostrarPantalla('analytics')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span>Histórico de Gráficos</button>
 <button class="side-nav-item" id="navHistoricoChofer" onclick="mostrarPantalla('historicoChofer')"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></span>Histórico de Viajes de Chofer</button>
 <button class="side-nav-item" onclick="document.getElementById('excelFile').click()"><span class="ic"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>Cargar Planilla</button>
@@ -3418,7 +3435,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.24.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.25.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -4975,7 +4992,7 @@
     // Acceso rápido para saltar a cualquier sección del sidebar sin usar el mouse,
     // con filtrado en vivo y navegación por teclado (flechas + Enter).
     const CMDK_ITEMS = [
-        { label: 'Dashboard', ic: `<svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`, grupo: 'Principal', accion: () => mostrarPantalla('dashboard') },
+        { label: 'Inicio', ic: `<svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`, grupo: 'Principal', accion: () => mostrarPantalla('dashboard') },
         { label: 'Histórico de Gráficos', ic: `<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`, grupo: 'Principal', accion: () => mostrarPantalla('analytics') },
         { label: 'Histórico de Viajes de Chofer', ic: `<svg class="svg-ic" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>`, grupo: 'Principal', accion: () => mostrarPantalla('historicoChofer') },
         { label: 'Cargar Planilla', ic: `<svg class="svg-ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`, grupo: 'Principal', accion: () => document.getElementById('excelFile').click() },
@@ -12712,7 +12729,7 @@
         function usrEditar(cod) { usrEditando = decodeURIComponent(cod); usrRenderForm(); document.getElementById('usrForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         function usrRenderForm() {
             const box = document.getElementById('usrForm'), pant = usrPantallas();
-            if (usrEditando === null) { box.innerHTML = '<div class="x-h3">Permisos</div><p class="x-mut" style="margin:8px 0 0;">Tocá <b>+ Nuevo usuario</b> o <b>Editar</b> en un usuario para ver y cambiar sus permisos.</p><p class="x-mut">El <b>Dashboard</b> lo ven todos. <b>Configuración</b> y <b>Usuarios y permisos</b> son solo del administrador.</p>'; return; }
+            if (usrEditando === null) { box.innerHTML = '<div class="x-h3">Permisos</div><p class="x-mut" style="margin:8px 0 0;">Tocá <b>+ Nuevo usuario</b> o <b>Editar</b> en un usuario para ver y cambiar sus permisos.</p><p class="x-mut">El <b>Inicio</b> lo ven todos. <b>Configuración</b> y <b>Usuarios y permisos</b> son solo del administrador.</p>'; return; }
             const vig = usuariosVigentes(), u = usrEditando ? vig.usuarios.find(x => x.usuario.toLowerCase() === usrEditando.toLowerCase()) : null;
             const nuevo = !u, p = u ? u.permisos : { pantallas: pant.map(x => x.id), exportar: true, editar: false }, admin = u && u.rol === 'admin';
             const yo = u && usuarioSesion && u.usuario.toLowerCase() === usuarioSesion.usuario.toLowerCase();
@@ -15255,6 +15272,99 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             window.processSheet = function () { const r = ps.apply(this, arguments); acoVjCache = null; return r; };
         })();
 
+        /* ---------- v4.25: aviso de madera por levantar, nueva pregunta, Histórico de Gráficos sin el inicio ---------- */
+        const AV_OCULTO_KEY = 'panelForestal_acoAvisoOculto';
+        const avHoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+        let avCerradoSesion = false;
+        function avPendientes() {
+            let regs = []; try { regs = acoRegistros(); } catch (e) { return null; }
+            const nom = {}; try { acoNombres().forEach(a => { nom[a.id] = a.nombre; }); } catch (e) {}
+            const ahora = Date.now(), grupos = {};
+            regs.forEach(r => {
+                const kg = acoPendKg(r); if (!(kg > 0)) return;
+                const g = grupos[r.acopioId] = grupos[r.acopioId] || { id: r.acopioId, nombre: nom[r.acopioId] || 'Acopio sin nombre', kg: 0, regs: [], dias: 0, parcial: 0 };
+                const f = new Date(r.fecha), dias = isNaN(f.getTime()) ? 0 : Math.max(0, Math.floor((ahora - f.getTime()) / 864e5));
+                g.kg += kg; g.regs.push(r); g.dias = Math.max(g.dias, dias); if (r.estado === 'parcial') g.parcial++;
+            });
+            const lista = Object.values(grupos).sort((a, b) => b.dias - a.dias || b.kg - a.kg);
+            return { lista, kg: lista.reduce((a, g) => a + g.kg, 0), n: lista.reduce((a, g) => a + g.regs.length, 0), dias: lista.reduce((a, g) => Math.max(a, g.dias), 0) };
+        }
+        const avHace = d => d === 0 ? 'de hoy' : (d === 1 ? 'hace 1 día' : `hace ${d} días`);
+        function avRender() {
+            const info = avPendientes(), puede = typeof usrPuedeVer !== 'function' || usrPuedeVer('acopios');
+            const nb = document.getElementById('navAcopios');
+            if (nb) {
+                let s = nb.querySelector('.x-nav-badge');
+                if (info && info.n && puede) { if (!s) { s = document.createElement('span'); s.className = 'x-nav-badge'; nb.appendChild(s); } s.textContent = info.n; s.title = `${info.n} ${info.n === 1 ? 'registro' : 'registros'} con madera por levantar`; }
+                else if (s) s.remove();
+            }
+            let ban = document.getElementById('acoAvisoInicio');
+            if (!ban) { const tb = document.querySelector('.main-container > .topbar'); if (!tb) return; tb.insertAdjacentHTML('afterend', '<div class="al-ban" id="acoAvisoInicio" style="display:none" role="status"></div>'); ban = document.getElementById('acoAvisoInicio'); }
+            const enInicio = document.getElementById('tabDashboard') && document.getElementById('tabDashboard').classList.contains('active');
+            let oculto = ''; try { oculto = localStorage.getItem(AV_OCULTO_KEY) || ''; } catch (e) {}
+            if (!info || !info.n || !puede || !enInicio || avCerradoSesion || oculto === avHoy()) { ban.style.display = 'none'; return; }
+            const viajes = g => { const v = g.regs.map(r => String(r.viaje || '').trim()).filter(Boolean); if (!v.length) return ''; const m = v.slice(0, 3); return ` · ${v.length === 1 ? 'viaje' : 'viajes'} ${m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' + m[m.length - 1] : m[0]}${v.length > 3 ? ` y ${v.length - 3} más` : ''}`; };
+            const n = info.lista.length;
+            ban.style.display = 'flex';
+            ban.innerHTML = `<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><rect x="9" y="14" width="6" height="7"/></svg></div>
+<div style="flex:1;min-width:0"><div class="al-top"><div><h4>Hay madera por levantar en ${n === 1 ? '1 acopio' : n + ' acopios'}</h4><p>${xNf(info.kg)} kg en ${info.n === 1 ? '1 registro' : info.n + ' registros'}. ${info.dias ? `Lo más viejo se dejó ${avHace(info.dias)}.` : 'Todo se dejó hoy.'}</p></div><button type="button" class="cerrar" aria-label="Cerrar el aviso" title="Cerrar" onclick="avCerradoSesion=true; avRender();">×</button></div>
+<div class="rows">${info.lista.map(g => `<div class="rw"><b>${xEsc(g.nombre)}</b><span>${g.regs.length === 1 ? '1 registro' : g.regs.length + ' registros'}${xEsc(viajes(g))}${g.parcial ? ` · ${g.parcial === 1 ? 'levantado en parte' : g.parcial + ' levantados en parte'}` : ''}</span><span class="vj${g.dias >= 3 ? '' : ' ok'}">${g.regs.length > 1 ? 'el más viejo ' : ''}${avHace(g.dias)}</span><span class="kg">${xNf(g.kg)} kg</span></div>`).join('')}</div>
+<div class="acc"><button type="button" class="p" onclick="mostrarPantalla('acopios')">Ver en Acopios</button><button type="button" onclick="try{localStorage.setItem(AV_OCULTO_KEY, avHoy())}catch(e){} avRender();">Ocultar hasta mañana</button></div></div>`;
+        }
+        (function () {
+            // Fila en "Pendientes de revisión"
+            const ca = window.actualizarCentroAlertas;
+            if (typeof ca === 'function') window.actualizarCentroAlertas = function () {
+                const r = ca.apply(this, arguments);
+                try {
+                    const box = document.getElementById('alertasBody'), info = avPendientes();
+                    if (box && info && info.n && (typeof usrPuedeVer !== 'function' || usrPuedeVer('acopios'))) box.insertAdjacentHTML('afterbegin', `<div class="alerta-fila" onclick="mostrarPantalla('acopios')" title="Madera dejada en acopios que falta levantar"><span>Acopios · madera por levantar</span><span class="alerta-num hay">${info.n} pend. <small>${xNf(info.kg)} kg</small></span></div>`);
+                    avRender();
+                } catch (e) {}
+                return r;
+            };
+            // Histórico de Gráficos: sin el resumen ni la pregunta del inicio
+            const vis = actualizarVisibilidadPanelDashboard;
+            actualizarVisibilidadPanelDashboard = function (mostrar) {
+                vis.apply(this, arguments);
+                const ri = document.getElementById('resumenInteligente'); if (ri) ri.style.display = mostrar ? '' : 'none';
+                setTimeout(avRender, 0);
+            };
+            const st = switchTab;
+            switchTab = function (tab) {
+                const r = st.apply(this, arguments), graf = tab === 'analytics';
+                const h1 = document.querySelector('.topbar-title h1'), p = document.querySelector('.topbar-title p');
+                if (h1) h1.textContent = graf ? 'Histórico de Gráficos' : 'Panel de Control Estadístico Forestal';
+                if (p) p.textContent = graf ? 'Evolución de los meses guardados y de la planilla cargada' : 'Monitoreo logístico de rendimiento, esfuerzo y carga de madera sobre las rutas';
+                return r;
+            };
+            // Acopios: al guardar o borrar, actualizar el aviso
+            const ar = acoRender; acoRender = function () { const r = ar.apply(this, arguments); try { avRender(); } catch (e) {} return r; };
+            // Asistente: botón para hacer una pregunta nueva
+            const box = document.getElementById('riRespuesta');
+            if (box && window.MutationObserver) {
+                const poner = () => {
+                    if (!box.classList.contains('on') || !box.textContent.trim() || box.querySelector('.ri-nueva')) return;
+                    box.insertAdjacentHTML('afterbegin', '<button type="button" class="ri-nueva" onclick="riNuevaPregunta()" title="Borrar la respuesta y escribir otra pregunta"><svg class="svg-ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg> Nueva pregunta</button>');
+                };
+                new MutationObserver(poner).observe(box, { childList: true, attributes: true, attributeFilter: ['class'] });
+            }
+            const inp = document.getElementById('riPregunta');
+            if (inp) {
+                const form = inp.closest('form');
+                if (form && !form.querySelector('.ri-borrar')) {
+                    inp.insertAdjacentHTML('afterend', '<button type="button" class="ri-borrar" aria-label="Borrar la pregunta" title="Borrar la pregunta" onclick="riNuevaPregunta()" style="display:none">×</button>');
+                    const b = form.querySelector('.ri-borrar'), sync = () => { b.style.display = inp.value ? '' : 'none'; };
+                    inp.addEventListener('input', sync); sync();
+                }
+            }
+            setTimeout(avRender, 300);
+        })();
+        function riNuevaPregunta() {
+            const inp = document.getElementById('riPregunta'), box = document.getElementById('riRespuesta');
+            if (box) { box.classList.remove('on'); box.innerHTML = ''; }
+            if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+        }
 </script>
 </body>
 </html>
