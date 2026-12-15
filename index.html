@@ -3286,6 +3286,40 @@
 }
 </style>
 
+<style>
+/* ===================== v4.23.0 — Rango de consumo y viaje en Acopios ===================== */
+.co-card{margin-top:12px}
+.co-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.co-top div span{display:block;font-size:11.5px;color:#7B8794}.co-top div b{font-size:22px;color:#14181F;font-variant-numeric:tabular-nums}
+.co-gauge{position:relative;height:12px;background:#EEF1F4;border-radius:99px;margin:16px 0 4px}
+.co-gauge .band{position:absolute;top:0;bottom:0;background:#BFE6DF;border-radius:99px}
+.co-gauge .pt{position:absolute;top:-5px;width:4px;height:22px;background:#0F766E;border-radius:3px;transform:translateX(-2px)}
+.co-ejes{display:flex;justify-content:space-between;font-size:11px;color:#7B8794}
+.co-ch{position:relative;height:120px;display:flex;align-items:flex-end;gap:6px;margin-top:14px;border-bottom:1px solid #DDE3E8}
+.co-ch .bd{position:absolute;left:0;right:0;background:rgba(15,118,110,.10);border-top:1px dashed #5BB5A8;border-bottom:1px dashed #5BB5A8}
+.co-ch .m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.co-ch .m i{display:block;width:70%;border-radius:4px 4px 0 0;background:#0F766E}.co-ch .m i.f{background:#F79009}.co-ch .m i.a{background:#0B4F4A}
+.co-ch .m em{font-style:normal;font-size:9.5px;color:#4B5563;margin-bottom:2px}
+.co-ms{display:flex;gap:6px}.co-ms span{flex:1;text-align:center;font-size:10.5px;color:#7B8794}
+.co-nota{font-size:11.5px;color:#7B8794;margin-top:10px;line-height:1.45}
+.co-tag{display:inline-block;font-size:10.5px;font-weight:600;background:#EFF4FF;color:#1D4ED8;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.av-box{grid-column:1/-1;border:1px solid #DDE3E8;border-radius:10px;background:#F8FAFB;padding:8px 10px}
+.av-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:#4B5563;margin-bottom:6px}
+.av-h select{padding:3px 6px;font-size:11.5px;width:auto!important}
+.av-row{display:grid;grid-template-columns:18px 64px 92px minmax(0,1fr) 78px;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-size:12.3px;cursor:pointer;border:1px solid transparent}
+.av-row:hover{background:#fff}
+.av-row.sel{background:#E6F3F1;border-color:#5BB5A8}
+.av-row .rd{width:14px;height:14px;border-radius:50%;border:2px solid #9AA4AF}
+.av-row.sel .rd{border-color:#0F766E;background:radial-gradient(#0F766E 45%,transparent 50%)}
+.av-row b{color:#14181F}.av-row .r{font-size:11px;color:#7B8794;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-row .k{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.av-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;background:#E6F3F1;border-radius:10px;padding:9px 12px;font-size:12.3px;color:#0B5F59}
+.av-sum b{color:#14181F}
+.av-del{align-self:flex-start;font-size:10px;font-weight:700;color:#0F766E;background:#E6F3F1;border-radius:99px;padding:0 6px;margin-left:4px}
+@media (max-width:900px){.av-row{grid-template-columns:16px 52px minmax(0,1fr) 66px}.av-row .fe{display:none}.av-row .r{white-space:normal;line-height:1.3}.co-ch .m em{display:none}}
+.un-col{display:flex;flex-direction:column;min-width:0}
+.av-row .x-chip{margin-left:4px;font-size:10px}
+</style>
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3362,7 +3396,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.22.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.23.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -4500,9 +4534,11 @@
 <label>Fecha y hora<input id="acoFecha" type="datetime-local"/></label>
 <label>Acopio<select id="acoAcopio"></select></label>
 <label>Unidad (matrícula)<input autocomplete="off" id="acoUnidad" list="acoListaUnidades" maxlength="20" placeholder="Ej: RTP3355" type="text"/></label>
+<div class="av-box" id="acoViajesBox" style="display:none"></div><div class="av-sum" id="acoViajeSum" style="display:none"></div>
 <label>Chofer<input autocomplete="off" id="acoChofer" list="acoListaChoferes" maxlength="60" placeholder="Ej: BOCA" type="text"/></label>
 <label>Kg dejados<input id="acoKg" min="0" placeholder="Ej: 12500" step="1" type="number"/></label>
-<label>Viaje (opcional)<input autocomplete="off" id="acoViaje" maxlength="20" placeholder="N° de viaje" type="text"/></label>
+<label>N° de viaje<input autocomplete="off" id="acoViaje" maxlength="20" placeholder="Se completa al elegir el viaje" type="text"/></label>
+<label>Monte de origen<input autocomplete="off" id="acoMonte" maxlength="80" placeholder="Se completa al elegir el viaje" type="text"/></label>
 <label class="x-full">Observación<input autocomplete="off" id="acoObs" maxlength="200" placeholder="Opcional" type="text"/></label>
 </div>
 <details class="aco-lev" id="acoLevBox"><summary>Datos de levantado</summary>
@@ -4524,7 +4560,7 @@
 </div>
 <div class="x-card" style="margin-top:12px; overflow:hidden;">
 <div class="x-tabla-top"><b>Registros</b><select id="acoFiltroAcopio" onchange="acoRenderTabla()"></select><select id="acoFiltroEstado" onchange="acoRenderTabla()"><option value="">Todos los estados</option><option value="pendiente">Pendientes</option><option value="parcial">Levantados en parte</option><option value="levantado">Levantados</option></select><input autocomplete="off" id="acoFiltroTexto" oninput="acoRenderTabla()" placeholder="Unidad, chofer u observación…" type="search"/></div>
-<div style="overflow-x:auto;"><table class="modal-table x-tabla"><thead><tr><th>Fecha</th><th>Acopio</th><th>Unidad</th><th>Chofer</th><th class="text-right">Kg</th><th>Viaje</th><th>Estado</th><th>Levantado</th><th class="text-right">Kg pendientes</th><th>Observación</th><th class="text-center">Acciones</th></tr></thead><tbody id="acoTablaBody"></tbody></table></div>
+<div style="overflow-x:auto;"><table class="modal-table x-tabla"><thead><tr><th>Fecha</th><th>Acopio</th><th>Unidad</th><th>Chofer</th><th class="text-right">Kg</th><th>Viaje</th><th>Monte de origen</th><th>Estado</th><th>Levantado</th><th class="text-right">Kg pendientes</th><th>Observación</th><th class="text-center">Acciones</th></tr></thead><tbody id="acoTablaBody"></tbody></table></div>
 </div>
 </div>
 </div>
@@ -12363,7 +12399,7 @@
             xGuardar(ACO_NOM_KEY, acoNombres().filter(x => x.id !== id)); acoRender();
         }
         function acoLimpiarForm() {
-            ['acoEditId', 'acoUnidad', 'acoChofer', 'acoKg', 'acoViaje', 'acoObs', 'acoFechaLev', 'acoUnidadLev', 'acoChoferLev', 'acoKgLev'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            ['acoEditId', 'acoUnidad', 'acoChofer', 'acoKg', 'acoViaje', 'acoMonte', 'acoObs', 'acoFechaLev', 'acoUnidadLev', 'acoChoferLev', 'acoKgLev'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
             document.getElementById('acoFecha').value = acoAhoraLocal();
             document.getElementById('acoEstado').value = 'pendiente';
             document.getElementById('acoLevBox').open = false;
@@ -12380,7 +12416,7 @@
             const kgLev = parseFloat(String(v('acoKgLev')).replace(',', '.'));
             if (estado === 'parcial' && !(kgLev > 0 && kgLev < kg)) { showError('Para "levantado en parte" indicá los kg levantados (menos que los dejados).'); return; }
             const l = acoRegistros(), idEd = v('acoEditId');
-            const reg = { id: idEd || 'acr_' + Date.now(), fecha: v('acoFecha') || acoAhoraLocal(), acopioId, unidad, chofer, kg, viaje: xLimpio(v('acoViaje')), obs: xLimpio(v('acoObs')), estado,
+            const reg = { id: idEd || 'acr_' + Date.now(), fecha: v('acoFecha') || acoAhoraLocal(), acopioId, unidad, chofer, kg, viaje: xLimpio(v('acoViaje')), monte: xLimpio(v('acoMonte')), obs: xLimpio(v('acoObs')), estado,
                 fechaLev: estado === 'pendiente' ? '' : (v('acoFechaLev') || acoAhoraLocal()), unidadLev: estado === 'pendiente' ? '' : xLimpio(v('acoUnidadLev')).toUpperCase(), choferLev: estado === 'pendiente' ? '' : xLimpio(v('acoChoferLev')).toUpperCase(),
                 kgLev: estado === 'levantado' ? (kgLev > 0 ? kgLev : kg) : (estado === 'parcial' ? kgLev : 0), creadoPor: (typeof operadorActual === 'function' ? operadorActual() : '') };
             const i = l.findIndex(r => r.id === reg.id);
@@ -12390,7 +12426,7 @@
         function acoEditar(id, levantar) {
             const r = acoRegistros().find(x => x.id === id); if (!r) return;
             const s = (k, val) => { document.getElementById(k).value = val == null ? '' : val; };
-            s('acoEditId', r.id); s('acoFecha', r.fecha); s('acoAcopio', r.acopioId); s('acoUnidad', r.unidad); s('acoChofer', r.chofer); s('acoKg', r.kg); s('acoViaje', r.viaje); s('acoObs', r.obs);
+            s('acoEditId', r.id); s('acoFecha', r.fecha); s('acoAcopio', r.acopioId); s('acoUnidad', r.unidad); s('acoChofer', r.chofer); s('acoKg', r.kg); s('acoViaje', r.viaje); s('acoMonte', r.monte); s('acoObs', r.obs);
             s('acoEstado', levantar ? 'levantado' : r.estado); s('acoFechaLev', r.fechaLev || (levantar ? acoAhoraLocal() : '')); s('acoUnidadLev', r.unidadLev); s('acoChoferLev', r.choferLev); s('acoKgLev', r.kgLev || (levantar ? r.kg : ''));
             document.getElementById('acoLevBox').open = !!levantar || r.estado !== 'pendiente';
             document.getElementById('acoFormTitulo').textContent = levantar ? 'Marcar como levantado' : 'Editar registro';
@@ -12430,15 +12466,15 @@
         }
         function acoFiltrados() {
             const fa = document.getElementById('acoFiltroAcopio').value, fe = document.getElementById('acoFiltroEstado').value, q = xNormMonte(document.getElementById('acoFiltroTexto').value || '');
-            return acoRegistros().filter(r => (!fa || r.acopioId === fa) && (!fe || r.estado === fe) && (!q || xNormMonte([r.unidad, r.chofer, r.obs, r.viaje, r.unidadLev, r.choferLev].join(' ')).includes(q)))
+            return acoRegistros().filter(r => (!fa || r.acopioId === fa) && (!fe || r.estado === fe) && (!q || xNormMonte([r.unidad, r.chofer, r.obs, r.viaje, r.monte, r.unidadLev, r.choferLev].join(' ')).includes(q)))
                 .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
         }
         function acoRenderTabla() {
             const nom = {}; acoNombres().forEach(a => { nom[a.id] = a.nombre; });
             const l = acoFiltrados(), body = document.getElementById('acoTablaBody');
             const chip = r => r.estado === 'levantado' ? '<span class="x-chip ok">Levantado</span>' : (r.estado === 'parcial' ? '<span class="x-chip j">En parte</span>' : '<span class="x-chip pe">Por levantar</span>');
-            body.innerHTML = l.length ? l.map(r => `<tr><td>${acoFechaTxt(r.fecha)}</td><td><b>${xEsc(nom[r.acopioId] || '(acopio borrado)')}</b></td><td>${xEsc(r.unidad || '—')}</td><td>${xEsc(r.chofer || '—')}</td><td class="text-right">${xNf(r.kg)}</td><td>${xEsc(r.viaje || '')}</td><td>${chip(r)}</td><td>${r.estado === 'pendiente' ? '—' : `${acoFechaTxt(r.fechaLev)}${r.unidadLev || r.choferLev ? ' · ' + xEsc([r.unidadLev, r.choferLev].filter(Boolean).join(' / ')) : ''}${r.estado === 'parcial' ? ' · ' + xNf(r.kgLev) + ' kg' : ''}`}</td><td class="text-right ${acoPendKg(r) ? 'x-amb' : ''}">${xNf(acoPendKg(r))}</td><td class="wrap">${xEsc(r.obs || '')}</td><td class="text-center" style="white-space:nowrap;">${r.estado !== 'levantado' ? `<button type="button" class="x-btn-mini teal" onclick="acoEditar('${r.id}', true)">Levantar</button> ` : ''}<button type="button" class="x-btn-mini" onclick="acoEditar('${r.id}')">Editar</button> <button type="button" class="x-btn-mini rojo" onclick="acoBorrar('${r.id}')">Borrar</button></td></tr>`).join('')
-                : '<tr><td colspan="11" style="text-align:center; color:#7B8794; padding:16px;">No hay registros con estos filtros.</td></tr>';
+            body.innerHTML = l.length ? l.map(r => `<tr><td>${acoFechaTxt(r.fecha)}</td><td><b>${xEsc(nom[r.acopioId] || '(acopio borrado)')}</b></td><td>${xEsc(r.unidad || '—')}</td><td>${xEsc(r.chofer || '—')}</td><td class="text-right">${xNf(r.kg)}</td><td>${xEsc(r.viaje || '')}</td><td>${xEsc(r.monte || '')}</td><td>${chip(r)}</td><td>${r.estado === 'pendiente' ? '—' : `${acoFechaTxt(r.fechaLev)}${r.unidadLev || r.choferLev ? ' · ' + xEsc([r.unidadLev, r.choferLev].filter(Boolean).join(' / ')) : ''}${r.estado === 'parcial' ? ' · ' + xNf(r.kgLev) + ' kg' : ''}`}</td><td class="text-right ${acoPendKg(r) ? 'x-amb' : ''}">${xNf(acoPendKg(r))}</td><td class="wrap">${xEsc(r.obs || '')}</td><td class="text-center" style="white-space:nowrap;">${r.estado !== 'levantado' ? `<button type="button" class="x-btn-mini teal" onclick="acoEditar('${r.id}', true)">Levantar</button> ` : ''}<button type="button" class="x-btn-mini" onclick="acoEditar('${r.id}')">Editar</button> <button type="button" class="x-btn-mini rojo" onclick="acoBorrar('${r.id}')">Borrar</button></td></tr>`).join('')
+                : '<tr><td colspan="12" style="text-align:center; color:#7B8794; padding:16px;">No hay registros con estos filtros.</td></tr>';
         }
         async function acoExportar() {
             if (typeof ExcelJS === 'undefined') { showError('No se pudo cargar la librería de Excel (revisá la conexión a internet).'); return; }
@@ -12447,12 +12483,12 @@
             if (!l.length) { showError('No hay registros de acopio para exportar con los filtros actuales.'); return; }
             const wb = new ExcelJS.Workbook(), usados = new Set(), gen = 'Generado el ' + new Date().toLocaleString('es-ES', { hour12: false });
             const ws = wb.addWorksheet(xNombreHoja('Registros', usados));
-            const cols = [{ h: 'Fecha', w: 16 }, { h: 'Acopio', w: 26 }, { h: 'Unidad', w: 11 }, { h: 'Chofer', w: 18 }, { h: 'Kg dejados', w: 11 }, { h: 'Viaje', w: 10 }, { h: 'Estado', w: 13 }, { h: 'Fecha levantado', w: 16 }, { h: 'Unidad que levantó', w: 12 }, { h: 'Chofer que levantó', w: 18 }, { h: 'Kg levantados', w: 11 }, { h: 'Kg por levantar', w: 11 }, { h: 'Observación', w: 34 }];
+            const cols = [{ h: 'Fecha', w: 16 }, { h: 'Acopio', w: 26 }, { h: 'Unidad', w: 11 }, { h: 'Chofer', w: 18 }, { h: 'Kg dejados', w: 11 }, { h: 'Viaje', w: 10 }, { h: 'Estado', w: 13 }, { h: 'Fecha levantado', w: 16 }, { h: 'Unidad que levantó', w: 12 }, { h: 'Chofer que levantó', w: 18 }, { h: 'Kg levantados', w: 11 }, { h: 'Kg por levantar', w: 11 }, { h: 'Observación', w: 34 }, { h: 'Monte de origen', w: 26 }];
             xEncabezadoExcel(ws, 'Acopios — registros', gen, cols);
             const est = r => r.estado === 'levantado' ? 'Levantado' : (r.estado === 'parcial' ? 'Levantado en parte' : 'Por levantar');
-            const fmt = [null, null, null, null, '#,##0', null, null, null, null, null, '#,##0', '#,##0', null];
-            l.forEach(r => xFilaExcel(ws, [r.fecha ? new Date(r.fecha) : '', nom[r.acopioId] || '(acopio borrado)', r.unidad, r.chofer, Number(r.kg) || 0, r.viaje, est(r), r.fechaLev ? new Date(r.fechaLev) : '', r.unidadLev, r.choferLev, r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0), acoPendKg(r), r.obs], { fmt, colores: acoPendKg(r) ? { 12: 'FFB9770E' } : {} }));
-            xFilaExcel(ws, ['TOTAL', l.length + ' registros', null, null, l.reduce((a, r) => a + (Number(r.kg) || 0), 0), null, null, null, null, null, l.reduce((a, r) => a + (r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0)), 0), l.reduce((a, r) => a + acoPendKg(r), 0), null], { fmt, negrita: true, color: 'FFFFFFFF', fondo: 'FF0E1A1F' });
+            const fmt = [null, null, null, null, '#,##0', null, null, null, null, null, '#,##0', '#,##0', null, null];
+            l.forEach(r => xFilaExcel(ws, [r.fecha ? new Date(r.fecha) : '', nom[r.acopioId] || '(acopio borrado)', r.unidad, r.chofer, Number(r.kg) || 0, r.viaje, est(r), r.fechaLev ? new Date(r.fechaLev) : '', r.unidadLev, r.choferLev, r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0), acoPendKg(r), r.obs, r.monte || ''], { fmt, colores: acoPendKg(r) ? { 12: 'FFB9770E' } : {} }));
+            xFilaExcel(ws, ['TOTAL', l.length + ' registros', null, null, l.reduce((a, r) => a + (Number(r.kg) || 0), 0), null, null, null, null, null, l.reduce((a, r) => a + (r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0)), 0), l.reduce((a, r) => a + acoPendKg(r), 0), null, null], { fmt, negrita: true, color: 'FFFFFFFF', fondo: 'FF0E1A1F' });
             ws.views = [{ state: 'frozen', ySplit: 4 }];
             const wsS = wb.addWorksheet(xNombreHoja('Stock por acopio', usados));
             xEncabezadoExcel(wsS, 'Madera por levantar en cada acopio', gen, [{ h: 'Acopio', w: 28 }, { h: 'Registros', w: 10 }, { h: 'Por levantar', w: 11 }, { h: 'Kg dejados', w: 12 }, { h: 'Kg levantados', w: 12 }, { h: 'Kg por levantar', w: 13 }]);
@@ -14921,13 +14957,13 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             });
             if (unViajes()) {
                 const wa = wb.addWorksheet('Resumen ' + anio);
-                const ca = [{ h: 'Unidad', w: 12 }, { h: 'Tipo', w: 13 }, ...UN_MESES.map(m => ({ h: m, w: 9, num: true, fmt: LX_N0 })), { h: 'Km del año', w: 12, num: true, fmt: LX_N0 }, { h: 'Viajes', w: 8, num: true, fmt: LX_N0 }, { h: 'Días', w: 7, num: true, fmt: '0' }, { h: 'Litros', w: 10, num: true, fmt: LX_N0 }, { h: 'KM/L', w: 7, num: true, fmt: '0.00' }, { h: 'Services', w: 8, num: true, fmt: '0' }];
+                const ca = [{ h: 'Unidad', w: 12 }, { h: 'Tipo', w: 13 }, ...UN_MESES.map(m => ({ h: m, w: 9, num: true, fmt: LX_N0 })), { h: 'Km del año', w: 12, num: true, fmt: LX_N0 }, { h: 'Viajes', w: 8, num: true, fmt: LX_N0 }, { h: 'Días', w: 7, num: true, fmt: '0' }, { h: 'Litros', w: 10, num: true, fmt: LX_N0 }, { h: 'KM/L', w: 7, num: true, fmt: '0.00' }, { h: 'Rango óptimo desde', w: 10, num: true, fmt: '0.00' }, { h: 'Rango óptimo hasta', w: 10, num: true, fmt: '0.00' }, { h: 'Services', w: 8, num: true, fmt: '0' }];
                 lxPrepararHoja(wa, ca.map(c => c.w));
                 let ra = lxBanda(wa, 2, ca.length + 1, 'Resumen anual de unidades · ' + anio, 'Km según la planilla cargada · ' + gen); ra = lxEncabezado(wa, ra, ca);
                 const fs = unDatosAnio(anio).sort((a, b) => unNorm(a.u.mat).localeCompare(unNorm(b.u.mat)));
                 const t = { mes: Array(12).fill(0), km: 0, n: 0, dias: 0, lt: 0, kmL: 0, serv: 0 };
-                fs.forEach((f, i) => { ra = lxFila(wa, ra, [f.u.mat, unTipoTxt(f.u.tipo), ...f.mes.map(x => x || null), f.km, f.n, f.dias, f.lt, f.kml || null, f.serv], ca, { zebra: i % 2 === 1 }); f.mes.forEach((x, j) => t.mes[j] += x); t.km += f.km; t.n += f.n; t.dias += f.dias; t.lt += f.lt; t.kmL += f.kml * f.lt; t.serv += f.serv; });
-                lxFila(wa, ra, ['TOTAL', '', ...t.mes, t.km, t.n, t.dias, t.lt, t.lt ? t.kmL / t.lt : null, t.serv], ca, { negrita: true, fondo: LX.osc, color: LX.blanco, borde: {}, alto: 24 });
+                fs.forEach((f, i) => { ra = lxFila(wa, ra, [f.u.mat, unTipoTxt(f.u.tipo), ...f.mes.map(x => x || null), f.km, f.n, f.dias, f.lt, f.kml || null, f.rango ? f.rango.desde : null, f.rango ? f.rango.hasta : null, f.serv], ca, { zebra: i % 2 === 1 }); f.mes.forEach((x, j) => t.mes[j] += x); t.km += f.km; t.n += f.n; t.dias += f.dias; t.lt += f.lt; t.kmL += f.kml * f.lt; t.serv += f.serv; });
+                lxFila(wa, ra, ['TOTAL', '', ...t.mes, t.km, t.n, t.dias, t.lt, t.lt ? t.kmL / t.lt : null, null, null, t.serv], ca, { negrita: true, fondo: LX.osc, color: LX.blanco, borde: {}, alto: 24 });
             }
             const wm = wb.addWorksheet('Historial');
             const cm = [{ h: 'Matrícula', w: 12 }, { h: 'Fecha', w: 12 }, { h: 'Movimiento', w: 12 }, { h: 'Km', w: 12, num: true, fmt: LX_N0 }, { h: 'Detalle', w: 40 }];
@@ -14993,6 +15029,144 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
                 }).catch(() => {});
             };
             setInterval(reabrir, 700);
+        })();
+
+</script>
+<script>
+
+        /* =====================================================================
+           v4.23.0 — RANGO ÓPTIMO DE CONSUMO (Unidades) y VIAJE EN ACOPIOS
+           Rango óptimo: KM/L de cada mes del año (solo viajes con km y litros), centro = promedio
+           de esos meses, rango = ± un desvío. Por ahora solo informativo; queda disponible en
+           window.unRangoConsumo(matricula, anio) para usarlo más adelante en las liquidaciones.
+           ===================================================================== */
+        function unConsumo(u, anio) {
+            const c = unCalc(u), mes = Array.from({ length: 12 }, () => ({ k: 0, l: 0 }));
+            c.vs.forEach(v => { if (v.f && v.f.getFullYear() === anio && v.km > 0 && v.lt > 0) { const x = mes[v.f.getMonth()]; x.k += v.km; x.l += v.lt; } });
+            const kml = mes.map(x => x.l > 0 ? x.k / x.l : 0), con = kml.filter(v => v > 0);
+            if (!con.length) return { anio, kml, n: 0 };
+            const prom = con.reduce((a, b) => a + b, 0) / con.length;
+            const sd = con.length > 1 ? Math.sqrt(con.reduce((a, b) => a + (b - prom) ** 2, 0) / con.length) : 0;
+            let ultMes = -1; kml.forEach((v, i) => { if (v > 0) ultMes = i; });
+            return { anio, kml, n: con.length, prom, sd, desde: prom - sd, hasta: prom + sd, ultMes, ult: ultMes >= 0 ? kml[ultMes] : 0 };
+        }
+        window.unRangoConsumo = function (mat, anio) {
+            const u = unLeer().lista.find(x => unNorm(x.mat) === unNorm(mat)); if (!u) return null;
+            const r = unConsumo(u, anio || unAnioDef()); return r.n >= 2 ? { desde: r.desde, hasta: r.hasta, promedio: r.prom, meses: r.n } : null;
+        };
+        function unTarjetaConsumo(u) {
+            const anio = unAnioDef(), r = unConsumo(u, anio), f2 = v => xNf(v, 2);
+            let h = `<div class="x-card un-sec co-card"><div class="x-h3">Consumo de combustible · rango óptimo <span class="co-tag">Solo informativo por ahora</span></div>`;
+            if (!unViajes()) return h + '<div class="co-nota">Cargá la planilla para calcular el rango de consumo de esta unidad.</div></div>';
+            if (r.n < 2) return h + `<div class="co-nota">${r.n ? `Hay un solo mes con km y litros en ${anio} (${f2(r.ult)} KM/L).` : `No hay viajes de esta unidad con km y litros en ${anio}.`} Hacen falta al menos 2 meses para calcular el rango.</div></div>`;
+            const lo = r.desde, hi = r.hasta, M = UN_MESES;
+            const gmin = Math.min(lo, r.ult, ...r.kml.filter(Boolean)) - 0.1, gmax = Math.max(hi, r.ult, ...r.kml) + 0.1, pc = v => ((v - gmin) / (gmax - gmin) * 100).toFixed(1);
+            const vals = r.kml.filter(Boolean), vmin = Math.min(...vals, lo) - 0.04, vmax = Math.max(...vals, hi) + 0.04, hh = v => ((v - vmin) / (vmax - vmin) * 100).toFixed(1);
+            const colUlt = r.ult < lo ? '#B54708' : '#0F766E';
+            h += `<div class="co-top"><div><span>Rango óptimo ${anio}</span><b>${f2(lo)} – ${f2(hi)} KM/L</b></div><div><span>Promedio del año</span><b>${f2(r.prom)}</b></div><div><span>${M[r.ultMes]} (último mes)</span><b style="color:${colUlt}">${f2(r.ult)}</b></div></div>
+<div class="co-gauge"><div class="band" style="left:${pc(lo)}%;width:${Math.max(1, pc(hi) - pc(lo)).toFixed(1)}%"></div><div class="pt" style="left:${pc(r.ult)}%"></div></div>
+<div class="co-ejes"><span>${f2(gmin)}</span><span>${f2((gmin + gmax) / 2)}</span><span>${f2(gmax)} KM/L</span></div>
+<div class="co-ch"><div class="bd" style="bottom:${hh(lo)}%;height:${Math.max(1, hh(hi) - hh(lo)).toFixed(1)}%"></div>${r.kml.map(v => `<div class="m"><em>${v ? f2(v) : ''}</em><i class="${v && v < lo ? 'f' : (v > hi ? 'a' : '')}" style="height:${v ? hh(v) : 0}%"></i></div>`).join('')}</div>
+<div class="co-ms">${M.map(m => `<span>${m}</span>`).join('')}</div>
+<div class="un-ley"><span><i style="background:#0F766E"></i>Dentro del rango</span><span><i style="background:#0B4F4A"></i>Mejor que el rango</span><span><i style="background:#F79009"></i>Gastó más de lo esperado</span></div>
+<div class="co-nota">Se calcula con el promedio de KM/L de cada mes de ${anio} (${r.n} ${r.n === 1 ? 'mes' : 'meses'} de la planilla, solo viajes con km y litros): el centro es el promedio de esos meses y el rango va un desvío hacia abajo y hacia arriba. Un mes por debajo del rango gastó más combustible de lo normal para esta unidad. Se recalcula solo al cargar la planilla. Todavía no se usa en las liquidaciones.</div></div>`;
+            return h;
+        }
+        (function () {
+            const fichaOrig = unRenderFicha;
+            unRenderFicha = function () {
+                fichaOrig.apply(this, arguments);
+                const u = unSelId ? unBuscar(unLeer(), unSelId) : null; if (!u) return;
+                const g = document.querySelector('#unCuerpo .un-grid'); if (!g) return;
+                const secs = g.querySelectorAll(':scope > .un-sec'); if (secs.length < 2) return;
+                const izq = document.createElement('div'); izq.className = 'un-col';
+                g.insertBefore(izq, secs[0]); izq.appendChild(secs[0]); izq.insertAdjacentHTML('beforeend', unTarjetaConsumo(u));
+            };
+            // Columna de rango en el resumen anual
+            const datosOrig = unDatosAnio;
+            unDatosAnio = function (anio) { return datosOrig.apply(this, arguments).map(f => { const r = unConsumo(f.u, anio); f.rango = r.n >= 2 ? r : null; return f; }); };
+            const anualOrig = unRenderAnual;
+            unRenderAnual = function () {
+                anualOrig.apply(this, arguments);
+                const t = document.querySelector('#unCuerpo .un-anual-wrap table'); if (!t) return;
+                const anio = unAnio, d = unLeer(), por = {}; d.lista.forEach(u => { por[u.id] = u; });
+                const hr = t.querySelector('thead tr'); if (!hr) return;
+                hr.children[5].insertAdjacentHTML('afterend', '<th class="num">Rango óptimo KM/L</th>');
+                t.querySelectorAll('tbody tr').forEach(tr => {
+                    const m = /unIr\('ficha','([^']+)'\)/.exec(tr.getAttribute('onclick') || ''), u = m && por[m[1]];
+                    let txt = '';
+                    if (u) { const r = unConsumo(u, anio); txt = r.n >= 2 ? `${xNf(r.desde, 2)} – ${xNf(r.hasta, 2)}` : '—'; }
+                    if (tr.children[5]) tr.children[5].insertAdjacentHTML('afterend', `<td class="num">${txt}</td>`);
+                });
+            };
+        })();
+
+        /* ---------- Acopios: elegir el viaje que dejó la madera ---------- */
+        let acoViajeSel = null, acoViajesMas = false;
+        const acoViajeClave = r => `${r.viajeNum == null ? '' : String(r.viajeNum).trim()}|${r.fechaDescarga ? r.fechaDescarga.getTime() : ''}|${unNorm(r.matricula)}`;
+        const acoFechaCorta = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        const acoFechaInput = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        const acoKgDePeso = p => { const n = Number(p) || 0; return n > 0 && n < 200 ? Math.round(n * 1000) : Math.round(n); };
+        function acoViajesDeUnidad(texto) {
+            const q = unNorm(texto); if (q.length < 3 || typeof workbookData === 'undefined' || !workbookData) return [];
+            return xRegistrosLibro().filter(r => {
+                if (!(r.fechaDescarga instanceof Date) || isNaN(r.fechaDescarga.getTime())) return false;
+                let m = ''; try { m = unNorm(matriculaLimpiaDeRegistro(r)); } catch (e) { m = unNorm(r.matricula); }
+                return m === q || unNorm(r.matricula) === q || unNorm(r.chofer) === q;
+            }).sort((a, b) => b.fechaDescarga - a.fechaDescarga);
+        }
+        function acoRenderViajes() {
+            const box = document.getElementById('acoViajesBox'); if (!box) return;
+            const uni = document.getElementById('acoUnidad').value, todos = acoViajesDeUnidad(uni);
+            if (!todos.length) { box.style.display = 'none'; box.innerHTML = ''; box._lista = []; box._uni = unNorm(uni); return; }
+            const modo = (document.getElementById('acoViajesModo') || {}).value || 'acopio';
+            const aAco = todos.filter(r => /ACOPIO/i.test(String(r.destino)));
+            const base = (modo === 'todos' || !aAco.length ? todos : aAco), lista = base.slice(0, acoViajesMas ? 15 : 6);
+            const usados = new Set(acoRegistros().filter(r => r.id !== document.getElementById('acoEditId').value && r.viaje).map(r => unNorm(r.unidad) + '|' + String(r.viaje).trim()));
+            box.style.display = 'block';
+            box.innerHTML = `<div class="av-h"><span>Viaje que dejó la madera · ${(modo === 'todos' || !aAco.length ? todos : aAco).length} ${todos.length === 1 ? 'viaje' : 'viajes'} de ${xEsc(unNorm(uni))}</span><select id="acoViajesModo" onchange="acoRenderViajes()"><option value="acopio"${modo !== 'todos' ? ' selected' : ''}${aAco.length ? '' : ' disabled'}>Solo viajes a acopios</option><option value="todos"${modo === 'todos' || !aAco.length ? ' selected' : ''}>Todos los viajes</option></select></div>` +
+                lista.map((r, i) => {
+                    const k = acoViajeClave(r), usado = r.viajeNum != null && String(r.viajeNum).trim() && usados.has(unNorm(uni) + '|' + String(r.viajeNum).trim());
+                    return `<div class="av-row${acoViajeSel === k ? ' sel' : ''}" role="button" tabindex="0" onclick="acoElegirViaje(${i})"><span class="rd"></span><b>N° ${xEsc(r.viajeNum == null || r.viajeNum === '' ? '—' : r.viajeNum)}</b><span class="fe">${acoFechaCorta(r.fechaDescarga)}</span><span class="r">${xEsc(r.origen)} → <b>${xEsc(r.destino)}</b>${usado ? ' <span class="x-chip gr">ya cargado</span>' : ''}</span><span class="k">${xNf(acoKgDePeso(r.peso))} kg</span></div>`;
+                }).join('') + (base.length > lista.length && !acoViajesMas ? '<button type="button" class="x-btn-mini" style="margin:6px 8px 2px" onclick="acoViajesMas=true; acoRenderViajes();">Ver más viajes</button>' : (base.length > lista.length ? '<div class="un-sub" style="padding:4px 8px">Se muestran los 15 más recientes.</div>' : ''));
+            box._lista = lista; box._uni = unNorm(uni);
+        }
+        function acoMarcarDelViaje(on) {
+            ['acoFecha', 'acoAcopio', 'acoChofer', 'acoKg', 'acoViaje', 'acoMonte'].forEach(id => {
+                const el = document.getElementById(id); if (!el) return; const l = el.closest('label'); if (!l) return;
+                let t = l.querySelector('.av-del'); if (on && !t) { t = document.createElement('span'); t.className = 'av-del'; t.textContent = 'del viaje'; l.insertBefore(t, el); }
+                if (!on && t) t.remove();
+            });
+        }
+        function acoElegirViaje(i) {
+            const box = document.getElementById('acoViajesBox'), r = box && box._lista && box._lista[i]; if (!r) return;
+            acoViajeSel = acoViajeClave(r);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
+            set('acoFecha', acoFechaInput(r.fechaDescarga));
+            const dest = xNormMonte(xLimpio(r.destino)), a = acoNombres().find(x => xNormMonte(x.nombre) === dest);
+            if (a) set('acoAcopio', a.id);
+            set('acoChofer', xLimpio(r.chofer).toUpperCase()); set('acoKg', acoKgDePeso(r.peso)); set('acoViaje', r.viajeNum == null ? '' : String(r.viajeNum).trim()); set('acoMonte', xLimpio(r.origen));
+            const sum = document.getElementById('acoViajeSum');
+            sum.style.display = 'flex';
+            sum.innerHTML = `<span>Monte de origen: <b>${xEsc(r.origen)}</b></span><span>Viaje: <b>N° ${xEsc(r.viajeNum == null ? '—' : r.viajeNum)}</b></span><span>Chofer: <b>${xEsc(r.chofer)}</b></span><span>Peso: <b>${xNf(acoKgDePeso(r.peso))} kg</b></span><span>Descarga: <b>${acoFechaCorta(r.fechaDescarga)}</b></span>${a ? '' : `<span style="color:#B54708">El destino “${xEsc(r.destino)}” no está en la lista de acopios: elegilo a mano o agregalo.</span>`}`;
+            acoMarcarDelViaje(true); acoRenderViajes();
+        }
+        function acoResetViaje() {
+            acoViajeSel = null; acoMarcarDelViaje(false);
+            const s = document.getElementById('acoViajeSum'); if (s) { s.style.display = 'none'; s.innerHTML = ''; }
+        }
+        (function () {
+            const inp = document.getElementById('acoUnidad');
+            if (inp) { inp.addEventListener('input', () => { acoResetViaje(); acoViajesMas = false; acoRenderViajes(); }); inp.addEventListener('change', () => { const b = document.getElementById('acoViajesBox'); if (!b || b._uni !== unNorm(inp.value)) acoRenderViajes(); }); }
+            const limp = acoLimpiarForm; acoLimpiarForm = function () { limp.apply(this, arguments); acoResetViaje(); acoRenderViajes(); };
+            const ed = acoEditar; acoEditar = function (id) {
+                ed.apply(this, arguments); acoResetViaje(); acoRenderViajes();
+                const r = acoRegistros().find(x => x.id === id), box = document.getElementById('acoViajesBox');
+                if (r && r.viaje && box && box._lista) { const i = box._lista.findIndex(v => String(v.viajeNum).trim() === String(r.viaje).trim()); if (i >= 0) { acoViajeSel = acoViajeClave(box._lista[i]); acoRenderViajes(); } }
+            };
+            const ab = abrirModalAcopios; abrirModalAcopios = function () { ab.apply(this, arguments); acoRenderViajes(); };
+            const ps = window.processSheet;
+            window.processSheet = function () { const r = ps.apply(this, arguments); setTimeout(() => { try { if (document.getElementById('acopiosModal').style.display === 'block') acoRenderViajes(); } catch (e) {} }, 100); return r; };
         })();
 
 </script>
