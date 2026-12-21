@@ -3359,6 +3359,38 @@
 .un-col{display:flex;flex-direction:column;min-width:0}
 .av-row .x-chip{margin-left:4px;font-size:10px}
 </style>
+<style>
+/* ===================== v4.26.0 — Acopios por monte de origen ===================== */
+        /* v4.26: madera por acopio y monte de origen */
+        .am-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px 4px; }
+        .am-top .x-sub { margin: 0; flex: 1 1 260px; }
+        .am-tg { display: inline-flex; border: 1px solid #C9D1D9; border-radius: 8px; overflow: hidden; }
+        .am-tg button { border: 0; background: #fff; padding: 5px 11px; font-size: 12px; cursor: pointer; color: #4B5563; font-weight: 600; }
+        .am-tg button.on { background: #0F766E; color: #fff; }
+        .am-falta { margin: 8px 14px 0; background: #FFFAEB; border: 1px solid #FEDF89; color: #7A2E0E; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .am-falta b { color: #7A2E0E; } .am-falta .x-btn-mini { margin-left: auto; }
+        .am-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; padding: 10px 14px 14px; }
+        .am-aco { border: 1px solid #DDE3E8; border-radius: 10px; overflow: hidden; background: #fff; }
+        .am-h { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #F8FAFB; border-bottom: 1px solid #EEF1F4; }
+        .am-h .nm { min-width: 0; } .am-h b { display: block; font-size: 13.5px; color: #14181F; } .am-h small { display: block; color: #7B8794; font-size: 11.5px; }
+        .am-h .kg { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; color: #B54708; white-space: nowrap; font-size: 13px; }
+        .am-h .kg.cero { color: #067647; }
+        .am-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 12px; border-bottom: 1px solid #F1F3F5; cursor: pointer; font-size: 12.5px; }
+        .am-row:last-child { border-bottom: 0; } .am-row:hover { background: #F4FBFA; }
+        .am-row .mt { font-weight: 600; color: #14181F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .am-row .k { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: #14181F; white-space: nowrap; }
+        .am-row .k.cero { color: #067647; font-weight: 600; }
+        .am-row .vj { color: #7B8794; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .am-row .dt { text-align: right; color: #7B8794; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .am-row .bar { grid-column: 1 / -1; height: 4px; background: #EEF1F4; border-radius: 99px; overflow: hidden; margin-top: 3px; }
+        .am-row .bar i { display: block; height: 100%; background: #0F766E; border-radius: 99px; }
+        .am-row.sin .mt { color: #B54708; } .am-row.sin .bar i { background: #F79009; } .am-row.sin { background: #FFFCF5; }
+        .am-vacio { padding: 6px 14px 14px; color: #7B8794; font-size: 12.5px; }
+        .am-tag { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 99px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; background: #E6F3F1; color: #0B5F59; white-space: nowrap; }
+        .am-tag.falta { background: #FEF3C7; color: #B54708; }
+        tr.am-sel td { background: #F4FBFA; }
+        @media (max-width: 900px) { .am-row .mt { white-space: normal; } .am-row .dt { white-space: normal; } .am-grid { grid-template-columns: 1fr; padding: 8px 10px 12px; } .am-top { padding: 10px 10px 2px; } .am-falta { margin: 8px 10px 0; } }
+</style>
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3435,7 +3467,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.25.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.26.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -15365,6 +15397,187 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             if (box) { box.classList.remove('on'); box.innerHTML = ''; }
             if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
         }
+        /* ---------- v4.26: monte de origen desde la planilla y madera por acopio y monte ---------- */
+        const AM_SIN = '__sin_monte__';
+        let amSoloPend = true;
+        const amMonteDe = r => xLimpio(r && r.monte);
+        // Viajes de la planilla con ese número exacto, y los datos que se pueden tomar sin dudas.
+        function acoDatosDeViaje(num) {
+            num = String(num == null ? '' : num).trim().toUpperCase(); if (!num) return null;
+            const l = acoTodosLosViajes().filter(v => v.num.toUpperCase() === num); if (!l.length) return null;
+            const uno = k => { const s = [...new Set(l.map(v => xLimpio(v[k])).filter(Boolean))]; return s.length === 1 ? s[0] : ''; };
+            return { lista: l, monte: uno('origen'), unidad: uno('matricula'), chofer: uno('chofer') };
+        }
+        // Completa el monte (y la unidad o el chofer si están vacíos) de los registros guardados, buscando su N° de viaje en la planilla.
+        function acoCompletarDesdePlanilla(avisar) {
+            if (typeof workbookData === 'undefined' || !workbookData) return 0;
+            const l = acoRegistros(), hechos = [];
+            l.forEach(r => {
+                if (amMonteDe(r) || !String(r.viaje || '').trim()) return;
+                const d = acoDatosDeViaje(r.viaje); if (!d || !d.monte) return;
+                r.monte = d.monte; r.monteDesde = 'planilla';
+                if (!xLimpio(r.unidad) && d.unidad) r.unidad = d.unidad.toUpperCase();
+                if (!xLimpio(r.chofer) && d.chofer) r.chofer = d.chofer.toUpperCase();
+                hechos.push(String(r.viaje).trim());
+            });
+            if (hechos.length && xGuardar(ACO_REG_KEY, l) && avisar) {
+                const v = hechos.slice(0, 3), lista = v.length > 1 ? v.slice(0, -1).join(', ') + ' y ' + v[v.length - 1] : v[0];
+                mostrarAviso(`Se completó el monte de origen de ${hechos.length === 1 ? '1 registro' : hechos.length + ' registros'} con la planilla (${hechos.length === 1 ? 'viaje' : 'viajes'} ${lista}${hechos.length > 3 ? ` y ${hechos.length - 3} más` : ''}).`, 'ok');
+            }
+            return hechos.length;
+        }
+        // Por qué un registro sigue sin monte.
+        function amPorQue(r) {
+            if (!String(r.viaje || '').trim()) return 'no tiene N° de viaje';
+            if (typeof workbookData === 'undefined' || !workbookData) return 'falta cargar la planilla para buscar el viaje';
+            const d = acoDatosDeViaje(r.viaje);
+            if (!d) return 'el viaje no está en la planilla cargada';
+            return d.lista.length > 1 && !d.monte ? 'el viaje figura más de una vez con montes distintos' : 'la planilla no trae el monte de ese viaje';
+        }
+        function amSinMonte() { return acoRegistros().filter(r => !amMonteDe(r) && (!amSoloPend || acoPendKg(r) > 0)); }
+        function amRender() {
+            const box = document.getElementById('amBody'); if (!box) return;
+            const nom = {}; acoNombres().forEach(a => { nom[a.id] = a.nombre; });
+            const regs = acoRegistros().filter(r => !amSoloPend || acoPendKg(r) > 0), grupos = {};
+            regs.forEach(r => {
+                const g = grupos[r.acopioId] = grupos[r.acopioId] || { id: r.acopioId, nombre: nom[r.acopioId] || '(acopio borrado)', pend: 0, dej: 0, n: 0, montes: {} };
+                const mk = amMonteDe(r) ? xNormMonte(r.monte) : AM_SIN;
+                const m = g.montes[mk] = g.montes[mk] || { clave: mk, nombre: mk === AM_SIN ? 'Sin monte de origen' : amMonteDe(r), pend: 0, dej: 0, lev: 0, viajes: [], n: 0 };
+                const p = acoPendKg(r), lev = r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || (r.estado === 'levantado' ? Number(r.kg) || 0 : 0));
+                m.pend += p; m.dej += Number(r.kg) || 0; m.lev += lev; m.n++; if (String(r.viaje || '').trim()) m.viajes.push(String(r.viaje).trim());
+                g.pend += p; g.dej += Number(r.kg) || 0; g.n++;
+            });
+            const lista = Object.values(grupos).sort((a, b) => b.pend - a.pend || a.nombre.localeCompare(b.nombre));
+            document.getElementById('amTgPend').classList.toggle('on', amSoloPend); document.getElementById('amTgTodo').classList.toggle('on', !amSoloPend);
+            const sin = amSinMonte(), fb = document.getElementById('amFalta');
+            if (sin.length) {
+                const motivos = {}; sin.forEach(r => { const m = amPorQue(r); motivos[m] = (motivos[m] || 0) + 1; });
+                fb.style.display = 'flex';
+                fb.innerHTML = `<span><b>${sin.length === 1 ? '1 registro sigue' : sin.length + ' registros siguen'} sin monte de origen.</b> ${sin.length === 1 ? 'Motivo' : 'Motivos'}: ${xEsc(Object.keys(motivos).map(k => motivos[k] > 1 ? `${k} (${motivos[k]})` : k).join(' · '))}. Completalo con Editar.</span><button type="button" class="x-btn-mini" onclick="amVer('', '${AM_SIN}')">Ver cuáles</button>`;
+            } else { fb.style.display = 'none'; fb.innerHTML = ''; }
+            if (!lista.length) { box.innerHTML = `<div class="am-vacio">${amSoloPend ? 'No hay madera por levantar en ningún acopio.' : 'Todavía no hay registros de acopio.'}</div>`; return; }
+            const vjTxt = v => { if (!v.length) return 'sin N° de viaje'; const m = v.slice(0, 3); return `${v.length === 1 ? 'viaje' : 'viajes'} ${m.join(', ')}${v.length > 3 ? ` y ${v.length - 3} más` : ''}`; };
+            box.innerHTML = '<div class="am-grid">' + lista.map(g => {
+                const ms = Object.values(g.montes).sort((a, b) => (a.clave === AM_SIN) - (b.clave === AM_SIN) || b.pend - a.pend || b.dej - a.dej), base = amSoloPend ? g.pend : g.dej, cuantos = ms.filter(m => m.clave !== AM_SIN).length;
+                return `<div class="am-aco"><div class="am-h"><div class="nm"><b>${xEsc(g.nombre)}</b><small>${cuantos ? (cuantos === 1 ? '1 monte' : cuantos + ' montes') + ' · ' : ''}${g.n === 1 ? '1 registro' : g.n + ' registros'}</small></div><span class="kg${g.pend ? '' : ' cero'}">${g.pend ? xNf(g.pend) + ' kg por levantar' : 'Todo levantado'}</span></div>` +
+                    ms.map(m => { const val = amSoloPend ? m.pend : m.dej, pct = base > 0 ? Math.max(3, Math.round(val / base * 100)) : 0;
+                        return `<div class="am-row${m.clave === AM_SIN ? ' sin' : ''}" role="button" tabindex="0" onclick="amVer('${xEsc(g.id)}', '${xEsc(m.clave).replace(/'/g, '&#39;')}')" title="Ver estos registros en la tabla"><span class="mt">${xEsc(m.nombre)}</span><span class="k${m.pend ? '' : ' cero'}">${m.pend ? xNf(m.pend) + ' kg' : 'levantado'}</span><span class="vj">${xEsc(vjTxt(m.viajes))}</span><span class="dt">dejados ${xNf(m.dej)}${m.lev ? ' · levantados ' + xNf(m.lev) : ''}</span><span class="bar"><i style="width:${pct}%"></i></span></div>`; }).join('') + '</div>';
+            }).join('') + '</div>';
+        }
+        function amVer(acopioId, clave) {
+            const fa = document.getElementById('acoFiltroAcopio'), fm = document.getElementById('acoFiltroMonte'), fe = document.getElementById('acoFiltroEstado');
+            if (fa) fa.value = acopioId || '';
+            if (fm) { amOpcionesMonte(); fm.value = clave || ''; }
+            if (fe && amSoloPend && fe.value === 'levantado') fe.value = '';
+            acoRenderTabla();
+            const t = document.getElementById('acoTablaBody'); if (t) t.closest('.x-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function amOpcionesMonte() {
+            const fm = document.getElementById('acoFiltroMonte'); if (!fm) return;
+            const prev = fm.value, vistos = {};
+            acoRegistros().forEach(r => { if (amMonteDe(r)) vistos[xNormMonte(r.monte)] = vistos[xNormMonte(r.monte)] || amMonteDe(r); });
+            const hay = acoRegistros().some(r => !amMonteDe(r));
+            fm.innerHTML = '<option value="">Todos los montes</option>' + Object.keys(vistos).sort().map(k => `<option value="${xEsc(k)}">${xEsc(vistos[k])}</option>`).join('') + (hay ? `<option value="${AM_SIN}">Sin monte de origen</option>` : '');
+            fm.value = [...fm.options].some(o => o.value === prev) ? prev : '';
+        }
+        function amListaMontes() {
+            const dl = document.getElementById('acoListaMontes'); if (!dl) return;
+            const s = new Map(), add = n => { n = xLimpio(n); if (n && !/ACOPIO/i.test(n) && !s.has(xNormMonte(n))) s.set(xNormMonte(n), n); };
+            try { acoTodosLosViajes().forEach(v => add(v.origen)); } catch (e) {}
+            try { (JSON.parse(localStorage.getItem('panelForestal_montesGuardados')) || []).forEach(m => add(m && m.nombre)); } catch (e) {}
+            acoRegistros().forEach(r => add(r.monte));
+            dl.innerHTML = [...s.values()].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${xEsc(n)}">`).join('');
+        }
+        // Si el número escrito coincide con un solo viaje de la planilla, se toma ese viaje sin tener que tocar la lista.
+        function amTomarViajeExacto() {
+            if (acoVjSel) return false;
+            const inp = document.getElementById('acoViaje'), d = acoDatosDeViaje(inp && inp.value); if (!d || d.lista.length !== 1) return false;
+            const v = d.lista[0], set = (id, val) => { const el = document.getElementById(id); if (el && !el.value && val) el.value = val; };
+            set('acoUnidad', v.matricula); set('acoChofer', v.chofer); set('acoMonte', v.origen);
+            const fe = document.getElementById('acoFecha'); if (fe && v.fecha && fe.dataset.manual !== '1') fe.value = acoFechaInput(v.fecha);
+            const a = acoAcopioDeDestino(v.destino); if (a) set('acoAcopio', a.id);
+            acoVjSel = v; acoRenderBusqueda(); acoPintarViaje(v);
+            return true;
+        }
+        (function () {
+            // Tarjeta nueva entre el formulario y la tabla
+            const grid = document.querySelector('#acopiosModal .aco-grid');
+            if (grid && !document.getElementById('amCard')) grid.insertAdjacentHTML('afterend', `<div class="x-card" id="amCard" style="margin-top:12px; overflow:hidden;">
+<div class="am-top"><div><div class="x-h3">Madera por acopio y monte de origen</div><p class="x-sub">El monte sale del viaje en la planilla. Tocá un monte para ver sus registros abajo.</p></div><div class="am-tg"><button type="button" id="amTgPend" onclick="amSoloPend=true; amRender();">Por levantar</button><button type="button" id="amTgTodo" onclick="amSoloPend=false; amRender();">Todo</button></div></div>
+<div class="am-falta" id="amFalta" style="display:none"></div><div id="amBody"></div></div>`);
+            // Filtro por monte en la tabla
+            const fe = document.getElementById('acoFiltroEstado');
+            if (fe && !document.getElementById('acoFiltroMonte')) fe.insertAdjacentHTML('afterend', '<select id="acoFiltroMonte" onchange="acoRenderTabla()"><option value="">Todos los montes</option></select>');
+            const ft = document.getElementById('acoFiltroTexto'); if (ft) ft.placeholder = 'Unidad, chofer, viaje, monte u observación…';
+            // Sugerencias al escribir el monte a mano
+            const im = document.getElementById('acoMonte');
+            if (im && !document.getElementById('acoListaMontes')) { im.setAttribute('list', 'acoListaMontes'); im.insertAdjacentHTML('afterend', '<datalist id="acoListaMontes"></datalist>'); im.placeholder = 'Sale del viaje; si no, escribilo'; }
+            const af = acoFiltrados;
+            acoFiltrados = function () {
+                const fm = (document.getElementById('acoFiltroMonte') || {}).value || '';
+                return af.apply(this, arguments).filter(r => !fm || (fm === AM_SIN ? !amMonteDe(r) : xNormMonte(r.monte) === fm));
+            };
+            const rt = acoRenderTabla;
+            acoRenderTabla = function () {
+                const r = rt.apply(this, arguments), l = acoFiltrados(), body = document.getElementById('acoTablaBody');
+                if (body && l.length) [...body.rows].forEach((tr, i) => {
+                    const reg = l[i], td = tr.cells[6]; if (!reg || !td) return;
+                    td.innerHTML = amMonteDe(reg) ? xEsc(reg.monte) + (reg.monteDesde === 'planilla' ? '<span class="am-tag" title="Se completó con la planilla">de la planilla</span>' : '') : `<span class="am-tag falta" title="${xEsc(amPorQue(reg))}">falta</span>`;
+                });
+                return r;
+            };
+            const ar = acoRender;
+            acoRender = function () { amListaMontes(); amOpcionesMonte(); const r = ar.apply(this, arguments); amRender(); return r; };
+            const ab = abrirModalAcopios;
+            abrirModalAcopios = function () { acoCompletarDesdePlanilla(true); return ab.apply(this, arguments); };
+            // Al guardar: si el viaje está en la planilla y el monte quedó vacío, se completa
+            const gu = acoGuardar;
+            acoGuardar = function () {
+                amTomarViajeExacto();
+                const im = document.getElementById('acoMonte'), d = !xLimpio(im.value) && acoDatosDeViaje(document.getElementById('acoViaje').value);
+                if (d && d.monte) im.value = d.monte;
+                return gu.apply(this, arguments);
+            };
+            // La fecha del viaje reemplaza la de ahora, salvo que la hayan cambiado a mano
+            const ifh = document.getElementById('acoFecha'); if (ifh) ifh.addEventListener('input', () => { ifh.dataset.manual = '1'; });
+            const lf = acoLimpiarForm; acoLimpiarForm = function () { const r = lf.apply(this, arguments); if (ifh) delete ifh.dataset.manual; return r; };
+            // Al salir del campo del número
+            const iv = document.getElementById('acoViaje');
+            if (iv) iv.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== iv) amTomarViajeExacto(); }, 180));
+            // El viaje deja la madera de pasada: si su destino no es un acopio, se mantiene el acopio que ya estaba elegido
+            const ev = acoElegirViaje;
+            acoElegirViaje = function () {
+                const s = document.getElementById('acoAcopio'), antes = s ? s.value : '';
+                const r = ev.apply(this, arguments);
+                if (s && !s.value && antes) { s.value = antes; if (acoVjSel) acoPintarViaje(acoVjSel); }
+                return r;
+            };
+            // Planilla nueva: completar los registros que esperaban ese viaje
+            const ps = window.processSheet;
+            window.processSheet = function () { const r = ps.apply(this, arguments); setTimeout(() => { try { if (acoCompletarDesdePlanilla(false)) { const m = document.getElementById('acopiosModal'); if (m && m.style.display === 'block') acoRender(); else if (typeof avRender === 'function') avRender(); } } catch (e) {} }, 0); return r; };
+        })();
+        // Excel: la hoja de stock pasa a ser por acopio y monte
+        acoExportar = async function () {
+            if (typeof ExcelJS === 'undefined') { showError('No se pudo cargar la librería de Excel (revisá la conexión a internet).'); return; }
+            const nom = {}; acoNombres().forEach(a => { nom[a.id] = a.nombre; });
+            const l = acoFiltrados();
+            if (!l.length) { showError('No hay registros de acopio para exportar con los filtros actuales.'); return; }
+            const wb = new ExcelJS.Workbook(), usados = new Set(), gen = 'Generado el ' + new Date().toLocaleString('es-ES', { hour12: false });
+            const ws = wb.addWorksheet(xNombreHoja('Registros', usados));
+            const cols = [{ h: 'Fecha', w: 16 }, { h: 'Acopio', w: 26 }, { h: 'Unidad', w: 11 }, { h: 'Chofer', w: 18 }, { h: 'Kg dejados', w: 11 }, { h: 'Viaje', w: 10 }, { h: 'Estado', w: 13 }, { h: 'Fecha levantado', w: 16 }, { h: 'Unidad que levantó', w: 12 }, { h: 'Chofer que levantó', w: 18 }, { h: 'Kg levantados', w: 11 }, { h: 'Kg por levantar', w: 11 }, { h: 'Observación', w: 34 }, { h: 'Monte de origen', w: 26 }];
+            xEncabezadoExcel(ws, 'Acopios — registros', gen, cols);
+            const est = r => r.estado === 'levantado' ? 'Levantado' : (r.estado === 'parcial' ? 'Levantado en parte' : 'Por levantar');
+            const fmt = [null, null, null, null, '#,##0', null, null, null, null, null, '#,##0', '#,##0', null, null];
+            l.forEach(r => xFilaExcel(ws, [r.fecha ? new Date(r.fecha) : '', nom[r.acopioId] || '(acopio borrado)', r.unidad, r.chofer, Number(r.kg) || 0, r.viaje, est(r), r.fechaLev ? new Date(r.fechaLev) : '', r.unidadLev, r.choferLev, r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0), acoPendKg(r), r.obs, r.monte || ''], { fmt, colores: acoPendKg(r) ? { 12: 'FFB9770E' } : {} }));
+            xFilaExcel(ws, ['TOTAL', l.length + ' registros', null, null, l.reduce((a, r) => a + (Number(r.kg) || 0), 0), null, null, null, null, null, l.reduce((a, r) => a + (r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0)), 0), l.reduce((a, r) => a + acoPendKg(r), 0), null, null], { fmt, negrita: true, color: 'FFFFFFFF', fondo: 'FF0E1A1F' });
+            ws.views = [{ state: 'frozen', ySplit: 4 }];
+            const wsS = wb.addWorksheet(xNombreHoja('Por acopio y monte', usados));
+            xEncabezadoExcel(wsS, 'Madera en cada acopio según el monte de origen', gen, [{ h: 'Acopio', w: 28 }, { h: 'Monte de origen', w: 28 }, { h: 'Registros', w: 10 }, { h: 'Viajes', w: 30 }, { h: 'Kg dejados', w: 12 }, { h: 'Kg levantados', w: 12 }, { h: 'Kg por levantar', w: 13 }]);
+            const g = {};
+            l.forEach(r => { const k = (nom[r.acopioId] || '(acopio borrado)') + '\u0001' + (amMonteDe(r) || 'Sin monte de origen'); const x = g[k] = g[k] || { n: 0, v: [], kg: 0, lev: 0, pend: 0 }; x.n++; if (String(r.viaje || '').trim()) x.v.push(String(r.viaje).trim()); x.kg += Number(r.kg) || 0; x.lev += r.estado === 'pendiente' ? 0 : (Number(r.kgLev) || 0); x.pend += acoPendKg(r); });
+            Object.keys(g).sort().forEach(k => { const [a, m] = k.split('\u0001'); xFilaExcel(wsS, [a, m, g[k].n, g[k].v.join(', '), g[k].kg, g[k].lev, g[k].pend], { fmt: [null, null, '0', null, '#,##0', '#,##0', '#,##0'], colores: m === 'Sin monte de origen' ? { 1: 'FFB9770E' } : {} }); });
+            await xDescargarLibro(wb, 'Acopios');
+        };
 </script>
 </body>
 </html>
