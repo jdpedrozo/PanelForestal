@@ -3391,6 +3391,84 @@
         tr.am-sel td { background: #F4FBFA; }
         @media (max-width: 900px) { .am-row .mt { white-space: normal; } .am-row .dt { white-space: normal; } .am-grid { grid-template-columns: 1fr; padding: 8px 10px 12px; } .am-top { padding: 10px 10px 2px; } .am-falta { margin: 8px 10px 0; } }
 </style>
+<style>
+/* ===================== v4.27.0 — Viajes del chofer resumidos y Excesos por monte ===================== */
+        .vc-res { margin: 0 0 14px; }
+        .vc-kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+        .vc-kp > div { background: #fff; border: 1px solid #DDE3E8; border-radius: 10px; padding: 8px 10px; min-width: 0; }
+        .vc-kp small { display: block; color: #7B8794; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+        .vc-kp b { display: block; font-size: 18px; color: #14181F; font-variant-numeric: tabular-nums; line-height: 1.25; }
+        .vc-kp em { display: block; font-style: normal; color: #7B8794; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .vc-kp em.exc { color: #B42318; font-weight: 600; }
+        .vc-per { color: #4B5563; font-size: 12.5px; margin: 0 0 8px; }
+        .vc-per b { color: #14181F; }
+        .vc-mon { border: 1px solid #DDE3E8; border-radius: 10px; overflow: hidden; background: #fff; }
+        .vc-mon .hd { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; background: #F8FAFB; border-bottom: 1px solid #EEF1F4; font-size: 12px; font-weight: 700; color: #0B5F59; }
+        .vc-mon .hd span { color: #7B8794; font-weight: 600; }
+        .vc-mrow { display: grid; grid-template-columns: minmax(0, 1fr) 54px 74px 62px; gap: 2px 8px; padding: 7px 12px; border-bottom: 1px solid #F1F3F5; font-size: 12.5px; align-items: center; }
+        .vc-mrow:last-child { border-bottom: 0; }
+        .vc-mrow .mt { font-weight: 600; color: #14181F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .vc-mrow .n { text-align: right; font-variant-numeric: tabular-nums; color: #14181F; white-space: nowrap; }
+        .vc-mrow .n small { color: #7B8794; font-size: 10.5px; }
+        .vc-mrow .bar { grid-column: 1 / -1; height: 4px; background: #EEF1F4; border-radius: 99px; overflow: hidden; }
+        .vc-mrow .bar i { display: block; height: 100%; background: #0F766E; border-radius: 99px; }
+        .vc-mrow.cab { font-size: 10.5px; color: #7B8794; font-weight: 700; text-transform: uppercase; padding-top: 5px; padding-bottom: 5px; }
+        .vc-mrow.cab .n, .vc-mrow.cab .mt { color: #7B8794; font-weight: 700; }
+        .vc-lista { display: none; }
+        .vc-dia { margin-top: 12px; }
+        .vc-dia > .hd { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 0 2px 5px; font-size: 12px; color: #4B5563; font-weight: 700; }
+        .vc-dia > .hd span { color: #7B8794; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .vc-dia > .box { border: 1px solid #DDE3E8; border-radius: 10px; overflow: hidden; background: #fff; }
+        .vc-v { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 1px 8px; padding: 9px 10px; border-bottom: 1px solid #F1F3F5; font-size: 13px; cursor: pointer; }
+        .vc-v:last-child { border-bottom: 0; }
+        .vc-v input { grid-row: 1 / 3; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #0F766E; }
+        .vc-v .nu { font-weight: 700; color: #0F766E; font-variant-numeric: tabular-nums; }
+        .vc-v .nu small { color: #7B8794; font-weight: 600; font-size: 11px; margin-left: 4px; }
+        .vc-v .ps { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: #14181F; white-space: nowrap; }
+        .vc-v .ps.exc { color: #B42318; }
+        .vc-v .rt { color: #4B5563; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .vc-v .kl { text-align: right; color: #7B8794; font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .vc-v .det { display: none; grid-column: 2 / -1; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #E4E7EB; font-size: 12px; color: #4B5563; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
+        .vc-v .det b { display: block; color: #14181F; font-variant-numeric: tabular-nums; }
+        .vc-v.abierto .det { display: grid; }
+        .vc-v.sel { background: #F0FAF8; }
+        .vc-tag { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 99px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; background: #FEE4E2; color: #B42318; }
+        .vc-ant { margin-top: 14px; border: 1px dashed #C9D1D9; border-radius: 10px; background: #FBFCFD; }
+        .vc-ant > summary { list-style: none; cursor: pointer; padding: 10px 12px; font-size: 12.5px; color: #4B5563; font-weight: 600; }
+        .vc-ant > summary::-webkit-details-marker { display: none; }
+        .vc-ant > summary::after { content: '▾'; float: right; color: #7B8794; }
+        .vc-ant[open] > summary::after { content: '▴'; }
+        .vc-ant .vc-dia { margin: 0 10px 10px; }
+        .vc-selbar { display: none; position: sticky; bottom: 0; margin-top: 10px; box-shadow: 0 6px 20px rgba(14,26,31,.25); background: #0E1A1F; color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; align-items: center; gap: 8px; z-index: 3; }
+        .vc-selbar.on { display: flex; }
+        .vc-selbar b { font-variant-numeric: tabular-nums; }
+        .vc-selbar button { margin-left: auto; border: 0; background: #0F766E; color: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .vc-selbar button.q { margin-left: 0; background: transparent; color: #C9D1D9; border: 1px solid #4B5563; }
+        @media (min-width: 701px) { .vc-res .vc-kp { display: none; } .vc-res .vc-per { display: none; } .vc-mon { max-width: 720px; } }
+        @media (max-width: 700px) {
+            #viajesModal .modal-content { padding: 16px 14px 18px !important; }
+            #viajesModal #modalChoferNombre { font-size: 1.15rem; padding-right: 28px; }
+            #viajesModal .vc-oculto-cel { display: none !important; }
+            .vc-lista { display: block; padding-bottom: 70px; }
+            .vc-selbar { position: fixed; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); margin: 0; z-index: 10001; }
+            .vc-kp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .vc-mrow { grid-template-columns: minmax(0, 1fr) 42px 64px 50px; padding: 7px 10px; }
+            .vc-mrow .mt { white-space: normal; line-height: 1.25; }
+        }
+        /* Excesos por monte */
+        .exm { margin: 12px 0 10px; }
+        .exm .hd { font-size: 12px; font-weight: 700; color: #4B5563; margin: 0 0 6px; }
+        .exm .hd span { color: #7B8794; font-weight: 600; }
+        .exm-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .exm-chip { border: 1px solid #DDE3E8; background: #fff; border-radius: 99px; padding: 5px 11px; font-size: 12px; cursor: pointer; color: #14181F; display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+        .exm-chip b { font-variant-numeric: tabular-nums; }
+        .exm-chip small { color: #B42318; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .exm-chip.on { background: #0F766E; border-color: #0F766E; color: #fff; }
+        .exm-chip.on small { color: #FEE4E2; }
+        #filtroExcesoMonte { min-width: 190px; }
+        @media (max-width: 700px) { #filtroExcesoMonte { min-width: 0; } .exm-chip { padding: 5px 9px; } }
+
+</style>
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3467,7 +3545,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.26.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.27.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -15578,6 +15656,181 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             Object.keys(g).sort().forEach(k => { const [a, m] = k.split('\u0001'); xFilaExcel(wsS, [a, m, g[k].n, g[k].v.join(', '), g[k].kg, g[k].lev, g[k].pend], { fmt: [null, null, '0', null, '#,##0', '#,##0', '#,##0'], colores: m === 'Sin monte de origen' ? { 1: 'FFB9770E' } : {} }); });
             await xDescargarLibro(wb, 'Acopios');
         };
+
+        /* ---------- v4.27: viajes del chofer resumidos (celular) y Excesos por monte ---------- */
+        const vcN = (x, d) => (Number(x) || 0).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const vcDiaSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        // Día (dd/mm/aaaa) y hora (hh:mm) a partir del texto "16/12/2026, 7:10:00" que arma formatExcelDate.
+        function vcPartes(txt) {
+            const s = String(txt || '').trim(), z = n => String(n).padStart(2, '0');
+            let d = null, hora = '';
+            const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2}))?/);
+            if (m) { d = new Date(+m[3], +m[2] - 1, +m[1]); if (m[4]) hora = `${z(m[4])}:${m[5]}`; }
+            else if (s && s !== 'N/A') {
+                // Otros formatos: se leen igual que en el resto del panel.
+                const x = parseFechaHoraCompleta(s, null);
+                if (x && !isNaN(x.getTime())) { d = new Date(x.getFullYear(), x.getMonth(), x.getDate()); if (/\d:\d\d/.test(s)) hora = `${z(x.getHours())}:${z(x.getMinutes())}`; }
+            }
+            if (!d) return { clave: s || 'Sin fecha', orden: 0, dia: s || 'Sin fecha', hora: '' };
+            return { clave: `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, orden: d.getTime(), dia: `${vcDiaSemana[d.getDay()]} ${z(d.getDate())}/${z(d.getMonth() + 1)}`, hora };
+        }
+        function vcDatos() {
+            const filas = [...document.querySelectorAll('#modalViajesBody tr')];
+            let pp = null; try { pp = efParametros(); } catch (e) { }
+            return viajesModalRecords.map((r, i) => {
+                const ant = !!(filas[i] && /Mes Ant\./.test(filas[i].cells[1] ? filas[i].cells[1].textContent : ''));
+                let lim = null; try { lim = limitePesoViaje({ origen: r.origen, esTritren: r.esTritren, matricula: r.matricula }, pp).limite; } catch (e) { }
+                const peso = Number(r.peso) || 0;
+                return { i, ant, r, peso, km: Number(r.km) || 0, lt: Number(r.litros) || 0, monte: xLimpio(r.origen) || 'Sin monte', destino: xLimpio(r.destino), exc: lim ? peso - lim : 0, f: vcPartes(r.fechaHora) };
+            });
+        }
+        function vcResumenHtml(l) {
+            const km = l.reduce((a, v) => a + v.km, 0), lt = l.reduce((a, v) => a + v.lt, 0), ton = l.reduce((a, v) => a + v.peso, 0);
+            const kmC = l.filter(v => v.km > 0 && v.lt > 0), kml = kmC.reduce((a, v) => a + v.lt, 0) > 0 ? kmC.reduce((a, v) => a + v.km, 0) / kmC.reduce((a, v) => a + v.lt, 0) : 0;
+            const exc = l.filter(v => v.exc > 0).length, dias = new Set(l.map(v => v.f.clave)).size;
+            const g = {}; l.forEach(v => { const x = g[v.monte] = g[v.monte] || { n: 0, ton: 0, km: 0, lt: 0 }; x.n++; x.ton += v.peso; if (v.km > 0 && v.lt > 0) { x.km += v.km; x.lt += v.lt; } });
+            const montes = Object.keys(g).sort((a, b) => g[b].n - g[a].n || a.localeCompare(b)), max = Math.max(1, ...montes.map(m => g[m].n));
+            const hoja = (document.getElementById('sheetSelect') || {}).value || '';
+            const per = obtenerRangoPeriodo() ? 'el período de corte' : (hoja ? hoja.charAt(0) + hoja.slice(1).toLowerCase() : 'la hoja');
+            return `<p class="vc-per">Resumen de <b>${escHtmlBit(per)}</b> · ${l.length} ${l.length === 1 ? 'viaje' : 'viajes'} en ${dias} ${dias === 1 ? 'día' : 'días'}</p>
+                <div class="vc-kp">
+                    <div><small>Viajes</small><b>${l.length}</b><em>${dias ? vcN(l.length / dias, 1) : '0'} por día</em></div>
+                    <div><small>TON</small><b>${vcN(ton, 1)}</b><em>${l.length ? vcN(ton / l.length, 2) : '0'} por viaje</em></div>
+                    <div><small>KM</small><b>${vcN(km, 0)}</b><em>${vcN(lt, 0)} litros</em></div>
+                    <div><small>KM/L</small><b>${vcN(kml, 2)}</b><em class="${exc ? 'exc' : ''}">${exc ? exc + (exc === 1 ? ' viaje con exceso' : ' viajes con exceso') : 'sin excesos'}</em></div>
+                </div>
+                <div class="vc-mon"><div class="hd">Por monte de origen <span>${montes.length} ${montes.length === 1 ? 'monte' : 'montes'}</span></div>
+                    <div class="vc-mrow cab"><span class="mt">Monte</span><span class="n">Viajes</span><span class="n">TON prom.</span><span class="n">KM/L</span></div>
+                    ${montes.map(m => `<div class="vc-mrow"><span class="mt" title="${escHtmlBit(m)}">${escHtmlBit(m)}</span><span class="n">${g[m].n}</span><span class="n">${vcN(g[m].ton / g[m].n, 2)}</span><span class="n">${g[m].lt > 0 ? vcN(g[m].km / g[m].lt, 2) : '-'}</span><span class="bar"><i style="width:${Math.round(g[m].n / max * 100)}%"></i></span></div>`).join('')}
+                </div>`;
+        }
+        function vcViajeHtml(v) {
+            const rt = `${escHtmlBit(v.monte)} → ${escHtmlBit(v.destino || '-')}`, hd = formatHoraDescarga(v.r.hora);
+            return `<div class="vc-v" data-i="${v.i}" onclick="vcTocar(event, ${v.i})">
+                <input type="checkbox" aria-label="Seleccionar viaje ${escHtmlBit(v.r.viaje)}" onclick="event.stopPropagation(); vcMarcar(${v.i}, this.checked)">
+                <span class="nu">${escHtmlBit(v.r.viaje)}<small>${v.f.hora || ''}${hd !== '-' ? ' · desc. ' + hd : ''}</small></span>
+                <span class="ps${v.exc > 0 ? ' exc' : ''}">${vcN(v.peso, 2)} t${v.exc > 0 ? `<span class="vc-tag">+${vcN(v.exc, 2)}</span>` : ''}</span>
+                <span class="rt" title="${rt}">${rt}</span>
+                <span class="kl">${v.lt > 0 ? vcN(v.km / v.lt, 2) + ' km/l' : '-'}</span>
+                <div class="det"><span>KM<b>${vcN(v.km, 0)}</b></span><span>Litros<b>${vcN(v.lt, 1)}</b></span><span>Matrícula<b>${escHtmlBit(v.r.matricula || '-')}</b></span></div>
+            </div>`;
+        }
+        function vcDiasHtml(l) {
+            const g = {}; l.forEach(v => { (g[v.f.clave] = g[v.f.clave] || { f: v.f, l: [] }).l.push(v); });
+            return Object.values(g).sort((a, b) => b.f.orden - a.f.orden).map(d => {
+                const ton = d.l.reduce((a, v) => a + v.peso, 0);
+                return `<div class="vc-dia"><div class="hd">${escHtmlBit(d.f.dia)}<span>${d.l.length} ${d.l.length === 1 ? 'viaje' : 'viajes'} · ${vcN(ton, 1)} t</span></div>
+                    <div class="box">${d.l.slice().reverse().map(vcViajeHtml).join('')}</div></div>`;
+            }).join('');
+        }
+        function vcRender() {
+            const modal = document.getElementById('viajesModal'); if (!modal) return;
+            const cont = modal.querySelector('.modal-content'), tabla = modal.querySelector('#modalViajesBody').closest('div');
+            let res = document.getElementById('vcResumen'), lista = document.getElementById('vcLista'), bar = document.getElementById('vcSelBar');
+            if (!res) {
+                const barTot = modal.querySelector('.totales-bar');
+                barTot.insertAdjacentHTML('beforebegin', '<div class="vc-res" id="vcResumen"></div>');
+                tabla.insertAdjacentHTML('afterend', '<div class="vc-lista" id="vcLista"></div><div class="vc-selbar" id="vcSelBar"></div>');
+                // En el celular la tabla ancha, el tip de arrastrar y la barra de totales dejan lugar al resumen y a la lista por día.
+                [tabla, barTot, modal.querySelector('#btnSeleccionarTodosViajesModal').parentElement, cont.querySelector('h2 + p')].forEach(e => e && e.classList.add('vc-oculto-cel'));
+                res = document.getElementById('vcResumen'); lista = document.getElementById('vcLista'); bar = document.getElementById('vcSelBar');
+            }
+            const datos = vcDatos(), act = datos.filter(v => !v.ant), ant = datos.filter(v => v.ant);
+            res.innerHTML = act.length ? vcResumenHtml(act) : '<p class="vc-per">No hay viajes de este chofer en el período elegido.</p>';
+            const hojaAnt = hojaVecina((document.getElementById('sheetSelect') || {}).value || '', -1) || 'mes anterior';
+            lista.innerHTML = vcDiasHtml(act) + (ant.length ? `<details class="vc-ant"><summary>Últimos ${ant.length} viajes de ${escHtmlBit(String(hojaAnt).toLowerCase())} (referencia)</summary>${vcDiasHtml(ant)}</details>` : '');
+            vcSincronizar();
+        }
+        function vcTocar(ev, i) { const e = document.querySelector(`.vc-v[data-i="${i}"]`); if (e) e.classList.toggle('abierto'); }
+        function vcMarcar(i, on) {
+            const chk = document.querySelector(`#modalViajesBody .viaje-chk[data-idx="${i}"]`); if (!chk) return;
+            chk.checked = on; if (typeof actualizarClaseFila === 'function') actualizarClaseFila(chk);
+            calcularTotalesVerificados(); if (typeof sincronizarBotonSeleccionarTodos === 'function') sincronizarBotonSeleccionarTodos();
+            vcSincronizar();
+        }
+        function vcQuitarSeleccion() {
+            document.querySelectorAll('#modalViajesBody .viaje-chk:checked').forEach(c => { c.checked = false; if (typeof actualizarClaseFila === 'function') actualizarClaseFila(c); });
+            const h = document.getElementById('chkSeleccionarTodosViajes'); if (h) h.checked = false;
+            calcularTotalesVerificados(); if (typeof sincronizarBotonSeleccionarTodos === 'function') sincronizarBotonSeleccionarTodos();
+            vcSincronizar();
+        }
+        // Mantiene iguales las casillas de la lista del celular y las de la tabla, y muestra la barra con lo seleccionado.
+        function vcSincronizar() {
+            const marcadas = new Set([...document.querySelectorAll('#modalViajesBody .viaje-chk:checked')].map(c => +c.getAttribute('data-idx')));
+            document.querySelectorAll('.vc-v').forEach(e => { const on = marcadas.has(+e.getAttribute('data-i')); e.classList.toggle('sel', on); const c = e.querySelector('input'); if (c) c.checked = on; });
+            const bar = document.getElementById('vcSelBar'); if (!bar) return;
+            if (!marcadas.size) { bar.classList.remove('on'); bar.innerHTML = ''; return; }
+            const l = [...marcadas].map(i => viajesModalRecords[i]).filter(Boolean), ton = l.reduce((a, r) => a + (Number(r.peso) || 0), 0);
+            const km = l.reduce((a, r) => a + (Number(r.km) || 0), 0), lt = l.reduce((a, r) => a + (Number(r.litros) || 0), 0);
+            bar.innerHTML = `<button class="q" onclick="vcQuitarSeleccion()">✕</button><span><b>${l.length}</b> ${l.length === 1 ? 'viaje' : 'viajes'} · <b>${vcN(ton, 1)}</b> t · <b>${lt > 0 ? vcN(km / lt, 2) : '0'}</b> km/l</span><button onclick="exportarSeleccionExcel()">Exportar</button>`;
+            bar.classList.add('on');
+        }
+        const vcVerViajesOriginal = verViajes;
+        verViajes = function (choferCodificado) {
+            vcVerViajesOriginal(choferCodificado);
+            try { vcRender(); } catch (e) { console.warn('Resumen de viajes del chofer:', e); }
+        };
+        const vcToggleTodosOriginal = toggleSeleccionarTodosViajes;
+        toggleSeleccionarTodosViajes = function (h) { vcToggleTodosOriginal(h); vcSincronizar(); };
+        document.addEventListener('change', e => { if (e.target && e.target.classList && e.target.classList.contains('viaje-chk')) vcSincronizar(); });
+
+        /* ---------- Excesos: filtro por monte de origen ---------- */
+        const exmMonte = r => xLimpio(r && r.origen) || 'Sin monte';
+        function exmAsegurarControles() {
+            if (document.getElementById('filtroExcesoMonte')) return;
+            const g = document.getElementById('filtroExcesoGrupo');
+            g.insertAdjacentHTML('afterend', '<select class="filter-input" id="filtroExcesoMonte" onchange="aplicarFiltrosExcesoPeso()"><option value="">Todos los montes</option></select>');
+            const tb = document.getElementById('excesoPesoBody').closest('div');
+            const barra = tb.previousElementSibling && tb.previousElementSibling.tagName === 'P' ? tb.previousElementSibling : tb;
+            barra.insertAdjacentHTML('beforebegin', '<div class="exm" id="exmBox"></div>');
+        }
+        function exmElegir(m) { const s = document.getElementById('filtroExcesoMonte'); if (!s) return; s.value = s.value === m ? '' : m; aplicarFiltrosExcesoPeso(); }
+        // Igual que antes (chofer, matrícula, grupo, fechas y peso), más el monte de origen.
+        aplicarFiltrosExcesoPeso = function () {
+            exmAsegurarControles();
+            const v = id => document.getElementById(id).value;
+            const fChofer = v('filtroExcesoChofer').trim().toUpperCase(), fMatricula = v('filtroExcesoMatricula').trim().toUpperCase(), fGrupo = v('filtroExcesoGrupo');
+            const fFechaDesde = v('filtroExcesoFechaDesde'), fFechaHasta = v('filtroExcesoFechaHasta'), fPesoDesde = v('filtroExcesoPesoDesde'), fPesoHasta = v('filtroExcesoPesoHasta');
+            const desdeTs = fFechaDesde ? new Date(`${fFechaDesde}T00:00:00`).getTime() : null, hastaTs = fFechaHasta ? new Date(`${fFechaHasta}T23:59:59`).getTime() : null;
+            const pesoDesde = fPesoDesde !== '' ? parseFloat(fPesoDesde) : null, pesoHasta = fPesoHasta !== '' ? parseFloat(fPesoHasta) : null;
+            const sinMonte = excesoPesoRegistrosGlobal.filter(r => {
+                const grupoTxt = r.esTritren ? 'TRITREN' : 'SEMIRREMOLQUE';
+                if (fGrupo === 'ESPECIAL') { if (!r.especial) return false; } else if (fGrupo && grupoTxt !== fGrupo) return false;
+                if (fChofer && !r.chofer.toUpperCase().includes(fChofer)) return false;
+                if (fMatricula && !(r.matricula || '').toUpperCase().includes(fMatricula)) return false;
+                if (desdeTs !== null && (!r.fechaDescarga || r.fechaDescarga.getTime() < desdeTs)) return false;
+                if (hastaTs !== null && (!r.fechaDescarga || r.fechaDescarga.getTime() > hastaTs)) return false;
+                if (pesoDesde !== null && r.peso < pesoDesde) return false;
+                if (pesoHasta !== null && r.peso > pesoHasta) return false;
+                return true;
+            });
+            // Lista de montes: todos los que tienen excesos en el período, con lo que queda según los demás filtros.
+            const sel = document.getElementById('filtroExcesoMonte'), todos = [...new Set(excesoPesoRegistrosGlobal.map(exmMonte))].sort((a, b) => a.localeCompare(b));
+            let fMonte = sel.value; if (fMonte && !todos.includes(fMonte)) fMonte = '';
+            const cnt = {}; sinMonte.forEach(r => { const m = exmMonte(r), x = cnt[m] = cnt[m] || { n: 0, t: 0 }; x.n++; x.t += r.exceso; });
+            sel.innerHTML = '<option value="">Todos los montes</option>' + todos.map(m => `<option value="${escHtmlBit(m)}">${escHtmlBit(m)} (${cnt[m] ? cnt[m].n : 0})</option>`).join('');
+            sel.value = fMonte;
+            excesoPesoFiltradoGlobal = fMonte ? sinMonte.filter(r => exmMonte(r) === fMonte) : sinMonte;
+            const orden = Object.keys(cnt).sort((a, b) => cnt[b].n - cnt[a].n || a.localeCompare(b)), tot = sinMonte.reduce((a, r) => a + r.exceso, 0);
+            const box = document.getElementById('exmBox');
+            box.innerHTML = orden.length ? `<div class="hd">Excesos por monte de origen <span>· tocá un monte para ver solo esos viajes</span></div><div class="exm-chips">
+                <button class="exm-chip${fMonte ? '' : ' on'}" onclick="exmElegir('')">Todos <b>${sinMonte.length}</b><small>+${vcN(tot, 2)} t</small></button>
+                ${orden.map(m => `<button class="exm-chip${fMonte === m ? ' on' : ''}" onclick="exmElegir(decodeURIComponent('${encodeURIComponent(m).replace(/'/g, '%27')}'))">${escHtmlBit(m)} <b>${cnt[m].n}</b><small>+${vcN(cnt[m].t, 2)} t</small></button>`).join('')}</div>` : '';
+            renderTablaExcesoPeso();
+            renderGraficoExcesoPeso();
+        };
+        const exmLimpiarOriginal = limpiarFiltrosExcesoPeso;
+        limpiarFiltrosExcesoPeso = function () { exmAsegurarControles(); document.getElementById('filtroExcesoMonte').value = ''; exmLimpiarOriginal(); };
+        // El Excel de Excesos ya sale con lo filtrado; si hay un monte elegido, el subtítulo lo dice.
+        const exmExportarOriginal = exportarExcesoPeso;
+        exportarExcesoPeso = async function () {
+            const m = (document.getElementById('filtroExcesoMonte') || {}).value || '';
+            if (!m) return exmExportarOriginal();
+            const gen = exportarExcelGenerico;
+            exportarExcelGenerico = (nombre, hojas) => gen(nombre + '_' + m.replace(/[^A-Za-z0-9]+/g, '_'), hojas.map(h => ({ ...h, sub: h.sub + ' · Monte: ' + m })));
+            try { return await exmExportarOriginal(); } finally { exportarExcelGenerico = gen; }
+        };
+
 </script>
 </body>
 </html>
