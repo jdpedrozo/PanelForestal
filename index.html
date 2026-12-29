@@ -3565,7 +3565,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.28.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.29.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -5018,6 +5018,7 @@
         return new Set(workbookData.SheetNames.filter(n => mesIdxDeHoja(n) >= 0).map(anioDeHoja)).size > 1;
     }
     function etiquetaMes(M) {
+        if (typeof corteAjenoNombre === 'function' && corteAjenoNombre(M)) return corteAjenoNombre(M);
         const m = String(M || '').trim().toUpperCase(), t = m.charAt(0) + m.slice(1).toLowerCase();
         return libroVariosAnios() ? `${t} ${anioDeHoja(m)}` : t;
     }
@@ -5655,7 +5656,7 @@
     // Corte que corresponde a un mes: el activo si es la hoja seleccionada; si no, el guardado del mes.
     function rangoCorteDeMes(monthKey) {
         const sel = document.getElementById('sheetSelect');
-        if (sel && sel.value && sel.value.trim().toUpperCase() === monthKey && !corteAjenoActivo()) { const r = obtenerRangoPeriodo(); if (r) return r; }
+        if (sel && sel.value && sel.value.trim().toUpperCase() === monthKey) { const r = obtenerRangoPeriodo(); if (r) return r; }
         const anioM = anioDeHoja(monthKey);
         const g = cargarMesesGuardados().find(m => m.mesIdx === MESES_VALIDOS.indexOf(monthKey) && m.anio === anioM);
         return g ? rangoDeGuardado(g) : null;
@@ -5679,6 +5680,15 @@
         const sel = (document.getElementById('sheetSelect') || {}).value || '';
         if (!corteAjenoActivo() || String(h || '').trim().toUpperCase() !== sel.trim().toUpperCase()) return '';
         return filtroPeriodo.corteDe.nombre || '';
+    }
+    // v4.29.0: nombre a mostrar de un mes (hoja). Con un corte en curso de otro mes, la hoja usada lleva el nombre del corte.
+    function nombreMesVisible(M) {
+        const aj = corteAjenoNombre(M); if (aj) return aj;
+        const t = String(M || '').trim(); return t.charAt(0) + t.slice(1).toLowerCase();
+    }
+    function nombreMesCorto(M) {
+        const aj = corteAjenoNombre(M); if (!aj) return '';
+        const p = aj.split(' '); return p[0].slice(0, 3) + (p[1] ? ' ' + p[1].slice(2) : '');
     }
     // Hoja del Excel para un mes guardado: la del mismo mes Y año; si no está todavía, la del mes en que
     // empieza el corte (p. ej. DICIEMBRE para el corte de Enero que arranca el 26/12); si tampoco, la última anterior.
@@ -6152,7 +6162,7 @@
             const r = obtenerRangoPeriodo(), n = (typeof obtenerRegistrosPeriodoActual === 'function' && sel) ? obtenerRegistrosPeriodoActual(sel).length : 0;
             const propio = lista.find(m => m.mesIdx === mesIdxDeHoja(sel) && m.anio === anioDeHoja(sel) && !corteEsAbierto(m));
             box.innerHTML = `<div class="ca-t"><span class="ca-dot"></span>Corte de ${esc(nombre)} · provisorio</div>
-                <div class="ca-d">Desde el <b>${esc(formatFechaPeriodoLabel(filtroPeriodo.inicioFecha, filtroPeriodo.inicioHora))}</b> hasta hoy, sin fecha de cierre todavía. <b>${n}</b> ${n === 1 ? 'viaje' : 'viajes'}${corteAjenoActivo() ? ` (salen de la hoja ${esc(sel)})` : ''}.</div>
+                <div class="ca-d">Desde el <b>${esc(formatFechaPeriodoLabel(filtroPeriodo.inicioFecha, filtroPeriodo.inicioHora))}</b> hasta hoy, sin fecha de cierre todavía. <b>${n}</b> ${n === 1 ? 'viaje' : 'viajes'}${corteAjenoActivo() ? ` (salen de la hoja ${esc(sel)}). Mientras lo ves, las herramientas y el histórico muestran ${esc(nombre)} en lugar de ${esc(nombreMesVisibleHoja(sel))}` : ''}.</div>
                 <div class="ca-b">${c && c.id ? `<button type="button" onclick="caPonerCierre('${esc(c.id)}')">Poner la fecha de cierre</button>` : ''}${corteAjenoActivo() && propio ? `<button type="button" class="ca-sec" onclick="caAplicar('${esc(propio.id)}')">Ver ${esc(propio.nombre)}</button>` : ''}</div>`;
             box.style.display = 'block';
             return;
@@ -6167,6 +6177,7 @@
         }
         box.style.display = 'none';
     }
+    function nombreMesVisibleHoja(h) { const t = String(h || '').trim(); return t.charAt(0) + t.slice(1).toLowerCase() + ' ' + anioDeHoja(h); }
     function caAplicar(id) { const r = cargarMesesGuardados().find(m => m.id === id); if (r) aplicarRegistroCorte(r); }
     function caPonerCierre(id) {
         if (typeof mostrarPantalla === 'function') mostrarPantalla('meses'); else abrirModalMeses();
@@ -6677,7 +6688,7 @@
         // para el mes actualmente seleccionado. Los demás meses conservan su agregado normal.
         if (MESES_VALIDOS.includes(sheetName.trim().toUpperCase())) {
             processSheetForHistory(sheetName);
-            if (obtenerRangoPeriodo() && !corteAjenoActivo()) {
+            if (obtenerRangoPeriodo()) {
                 actualizarHistoricoMesActual(sheetName, agregados.registros);
             }
             populatePlateSelectors();
@@ -7022,7 +7033,7 @@
             let meses = MESES_VALIDOS.filter(m => historicalData[m] !== undefined || historicalDriversData[m] !== undefined).sort(compararHojas);
             const iD = meses.indexOf(document.getElementById('chartMesDesde').value), iH = meses.indexOf(document.getElementById('chartMesHasta').value);
             if (iD >= 0 && iH >= 0) { const lo = Math.min(iD, iH), hi = Math.max(iD, iH); meses = meses.filter((m, i) => i >= lo && i <= hi); }
-            return meses.map(m => ({ et: libroVariosAnios() ? `${m.slice(0, 3)} ${String(anioDeHoja(m)).slice(2)}` : m, larga: etiquetaMes(m).toUpperCase(), mat: [historicalData[m] || {}], cho: [historicalDriversData[m] || {}] }));
+            return meses.map(m => ({ et: nombreMesCorto(m) ? nombreMesCorto(m).toUpperCase() : libroVariosAnios() ? `${m.slice(0, 3)} ${String(anioDeHoja(m)).slice(2)}` : m, larga: etiquetaMes(m).toUpperCase(), mat: [historicalData[m] || {}], cho: [historicalDriversData[m] || {}] }));
         }
         let claves = obtenerTodasClavesDiaDisponibles();
         const fD = document.getElementById('chartFechaDesde').value, fH = document.getElementById('chartFechaHasta').value;
@@ -9338,7 +9349,7 @@
         const flecha = d => { if (d == null || Math.abs(d) < 1e-9) return '<span style="color:var(--text-dim)">=</span>'; const bueno = (d > 0) === M.mejorSube;
             return `<span style="color:${bueno ? '#067647' : '#B42318'}; font-weight:bold;">${d > 0 ? '▲' : '▼'} ${fmt(Math.abs(d))}</span>`; };
         mamUltimo = { tipo, metrica, meses, choferes, datos, variacion };
-        const head = `<tr><th>Chofer</th>${meses.map(m => `<th class="text-right">${m.charAt(0) + m.slice(1).toLowerCase()}</th>`).join('')}<th class="text-right">Último cambio</th></tr>`;
+        const head = `<tr><th>Chofer</th>${meses.map(m => `<th class="text-right">${nombreMesVisible(m)}</th>`).join('')}<th class="text-right">Último cambio</th></tr>`;
         const filas = choferes.map(c => `<tr><td><b>${escHtmlBit(c)}</b></td>${meses.map(m => `<td class="text-right">${fmt(datos[c][m])}</td>`).join('')}<td class="text-right">${flecha(variacion(datos[c]))}</td></tr>`).join('');
         const tot = datos['__TOTAL__'] || {};
         const pie = `<tr style="background:rgba(15,118,110,0.10); font-weight:bold;"><td>TOTAL ${tipo === 'T' ? 'TRITRENES' : 'SEMIRREMOLQUES'}</td>${meses.map(m => `<td class="text-right">${fmt(tot[m])}</td>`).join('')}<td class="text-right">${flecha(variacion(tot))}</td></tr>`;
@@ -11192,7 +11203,7 @@
         mesesDisponibles.forEach(m => {
             const opt = document.createElement('option');
             opt.value = m;
-            opt.textContent = m.charAt(0) + m.slice(1).toLowerCase();
+            opt.textContent = nombreMesVisible(m);
             selMes.appendChild(opt);
         });
 
@@ -14028,7 +14039,7 @@ ${!nuevo && c.alias.length ? `<div style="margin-top:12px; padding:10px 12px; ba
             const d = inaDatos();
             if (!d) { showError('No hay hojas de meses en el archivo cargado.'); return; }
             const sel = document.getElementById('inaMes'), prev = sel.value, act = (document.getElementById('sheetSelect').value || '').trim().toUpperCase();
-            sel.innerHTML = d.meses.map(m => `<option value="${xEsc(m.M)}">${xEsc(INA_MN[m.idx] || m.M)} ${m.desde.slice(0, 4)}</option>`).join('');
+            sel.innerHTML = d.meses.map(m => `<option value="${xEsc(m.M)}">${corteAjenoNombre(m.M) ? xEsc(corteAjenoNombre(m.M)) + ' (en curso)' : xEsc(INA_MN[m.idx] || m.M) + ' ' + m.desde.slice(0, 4)}</option>`).join('');
             sel.value = d.meses.some(m => m.M === prev) ? prev : (d.meses.some(m => m.M === act) ? act : d.meses[d.meses.length - 1].M);
             document.getElementById('inactividadModal').style.display = 'block';
             inaRender();
