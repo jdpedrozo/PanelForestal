@@ -3469,6 +3469,26 @@
         @media (max-width: 700px) { #filtroExcesoMonte { min-width: 0; } .exm-chip { padding: 5px 9px; } }
 
 </style>
+<style>
+/* ===================== v4.28.0 — Corte en curso con cierre abierto ===================== */
+        .corte-abierto-aviso { flex-basis: 100%; width: 100%; box-sizing: border-box; margin: 10px 0 4px; background: #FFFAEB; border: 1px solid #FEDF89; border-radius: 12px; padding: 12px 14px; color: #1F2933; }
+        .corte-abierto-aviso .ca-t { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .corte-abierto-aviso .ca-dot { width: 9px; height: 9px; border-radius: 50%; background: #DC6803; flex: none; }
+        .corte-abierto-aviso .ca-dot.ca-gris { background: #7B8794; }
+        .corte-abierto-aviso .ca-d { margin-top: 4px; font-size: 13.5px; color: #3E4C59; line-height: 1.4; }
+        .corte-abierto-aviso .ca-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .corte-abierto-aviso .ca-b:empty { display: none; }
+        .corte-abierto-aviso button { border: 0; border-radius: 9px; background: #0F766E; color: #fff; font-weight: 600; font-size: 13.5px; padding: 8px 12px; cursor: pointer; }
+        .corte-abierto-aviso button.ca-sec { background: #fff; color: #0F766E; border: 1px solid #99D3CC; }
+        .mg-abierto { display: flex; gap: 10px; align-items: flex-start; border: 1px dashed #CBD2D9; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #3E4C59; cursor: pointer; line-height: 1.35; }
+        .mg-abierto input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #DC6803; }
+        .mg-abierto.on { background: #FFFAEB; border: 1px solid #FEDF89; }
+        .mg-siguiente { display: block; width: 100%; text-align: left; border: 1px solid #99D3CC; background: #F0FDFA; color: #0F766E; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+        .mg-siguiente b { display: block; font-size: 14px; }
+        .mg-siguiente span { display: block; font-size: 12.5px; color: #3E4C59; margin-top: 2px; }
+        .mg-tag-abierto { display: inline-block; background: #FEF0C7; color: #93370D; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        #mesFinFechaInput:disabled, #mesFinHoraInput:disabled { opacity: .45; }
+</style>
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3545,7 +3565,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.27.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.28.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -3559,6 +3579,7 @@
 <div class="ctx-chip is-idle" id="ctxPeriodo"><span class="ctx-k">Período</span><span class="ctx-v">Mes completo</span></div>
 <div class="ctx-chip is-idle" id="ctxArchivo"><span class="ctx-k">Planilla</span><span class="ctx-v">Sin cargar</span></div>
 </div>
+<div class="corte-abierto-aviso" id="corteAbiertoAviso" style="display:none;"></div>
 </div><svg height="0" style="position:absolute" width="0">
 <defs>
 <lineargradient id="ringGradPeso" x1="0%" x2="100%" y1="0%" y2="100%">
@@ -4524,6 +4545,8 @@
 <input class="filter-input" id="mesFinHoraInput" style="width:100%;" type="time" value="23:59"/>
 </div>
 </div>
+<label class="mg-abierto" for="mesFinAbiertoChk"><input id="mesFinAbiertoChk" onchange="mgToggleAbierto()" type="checkbox"/> <span><b>Todavía no sé la fecha de cierre</b> · el corte queda abierto y cuenta los viajes hasta hoy. Cuando sepas el cierre, lo editás acá.</span></label>
+<button class="mg-siguiente" id="mgSiguienteBtn" onclick="mgPrepararSiguiente()" style="display:none;" type="button"></button>
 <div style="display:flex; gap:10px; justify-content:flex-end;">
 <button class="btn-periodo-cancelar" onclick="limpiarFormMeses()" style="flex:none; padding:9px 16px;" type="button">Limpiar</button>
 <button class="btn-periodo-aplicar" onclick="usarPeriodoActualEnForm()" style="flex:none; padding:9px 16px;" type="button">Usar el corte activo ahora</button>
@@ -5499,8 +5522,26 @@
                     filtroPeriodo.finHora = corteDelMesArchivo.finHora;
                     actualizarInfoPeriodoUI();
                 }
+                let hojaAProcesar = hojaInicial;
+                try {
+                    const rCorteHoja = corteDelMesArchivo ? rangoDeGuardado(corteDelMesArchivo) : null;
+                    const fueraDelCorte = !rCorteHoja || fechaRefArchivo.getTime() > rCorteHoja.fin.getTime();
+                    if (fueraDelCorte) {
+                        const enCurso = cargarMesesGuardados().filter(m => m.anio && typeof m.mesIdx === 'number').find(m => {
+                            const r = rangoDeGuardado(m);
+                            return r && fechaRefArchivo.getTime() >= r.inicio.getTime() && fechaRefArchivo.getTime() <= r.fin.getTime()
+                                && (!rCorteHoja || r.inicio.getTime() > rCorteHoja.fin.getTime() - 60000);
+                        });
+                        const hojaEnCurso = enCurso ? hojaParaMesGuardado(enCurso) : null;
+                        if (hojaEnCurso) {
+                            filtroPeriodo = filtroDesdeGuardado(enCurso);
+                            sheetSelect.value = hojaEnCurso; hojaAProcesar = hojaEnCurso;
+                            actualizarInfoPeriodoUI();
+                        }
+                    }
+                } catch (eCorte) { console.warn('Corte en curso:', eCorte); }
 
-                processSheet(hojaInicial);
+                processSheet(hojaAProcesar);
                 renderHistoricalChart();
                 actualizarBadgeRevisionesKm();
                 document.getElementById('loadingOverlay').classList.remove('active');
@@ -5589,7 +5630,9 @@
         const anioN = anioDeHoja(nueva);
         const guardado = cargarMesesGuardados().find(m => m.mesIdx === idxN && m.anio === anioN);
         if (guardado) {
-            filtroPeriodo = { inicioFecha: guardado.inicioFecha, inicioHora: guardado.inicioHora, finFecha: guardado.finFecha, finHora: guardado.finHora };
+            filtroPeriodo = filtroDesdeGuardado(guardado);
+        } else if (corteEsAbierto(filtroPeriodo) || (filtroPeriodo && filtroPeriodo.corteDe && obtenerRangoPeriodo())) {
+            filtroPeriodo = { inicioFecha: '', inicioHora: '00:00', finFecha: '', finHora: '23:59' };
         } else if (obtenerRangoPeriodo()) {
             const idxP = MESES_VALIDOS.indexOf((previa || '').trim().toUpperCase());
             if (idxP >= 0 && ordenHoja(previa) !== ordenHoja(nueva)) {
@@ -5612,12 +5655,50 @@
     // Corte que corresponde a un mes: el activo si es la hoja seleccionada; si no, el guardado del mes.
     function rangoCorteDeMes(monthKey) {
         const sel = document.getElementById('sheetSelect');
-        if (sel && sel.value && sel.value.trim().toUpperCase() === monthKey) { const r = obtenerRangoPeriodo(); if (r) return r; }
+        if (sel && sel.value && sel.value.trim().toUpperCase() === monthKey && !corteAjenoActivo()) { const r = obtenerRangoPeriodo(); if (r) return r; }
         const anioM = anioDeHoja(monthKey);
         const g = cargarMesesGuardados().find(m => m.mesIdx === MESES_VALIDOS.indexOf(monthKey) && m.anio === anioM);
-        if (!g) return null;
-        const inicio = new Date(`${g.inicioFecha}T${g.inicioHora || '00:00'}:00`), fin = new Date(`${g.finFecha}T${g.finHora || '23:59'}:59`);
+        return g ? rangoDeGuardado(g) : null;
+    }
+    function rangoDeGuardado(g) {
+        if (!g || !g.inicioFecha || (!g.finFecha && !corteEsAbierto(g))) return null;
+        const inicio = new Date(`${g.inicioFecha}T${g.inicioHora || '00:00'}:00`);
+        const fin = corteEsAbierto(g) ? finAbiertoHoy() : new Date(`${g.finFecha}T${g.finHora || '23:59'}:59`);
         return (isNaN(inicio.getTime()) || isNaN(fin.getTime()) || fin.getTime() < inicio.getTime()) ? null : { inicio, fin };
+    }
+    // v4.28.0: el corte activo es "de otro mes" cuando se aplicó un mes guardado cuya hoja todavía no está
+    // en el Excel (p. ej. Enero 2027 con los viajes aún en la hoja DICIEMBRE). Se ven sus viajes, pero no se
+    // pisa el histórico ni el corte guardado de la hoja que se está usando.
+    function corteAjenoActivo() {
+        const c = filtroPeriodo && filtroPeriodo.corteDe;
+        if (!c || !obtenerRangoPeriodo()) return false;
+        const h = (document.getElementById('sheetSelect') || {}).value || '';
+        return mesIdxDeHoja(h) !== c.mesIdx || anioDeHoja(h) !== c.anio;
+    }
+    function corteAjenoNombre(h) {
+        const sel = (document.getElementById('sheetSelect') || {}).value || '';
+        if (!corteAjenoActivo() || String(h || '').trim().toUpperCase() !== sel.trim().toUpperCase()) return '';
+        return filtroPeriodo.corteDe.nombre || '';
+    }
+    // Hoja del Excel para un mes guardado: la del mismo mes Y año; si no está todavía, la del mes en que
+    // empieza el corte (p. ej. DICIEMBRE para el corte de Enero que arranca el 26/12); si tampoco, la última anterior.
+    function hojaParaMesGuardado(reg) {
+        if (!workbookData || !reg || typeof reg.mesIdx !== 'number') return null;
+        if (!reg.anio) return workbookData.SheetNames.find(n => n.trim().toUpperCase() === MESES_VALIDOS[reg.mesIdx]) || null;
+        const hojas = workbookData.SheetNames.filter(n => mesIdxDeHoja(n) >= 0).sort(compararHojas);
+        const exacta = hojas.find(n => mesIdxDeHoja(n) === reg.mesIdx && anioDeHoja(n) === reg.anio);
+        if (exacta) return exacta;
+        const ini = reg.inicioFecha ? new Date(`${reg.inicioFecha}T00:00:00`) : null;
+        if (ini && !isNaN(ini.getTime())) {
+            const deInicio = hojas.find(n => ordenHoja(n) === ini.getFullYear() * 12 + ini.getMonth());
+            if (deInicio) return deInicio;
+        }
+        const tope = reg.anio * 12 + reg.mesIdx, previas = hojas.filter(n => ordenHoja(n) <= tope);
+        return previas.length ? previas[previas.length - 1] : null;
+    }
+    function filtroDesdeGuardado(reg) {
+        return { inicioFecha: reg.inicioFecha, inicioHora: reg.inicioHora || '00:00', finFecha: reg.finFecha || '', finHora: reg.finHora || '23:59',
+            finAbierto: corteEsAbierto(reg), corteDe: (typeof reg.mesIdx === 'number' && reg.anio) ? { id: reg.id, mesIdx: reg.mesIdx, anio: reg.anio, nombre: reg.nombre } : null };
     }
     function reconstruirHistorico() {
         if (!workbookData) return;
@@ -5722,10 +5803,14 @@
 
     // Devuelve el rango {inicio, fin} configurado en los botones de Inicio/Fin de Operaciones,
     // o null si el corte aún no está completo (faltan una o ambas fechas).
+    // v4.28.0: un corte puede quedar con el cierre abierto (todavía no se sabe la fecha de fin):
+    // en ese caso el período llega hasta el final del día de hoy y se va estirando solo.
+    function finAbiertoHoy() { const d = new Date(); d.setHours(23, 59, 59, 0); return d; }
+    function corteEsAbierto(c) { return !!(c && c.finAbierto && !c.finFecha); }
     function obtenerRangoPeriodo() {
-        if (!filtroPeriodo.inicioFecha || !filtroPeriodo.finFecha) return null;
+        if (!filtroPeriodo.inicioFecha || (!filtroPeriodo.finFecha && !corteEsAbierto(filtroPeriodo))) return null;
         const inicio = new Date(`${filtroPeriodo.inicioFecha}T${filtroPeriodo.inicioHora || '00:00'}:00`);
-        const fin = new Date(`${filtroPeriodo.finFecha}T${filtroPeriodo.finHora || '23:59'}:59`);
+        const fin = corteEsAbierto(filtroPeriodo) ? finAbiertoHoy() : new Date(`${filtroPeriodo.finFecha}T${filtroPeriodo.finHora || '23:59'}:59`);
         if (isNaN(inicio.getTime()) || isNaN(fin.getTime())) return null;
         if (fin.getTime() < inicio.getTime()) return null;
         return { inicio, fin };
@@ -5859,9 +5944,10 @@
         if (!labelInicio || !labelFin || !btnQuitar || !info) return;
 
         labelInicio.textContent = filtroPeriodo.inicioFecha ? formatFechaPeriodoLabel(filtroPeriodo.inicioFecha, filtroPeriodo.inicioHora) : 'No definido';
-        labelFin.textContent = filtroPeriodo.finFecha ? formatFechaPeriodoLabel(filtroPeriodo.finFecha, filtroPeriodo.finHora) : 'No definido';
+        labelFin.textContent = filtroPeriodo.finFecha ? formatFechaPeriodoLabel(filtroPeriodo.finFecha, filtroPeriodo.finHora) : (corteEsAbierto(filtroPeriodo) ? 'Abierto (hasta hoy)' : 'No definido');
 
         btnQuitar.style.display = (filtroPeriodo.inicioFecha || filtroPeriodo.finFecha) ? 'inline-flex' : 'none';
+        try { pintarAvisoCorteAbierto(); } catch (e) { console.warn('Aviso de corte abierto:', e); }
 
         const rango = obtenerRangoPeriodo();
         if (rango) {
@@ -5995,6 +6081,8 @@
         document.getElementById('mesInicioHoraInput').value = '00:00';
         document.getElementById('mesFinFechaInput').value = '';
         document.getElementById('mesFinHoraInput').value = '23:59';
+        mgSetAbierto(false);
+        mgPintarSiguiente();
     }
 
     function usarPeriodoActualEnForm() {
@@ -6002,6 +6090,88 @@
         document.getElementById('mesInicioHoraInput').value = filtroPeriodo.inicioHora || '00:00';
         document.getElementById('mesFinFechaInput').value = filtroPeriodo.finFecha || '';
         document.getElementById('mesFinHoraInput').value = filtroPeriodo.finHora || '23:59';
+        mgSetAbierto(corteEsAbierto(filtroPeriodo));
+    }
+
+    // ---- v4.28.0: cierre abierto en Meses guardados ----
+    function mgSetAbierto(v) {
+        const chk = document.getElementById('mesFinAbiertoChk'); if (!chk) return;
+        chk.checked = !!v; mgToggleAbierto();
+    }
+    function mgToggleAbierto() {
+        const chk = document.getElementById('mesFinAbiertoChk'); if (!chk) return;
+        ['mesFinFechaInput', 'mesFinHoraInput'].forEach(id => { const e = document.getElementById(id); if (e) { e.disabled = chk.checked; if (chk.checked && id === 'mesFinFechaInput') e.value = ''; } });
+        const l = chk.closest('.mg-abierto'); if (l) l.classList.toggle('on', chk.checked);
+    }
+    // El corte que sigue al último guardado con fecha de cierre: mes siguiente, arranca un minuto después del cierre.
+    function mgCorteSiguiente() {
+        const lista = cargarMesesGuardados().filter(m => m.anio && typeof m.mesIdx === 'number');
+        if (!lista.length) return null;
+        lista.sort((a, b) => (a.anio * 12 + a.mesIdx) - (b.anio * 12 + b.mesIdx));
+        const ult = lista[lista.length - 1];
+        if (!ult.finFecha || corteEsAbierto(ult)) return null;
+        const fin = new Date(`${ult.finFecha}T${ult.finHora || '23:59'}:00`);
+        if (isNaN(fin.getTime())) return null;
+        const ini = new Date(fin.getTime() + 60000), p = n => String(n).padStart(2, '0');
+        const orden = ult.anio * 12 + ult.mesIdx + 1, mesIdx = orden % 12, anio = Math.floor(orden / 12);
+        return { mesIdx, anio, nombre: `${MESES_VALIDOS[mesIdx].charAt(0) + MESES_VALIDOS[mesIdx].slice(1).toLowerCase()} ${anio}`,
+            inicioFecha: `${ini.getFullYear()}-${p(ini.getMonth() + 1)}-${p(ini.getDate())}`, inicioHora: `${p(ini.getHours())}:${p(ini.getMinutes())}` };
+    }
+    function mgPintarSiguiente() {
+        const b = document.getElementById('mgSiguienteBtn'); if (!b) return;
+        const sig = mgCorteSiguiente();
+        b.style.display = sig ? 'block' : 'none';
+        if (sig) b.innerHTML = `<b>+ Empezar el corte de ${sig.nombre}</b><span>desde el ${formatFechaPeriodoLabel(sig.inicioFecha, sig.inicioHora)}, con el cierre abierto</span>`;
+    }
+    function mgPrepararSiguiente() {
+        const sig = mgCorteSiguiente(); if (!sig) return;
+        poblarSelectMesesGuardados();
+        document.getElementById('mesEditandoId').value = '';
+        document.getElementById('mesNombreSelect').value = String(sig.mesIdx);
+        document.getElementById('mesAnioInput').value = sig.anio;
+        document.getElementById('mesInicioFechaInput').value = sig.inicioFecha;
+        document.getElementById('mesInicioHoraInput').value = sig.inicioHora;
+        mgSetAbierto(true);
+    }
+    function aplicarRegistroCorte(registro) {
+        filtroPeriodo = filtroDesdeGuardado(registro);
+        const sheetSelect = document.getElementById('sheetSelect');
+        const h = hojaParaMesGuardado(registro);
+        if (sheetSelect && h) { sheetSelect.value = h; hojaPrevSelect = h; }
+        aplicarFiltroPeriodoYRefrescar();
+    }
+    // Aviso en Inicio: qué corte abierto se está viendo, o que hay uno guardado para ver con un toque.
+    function pintarAvisoCorteAbierto() {
+        const box = document.getElementById('corteAbiertoAviso'); if (!box) return;
+        const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        if (!workbookData) { box.style.display = 'none'; return; }
+        const sel = (document.getElementById('sheetSelect') || {}).value || '';
+        const lista = cargarMesesGuardados();
+        if (corteEsAbierto(filtroPeriodo) && obtenerRangoPeriodo()) {
+            const c = filtroPeriodo.corteDe, nombre = c && c.nombre ? c.nombre : 'en curso';
+            const r = obtenerRangoPeriodo(), n = (typeof obtenerRegistrosPeriodoActual === 'function' && sel) ? obtenerRegistrosPeriodoActual(sel).length : 0;
+            const propio = lista.find(m => m.mesIdx === mesIdxDeHoja(sel) && m.anio === anioDeHoja(sel) && !corteEsAbierto(m));
+            box.innerHTML = `<div class="ca-t"><span class="ca-dot"></span>Corte de ${esc(nombre)} · provisorio</div>
+                <div class="ca-d">Desde el <b>${esc(formatFechaPeriodoLabel(filtroPeriodo.inicioFecha, filtroPeriodo.inicioHora))}</b> hasta hoy, sin fecha de cierre todavía. <b>${n}</b> ${n === 1 ? 'viaje' : 'viajes'}${corteAjenoActivo() ? ` (salen de la hoja ${esc(sel)})` : ''}.</div>
+                <div class="ca-b">${c && c.id ? `<button type="button" onclick="caPonerCierre('${esc(c.id)}')">Poner la fecha de cierre</button>` : ''}${corteAjenoActivo() && propio ? `<button type="button" class="ca-sec" onclick="caAplicar('${esc(propio.id)}')">Ver ${esc(propio.nombre)}</button>` : ''}</div>`;
+            box.style.display = 'block';
+            return;
+        }
+        const abierto = lista.find(m => corteEsAbierto(m) && m.anio && rangoDeGuardado(m));
+        if (abierto && hojaParaMesGuardado(abierto)) {
+            box.innerHTML = `<div class="ca-t"><span class="ca-dot ca-gris"></span>Hay un corte en curso: ${esc(abierto.nombre)}</div>
+                <div class="ca-d">Desde el ${esc(formatFechaPeriodoLabel(abierto.inicioFecha, abierto.inicioHora))}, con el cierre abierto.</div>
+                <div class="ca-b"><button type="button" onclick="caAplicar('${esc(abierto.id)}')">Ver ${esc(abierto.nombre)}</button></div>`;
+            box.style.display = 'block';
+            return;
+        }
+        box.style.display = 'none';
+    }
+    function caAplicar(id) { const r = cargarMesesGuardados().find(m => m.id === id); if (r) aplicarRegistroCorte(r); }
+    function caPonerCierre(id) {
+        if (typeof mostrarPantalla === 'function') mostrarPantalla('meses'); else abrirModalMeses();
+        editarMesGuardado(id);
+        const f = document.getElementById('mesFinFechaInput'); if (f) setTimeout(() => { try { f.focus(); } catch (e) {} }, 150);
     }
 
     function guardarMesActual() {
@@ -6009,14 +6179,17 @@
         const anio = parseInt(document.getElementById('mesAnioInput').value, 10);
         const inicioFecha = document.getElementById('mesInicioFechaInput').value;
         const inicioHora = document.getElementById('mesInicioHoraInput').value || '00:00';
-        const finFecha = document.getElementById('mesFinFechaInput').value;
+        const chkAbierto = document.getElementById('mesFinAbiertoChk');
+        const finAbierto = !!(chkAbierto && chkAbierto.checked);
+        const finFecha = finAbierto ? '' : document.getElementById('mesFinFechaInput').value;
         const finHora = document.getElementById('mesFinHoraInput').value || '23:59';
 
         if (isNaN(mesIdx) || isNaN(anio) || anio < 2000 || anio > 2100) { showError("Elegí un mes y un año válidos."); return; }
-        if (!inicioFecha || !finFecha) { showError("Completá la fecha de inicio y de fin de operaciones."); return; }
+        if (!inicioFecha) { showError("Completá la fecha de inicio de operaciones."); return; }
+        if (!finFecha && !finAbierto) { showError("Completá la fecha de fin de operaciones, o marcá «Todavía no sé la fecha de cierre»."); return; }
 
         const inicioTest = new Date(`${inicioFecha}T${inicioHora}:00`);
-        const finTest = new Date(`${finFecha}T${finHora}:59`);
+        const finTest = finAbierto ? finAbiertoHoy() : new Date(`${finFecha}T${finHora}:59`);
         if (isNaN(inicioTest.getTime()) || isNaN(finTest.getTime()) || finTest.getTime() < inicioTest.getTime()) {
             showError("El rango de fechas no es válido: el fin es anterior al inicio.");
             return;
@@ -6030,6 +6203,9 @@
         // Clave única por mes+año: si ya existe un guardado para ese mes/año, se actualiza en vez de duplicar.
         const idExistente = lista.find(m => m.mesIdx === mesIdx && m.anio === anio && m.id !== editandoId);
         const registro = { id: editandoId || (idExistente ? idExistente.id : ('m_' + Date.now())), mesIdx, anio, nombre, inicioFecha, inicioHora, finFecha, finHora };
+        if (finAbierto) registro.finAbierto = true;
+        // Si el corte que se está mirando es este mismo, se actualiza al toque (p. ej. al ponerle la fecha de cierre).
+        const eraActivo = filtroPeriodo && filtroPeriodo.corteDe && filtroPeriodo.corteDe.id === registro.id;
 
         const idx = lista.findIndex(m => m.id === registro.id);
         if (idx >= 0) lista[idx] = registro; else lista.push(registro);
@@ -6039,6 +6215,7 @@
         limpiarFormMeses();
         renderMesesGuardados();
         actualizarResumenMesesGuardados();
+        if (eraActivo && workbookData) aplicarRegistroCorte(registro); else actualizarInfoPeriodoUI();
     }
 
     function editarMesGuardado(id) {
@@ -6051,8 +6228,9 @@
         document.getElementById('mesAnioInput').value = registro.anio;
         document.getElementById('mesInicioFechaInput').value = registro.inicioFecha;
         document.getElementById('mesInicioHoraInput').value = registro.inicioHora;
-        document.getElementById('mesFinFechaInput').value = registro.finFecha;
-        document.getElementById('mesFinHoraInput').value = registro.finHora;
+        document.getElementById('mesFinFechaInput').value = registro.finFecha || '';
+        document.getElementById('mesFinHoraInput').value = registro.finHora || '23:59';
+        mgSetAbierto(corteEsAbierto(registro));
     }
 
     function eliminarMesGuardado(id) {
@@ -6068,22 +6246,10 @@
         const registro = lista.find(m => m.id === id);
         if (!registro) return;
 
-        filtroPeriodo.inicioFecha = registro.inicioFecha;
-        filtroPeriodo.inicioHora = registro.inicioHora;
-        filtroPeriodo.finFecha = registro.finFecha;
-        filtroPeriodo.finHora = registro.finHora;
-
-        // Sincroniza también la hoja seleccionada con el mes del corte que se está aplicando
-        // (si esa hoja existe en el archivo), para que el cierre de mes y los cálculos de la
-        // hoja activa (incluida la herramienta "Tiempo de Descanso") correspondan al mismo mes.
-        const sheetSelect = document.getElementById('sheetSelect');
-        if (sheetSelect && workbookData && typeof registro.mesIdx === 'number') {
-            const nombreHojaDelMes = workbookData.SheetNames.find(n => n.trim().toUpperCase() === MESES_VALIDOS[registro.mesIdx]);
-            if (nombreHojaDelMes) sheetSelect.value = nombreHojaDelMes;
-        }
-
+        // v4.28.0: la hoja se elige por mes Y año (antes, Enero 2027 saltaba a la hoja ENERO de 2026 y quedaba vacío);
+        // si la hoja del mes todavía no está, se usa la hoja donde empieza el corte (ver hojaParaMesGuardado).
         cerrarModal('mesesModal');
-        aplicarFiltroPeriodoYRefrescar();
+        aplicarRegistroCorte(registro);
     }
 
     function renderMesesGuardados() {
@@ -6111,7 +6277,7 @@
                 <td><b>${m.nombre}</b></td>
                 <td class="text-center">${m.anio || '-'}</td>
                 <td>${formatFechaPeriodoLabel(m.inicioFecha, m.inicioHora)}</td>
-                <td>${formatFechaPeriodoLabel(m.finFecha, m.finHora)}</td>
+                <td>${corteEsAbierto(m) ? '<span class="mg-tag-abierto">Abierto · provisorio</span>' : formatFechaPeriodoLabel(m.finFecha, m.finHora)}</td>
                 <td class="text-center">
                     <button type="button" class="btn-periodo-aplicar" style="flex:none; padding:6px 10px; font-size:0.75rem;" onclick="aplicarMesGuardado('${m.id}')">Aplicar</button>
                     <button type="button" class="btn-periodo-cancelar" style="flex:none; padding:6px 8px; font-size:0.75rem;" onclick="editarMesGuardado('${m.id}')"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button>
@@ -6511,7 +6677,7 @@
         // para el mes actualmente seleccionado. Los demás meses conservan su agregado normal.
         if (MESES_VALIDOS.includes(sheetName.trim().toUpperCase())) {
             processSheetForHistory(sheetName);
-            if (obtenerRangoPeriodo()) {
+            if (obtenerRangoPeriodo() && !corteAjenoActivo()) {
                 actualizarHistoricoMesActual(sheetName, agregados.registros);
             }
             populatePlateSelectors();
@@ -11486,9 +11652,10 @@
             function hojaAnterior(h) {
                 if (!h || typeof MESES_VALIDOS === 'undefined' || !window.workbookData && typeof workbookData === 'undefined') return null;
                 if (!workbookData) return null;
+                if (typeof corteAjenoNombre === 'function' && corteAjenoNombre(h)) return null;
                 return hojaVecina(h, -1);
             }
-            function mesTitulo(h) { var t = String(h || '').trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
+            function mesTitulo(h) { if (typeof corteAjenoNombre === 'function') { var aj = corteAjenoNombre(h); if (aj) return aj; } var t = String(h || '').trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); }
 
             // Datos del mes con los mismos criterios de Eficiencia (sin filtro de tipo de unidad).
             function datosMes() {
