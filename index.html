@@ -3489,6 +3489,65 @@
         .mg-tag-abierto { display: inline-block; background: #FEF0C7; color: #93370D; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
         #mesFinFechaInput:disabled, #mesFinHoraInput:disabled { opacity: .45; }
 </style>
+<style>
+        /* v4.30.0 — Ranking de carga, Carga por monte y KM/L por tipo */
+        .v30-kml2 { display: flex; align-items: center; gap: 10px; }
+        .v30-k { display: inline-flex; align-items: baseline; gap: 4px; color: var(--accent-color); font-weight: 700; }
+        .v30-k small { color: #7B8794; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+        .v30-dos { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+        .v30-dos small { color: #7B8794; font-weight: 600; font-size: 10px; margin-right: 4px; }
+        .v30-aviso { background: #FFF8EB; border: 1px solid #F5D79E; color: #8A5300; border-radius: 9px; padding: 6px 10px; font-size: 12px; margin: 0 0 8px; }
+        .v30-tipo { margin-bottom: 10px; }
+        .v30-tipo-hd { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #14181F; margin: 0 0 6px; }
+        .v30-chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .02em; }
+        .v30-chip.S { background: #E6F3F1; color: #0B5F59; } .v30-chip.T { background: #EEF0FB; color: #3949AB; }
+        .v30-barra-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12.5px; color: #4B5563; }
+        .v30-barra-ctl select, .v30-barra-ctl input[type=number], .v30-barra-ctl input[type=search] { padding: 6px 10px; border: 1px solid #DDE3E8; border-radius: 8px; font-size: 12.5px; background: #fff; }
+        .v30-barra-ctl input[type=number] { width: 64px; } .v30-barra-ctl input[type=search] { min-width: 220px; }
+        .v30-barra-ctl .nav-tabs { margin: 0 !important; }
+        .v30-chk { display: inline-flex; align-items: center; gap: 6px; }
+        .v30-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .v30-kpis > div { background: #fff; border: 1px solid #DDE3E8; border-radius: 10px; padding: 9px 12px; min-width: 0; }
+        .v30-kpis span { display: block; color: #7B8794; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+        .v30-kpis b { display: block; font-size: 19px; color: #14181F; font-variant-numeric: tabular-nums; }
+        .v30-kpis em { display: block; font-style: normal; color: #7B8794; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .v30-pos { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; background: #F1F3F5; color: #4B5563; }
+        .v30-pos.p1 { background: #FDE9A9; color: #7A5200; } .v30-pos.p2 { background: #E5E7EB; color: #374151; } .v30-pos.p3 { background: #F6D2B5; color: #7C3A0B; }
+        .v30-mat { display: block; color: #7B8794; font-size: 11px; }
+        .v30-big { font-size: 14px; } .v30-cel { display: none; } .v30-cm-c b { white-space: nowrap; }
+        .v30-pct { font-weight: 700; color: #0B5F59; font-variant-numeric: tabular-nums; } .v30-pct.exc { color: #B42318; } .v30-pct.bajo { color: #B54708; }
+        .v30-barra { display: block; height: 4px; background: #EEF1F4; border-radius: 4px; margin-top: 3px; min-width: 70px; } .v30-barra i { display: block; height: 100%; background: #14B8A6; border-radius: 4px; }
+        .v30-fuera td { color: #9AA4AF !important; } .v30-sep td { background: #F8FAFB !important; color: #7B8794 !important; font-size: 11.5px !important; font-weight: 600; }
+        .v30-cm { display: flex; flex-direction: column; gap: 8px; }
+        .v30-cm-f { border: 1px solid #DDE3E8; border-radius: 10px; background: #fff; overflow: hidden; }
+        .v30-cm-f.fuera { opacity: .7; }
+        .v30-cm-f summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(180px, 1.2fr) 1fr 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; }
+        .v30-cm-f summary::-webkit-details-marker { display: none; }
+        .v30-cm-m b { display: block; font-size: 13.5px; color: #14181F; } .v30-cm-m small { color: #7B8794; font-size: 11.5px; }
+        .v30-cm-c { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; } .v30-cm-c b { font-size: 16px; color: #14181F; font-variant-numeric: tabular-nums; }
+        .v30-cm-c small { flex-basis: 100%; color: #7B8794; font-size: 11px; } .v30-cm-c.vacio { color: #9AA4AF; font-size: 12px; }
+        .v30-ver { color: #0B5F59; font-size: 12px; font-weight: 600; white-space: nowrap; } .v30-cm-f[open] .v30-ver { color: #7B8794; }
+        .v30-det { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 12px; border-top: 1px solid #EEF1F4; }
+        .v30-det-hd { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: #4B5563; margin: 10px 0 6px; }
+        @media (max-width: 760px) {
+            .v30-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .v30-pc { display: none; } .v30-cel { display: block; font-size: 11px; }
+            .v30-tabla td.wrap { min-width: 0 !important; white-space: normal; } .v30-det .x-tabla td.wrap { min-width: 0 !important; }
+            .v30-tabla th, .v30-tabla td { padding: 6px 5px !important; font-size: 12px; }
+            .v30-cm-f summary { grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 10px 12px; }
+            .v30-cm-m { grid-column: 1 / -1; } .v30-ver { grid-column: 1 / -1; }
+            .v30-det { grid-template-columns: 1fr; padding: 0 10px 10px; }
+            .v30-barra-ctl input[type=search] { min-width: 0; flex: 1 1 100%; }
+            .v30-kml2 { flex-wrap: wrap; }
+        }
+        .v30-ind { padding: 12px 14px; margin-top: 12px; }
+        .v30-ind-hd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 10px; } .v30-ind-hd b { font-size: 14px; color: #0B5F59; }
+        .v30-ind-g { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 980px; }
+        .v30-ind td.v30-mas { color: #067647; font-weight: 600; } .v30-ind td.v30-menos { color: #B54708; font-weight: 600; }
+        .v30-ind .x-tabla td.wrap { min-width: 260px; } .v30-ind .x-tabla { width: 100%; }
+        @media (max-width: 760px) { .v30-ind .x-tabla td.wrap { min-width: 0; } }
+
+</style>
 </head>
 <body>
 <!-- PANTALLA DE ACCESO (LOGIN) -->
@@ -3565,7 +3624,7 @@
 <span class="btn-revisiones-km-count" id="btnRevisionesKmCount">0/0</span>
 </button>
 <button class="usr-chip" id="usrChip" onclick="abrirMiCuenta()" style="display:none;" title="Mi cuenta: cambiar contraseña o cerrar sesión" type="button"></button>
-<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.29.0 · Diseño D</span></div>
+<div class="sidebar-footer-note">Panel Estadístico Forestal<br/>Logística de transporte de madera<br/><div style="margin-top:8px;">Revisor: <b id="operadorActualLabel">Sin definir</b> <a href="#" onclick="cambiarOperador(); return false;" style="color: var(--secondary-light);">cambiar</a></div><span class="app-version-tag">Versión 4.30.0 · Diseño D</span></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebarMovil(false)"></div>
 <div class="main-area"><div class="container main-container"><div class="topbar">
@@ -12529,6 +12588,7 @@
                     r++;
                 });
                 r = lxFila(ws, r, ['TOTAL', `${g.n} viajes`, `Efic. ${xNf(g.efic, 1)} %`, `Prom. ${xSg(g.prom)} t/viaje`, g.ton, g.lim, g.dif, `${g.exc} exc.`, g.km, g.lt, g.kml, g.jor], colsC, { negrita: true, fondo: LX.osc, color: LX.blanco, borde: {}, alto: 26, colores: { 11: LX.menta } });
+                if (typeof liqIndicadoresExcel === 'function') r = liqIndicadoresExcel(ws, r, c, ultC);
                 // Firmas
                 r += 3;
                 [[2, 5, 'Firma del chofer'], [9, ultC, 'Firma del responsable']].forEach(([a, b, t]) => {
@@ -16008,6 +16068,304 @@ ${filas.map(f => `<tr class="un-fila" onclick="unIr('ficha','${xEsc(f.u.id)}')">
             exportarExcelGenerico = (nombre, hojas) => gen(nombre + '_' + m.replace(/[^A-Za-z0-9]+/g, '_'), hojas.map(h => ({ ...h, sub: h.sub + ' · Monte: ' + m })));
             try { return await exmExportarOriginal(); } finally { exportarExcelGenerico = gen; }
         };
+
+
+        /* =====================================================================
+           v4.30.0 — Ranking de carga (semis y tritrenes por separado), Carga por monte
+           (últimos 10 viajes de cada monte) y KM/L del chofer separado por tipo de unidad.
+           Semirremolques y tritrenes nunca se mezclan: cada uno con sus viajes, su promedio y su límite.
+           Las dos herramientas nuevas siguen la hoja y el corte de mes activos, igual que las demás.
+           ===================================================================== */
+        const v30N = (x, d) => (Number(x) || 0).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const v30Tipo = r => (r && r.esTritren) ? 'T' : 'S';
+        const V30_NOMBRE = { S: 'Semirremolques', T: 'Tritrenes' }, V30_UNO = { S: 'Semirremolque', T: 'Tritren' };
+        // KM/L con la misma regla del panel: solo suman los viajes que tienen KM y litros.
+        const v30Kml = l => kmlDe((l || []).map(r => ({ km: r.km, litros: r.litros })));
+        function v30Limite(r) { try { return limitePesoViaje({ origen: r.origen, esTritren: !!r.esTritren, matricula: r.matricula }, parametrosPesoSeguros()).limite || 0; } catch (e) { return r.esTritren ? LIMITE_PESO_TRITREN : LIMITE_PESO_SEMIRREMOLQUE; } }
+        function v30Periodo() {
+            const h = xHoja(); if (!h) return '';
+            const aj = typeof corteAjenoNombre === 'function' ? corteAjenoNombre(h.trim().toUpperCase()) : '';
+            const r = obtenerRangoPeriodo();
+            const nom = aj || (typeof nombreMesVisible === 'function' ? nombreMesVisible(h) + ' ' + anioDeHoja(h) : h);
+            return r ? `${nom} · corte ${xFechaLarga(r.inicio)} → ${corteEsAbierto(filtroPeriodo) ? 'hoy (abierto)' : xFechaLarga(r.fin)}` : `${nom} · mes completo`;
+        }
+
+        /* ---------- 1) KM/L del chofer separado por semi y tritren ---------- */
+        // Ventana del chofer (PC): la barra de totales muestra el KM/L de cada tipo cuando el chofer manejó los dos.
+        const v30TotalesOrig = calcularTotalesVerificados;
+        calcularTotalesVerificados = function () {
+            v30TotalesOrig.apply(this, arguments);
+            try {
+                const marc = document.querySelectorAll('#modalViajesBody .viaje-chk:checked'), todas = document.querySelectorAll('#modalViajesBody .viaje-chk');
+                const l = [...(marc.length ? marc : todas)].map(c => viajesModalRecords[+c.getAttribute('data-idx')]).filter(Boolean);
+                const el = document.getElementById('chkTotalRend'); if (!el) return;
+                const s = l.filter(r => !r.esTritren), t = l.filter(r => r.esTritren);
+                const lbl = el.parentElement;
+                if (s.length && t.length) {
+                    lbl.classList.add('v30-kml2');
+                    lbl.innerHTML = `KM/L: <span id="chkTotalRend" style="display:none"></span><span class="v30-k"><small>Semi</small>${v30N(v30Kml(s), 2)}</span><span class="v30-k"><small>Tritren</small>${v30N(v30Kml(t), 2)}</span>`;
+                } else {
+                    if (lbl.classList.contains('v30-kml2')) { lbl.classList.remove('v30-kml2'); lbl.innerHTML = 'Promedio: <span id="chkTotalRend" style="color:var(--accent-color);"></span>'; v30TotalesOrig.apply(this, arguments); }
+                }
+            } catch (e) { console.warn('KM/L por tipo:', e); }
+        };
+
+        // Resumen del chofer en el celular: un bloque por tipo de unidad cuando manejó los dos.
+        const v30ResumenOrig = vcResumenHtml;
+        vcResumenHtml = function (l) {
+            const s = l.filter(v => !v.r.esTritren), t = l.filter(v => v.r.esTritren);
+            if (!s.length || !t.length) return v30ResumenOrig(l);
+            const base = v30ResumenOrig(l), per = (base.match(/<p class="vc-per">[\s\S]*?<\/p>/) || [''])[0];
+            const bloque = (g, k) => {
+                const html = v30ResumenOrig(g).replace(/<p class="vc-per">[\s\S]*?<\/p>/, '');
+                return `<div class="v30-tipo"><div class="v30-tipo-hd"><span class="v30-chip ${k}">${V30_UNO[k]}</span>${g.length} ${g.length === 1 ? 'viaje' : 'viajes'}</div>${html}</div>`;
+            };
+            return per + `<p class="v30-aviso">Manejó semirremolque y tritren: cada uno con su KM/L y su carga.</p>` + bloque(s, 'S') + bloque(t, 'T');
+        };
+        // Barra de lo seleccionado en el celular.
+        const v30SincOrig = vcSincronizar;
+        vcSincronizar = function () {
+            v30SincOrig.apply(this, arguments);
+            const bar = document.getElementById('vcSelBar'); if (!bar || !bar.classList.contains('on')) return;
+            const l = [...document.querySelectorAll('#modalViajesBody .viaje-chk:checked')].map(c => viajesModalRecords[+c.getAttribute('data-idx')]).filter(Boolean);
+            const s = l.filter(r => !r.esTritren), t = l.filter(r => r.esTritren);
+            if (!s.length || !t.length) return;
+            const ton = l.reduce((a, r) => a + (Number(r.peso) || 0), 0);
+            bar.innerHTML = `<button class="q" onclick="vcQuitarSeleccion()">✕</button><span><b>${l.length}</b> viajes · <b>${vcN(ton, 1)}</b> t · semi <b>${vcN(v30Kml(s), 2)}</b> · tri <b>${vcN(v30Kml(t), 2)}</b> km/l</span><button onclick="exportarSeleccionExcel()">Exportar</button>`;
+        };
+
+        // Lista de Inicio: el chofer que manejó los dos tipos muestra un KM/L por tipo (y cada uno se compara con su tipo).
+        function v30MixtosPeriodo() {
+            const regs = xRegistrosPeriodo(), por = {}, ref = { S: [], T: [] };
+            regs.forEach(r => { const k = v30Tipo(r), c = por[r.chofer] || (por[r.chofer] = { S: [], T: [] }); c[k].push(r); ref[k].push(r); });
+            const out = {}, kS = v30Kml(ref.S), kT = v30Kml(ref.T);
+            Object.keys(por).forEach(c => { const x = por[c]; if (x.S.length && x.T.length) out[c] = { s: v30Kml(x.S), t: v30Kml(x.T), nS: x.S.length, nT: x.T.length, refS: kS, refT: kT }; });
+            return out;
+        }
+        const v30TablaOrig = renderTablaPrincipal;
+        renderTablaPrincipal = function () {
+            v30TablaOrig.apply(this, arguments);
+            try {
+                const mx = v30MixtosPeriodo(); if (!Object.keys(mx).length) return;
+                const bajo = m => (m.s > 0 && m.s < m.refS * 0.85) || (m.t > 0 && m.t < m.refT * 0.85);
+                const celda = m => `<span class="v30-dos"><span><small>S</small>${m.s.toFixed(2)}</span><span><small>T</small>${m.t.toFixed(2)}</span></span>`;
+                document.querySelectorAll('#dashboardBody tr').forEach(tr => {
+                    const b = tr.cells[0] && tr.cells[0].querySelector('b'); const m = b && mx[b.textContent]; if (!m) return;
+                    const tag = tr.cells[0].querySelector('span'); if (tag) tag.textContent = `· Semi ${m.nS} + Tritren ${m.nT}`;
+                    tr.cells[5].innerHTML = celda(m); tr.classList.toggle('rend-bajo', bajo(m));
+                });
+                document.querySelectorAll('#cardsViewContainer .driver-card').forEach(card => {
+                    const n = card.querySelector('.driver-card-name'), nom = n ? n.textContent.trim() : '', m = mx[nom]; if (!m) return;
+                    [...card.querySelectorAll('.driver-card-row')].forEach(row => { if (row.firstElementChild && row.firstElementChild.textContent === 'KM/L') row.lastElementChild.innerHTML = `Semi ${m.s.toFixed(2)} · Tri ${m.t.toFixed(2)}`; });
+                });
+            } catch (e) { console.warn('KM/L por tipo en Inicio:', e); }
+        };
+
+        /* ---------- 2) Ranking de carga: promedio de TON por viaje, semis y tritrenes por separado ---------- */
+        let rcTipo = 'S', rcOrden = 'prom';
+        function rcMinVal() { const i = document.getElementById('rcMinV'); let mv = parseInt(i && i.value, 10); if (!(mv > 0)) { try { mv = efParametros().minV; } catch (e) { mv = 3; } } return Math.max(1, mv || 1); }
+        function rcDatos(k) {
+            const regs = xRegistrosPeriodo().filter(r => v30Tipo(r) === k), por = {};
+            regs.forEach(r => {
+                const c = por[r.chofer] || (por[r.chofer] = { chofer: r.chofer, n: 0, ton: 0, lim: 0, exc: 0, max: 0, mats: new Set() });
+                const lim = v30Limite(r); c.n++; c.ton += r.peso; c.lim += lim; if (lim && r.peso > lim) c.exc++; if (r.peso > c.max) c.max = r.peso;
+                if (r.matricula) c.mats.add(r.matricula);
+            });
+            const filas = Object.values(por).map(c => ({ ...c, prom: c.ton / c.n, limP: c.lim / c.n, pct: c.lim ? c.ton / c.lim * 100 : 0 }));
+            const minV = rcMinVal();
+            const ord = (a, b) => rcOrden === 'pct' ? b.pct - a.pct || b.prom - a.prom : b.prom - a.prom || b.n - a.n;
+            const ent = filas.filter(f => f.n >= minV).sort(ord), fuera = filas.filter(f => f.n < minV).sort(ord);
+            const tot = regs.reduce((a, r) => a + r.peso, 0), lim = regs.reduce((a, r) => a + v30Limite(r), 0);
+            return { ent, fuera, n: regs.length, prom: regs.length ? tot / regs.length : 0, pct: lim ? tot / lim * 100 : 0, minV };
+        }
+        function rcRender() {
+            const cuerpo = document.getElementById('rcCuerpo');
+            if (!workbookData) { cuerpo.innerHTML = '<div class="x-info">Cargá la planilla para ver el ranking de carga.</div>'; return; }
+            document.querySelectorAll('#rcTabs .tab-button').forEach(b => b.classList.toggle('active', b.getAttribute('data-v') === rcTipo));
+            document.getElementById('rcPer').textContent = v30Periodo();
+            const d = rcDatos(rcTipo), lider = d.ent[0];
+            const fila = (f, i) => `<tr class="${i === null ? 'v30-fuera' : ''}">
+                <td class="text-center">${i === null ? '–' : `<span class="v30-pos p${i + 1}">${i + 1}</span>`}</td>
+                <td class="wrap"><b>${xEsc(f.chofer)}</b><small class="v30-mat">${xEsc([...f.mats].join(', '))}</small></td>
+                <td class="text-right">${f.n}</td><td class="text-right v30-pc">${v30N(f.ton, 1)}</td>
+                <td class="text-right"><b class="v30-big">${v30N(f.prom, 2)}</b><small class="v30-cel v30-pct ${f.pct > 100 ? 'exc' : f.pct < 95 ? 'bajo' : ''}">${v30N(f.pct, 1)}%</small></td><td class="text-right v30-pc">${v30N(f.limP, 1)}</td>
+                <td class="text-right v30-pc"><span class="v30-pct ${f.pct > 100 ? 'exc' : f.pct < 95 ? 'bajo' : ''}">${v30N(f.pct, 1)}%</span><span class="v30-barra"><i style="width:${Math.min(100, f.pct)}%"></i></span></td>
+                <td class="text-right ${f.exc ? 'x-red' : ''}">${f.exc || '-'}</td></tr>`;
+            cuerpo.innerHTML = !d.n ? `<div class="x-info">No hay viajes de ${V30_NOMBRE[rcTipo].toLowerCase()} en el período elegido.</div>` : `
+<div class="v30-kpis"><div><span>Viajes</span><b>${d.n}</b></div><div><span>Promedio de la flota</span><b>${v30N(d.prom, 2)} t</b><em>${v30N(d.pct, 1)}% del límite</em></div>
+<div><span>Mejor promedio</span><b>${lider ? v30N(lider.prom, 2) + ' t' : '-'}</b><em>${lider ? xEsc(lider.chofer) : ''}</em></div><div><span>Choferes</span><b>${d.ent.length + d.fuera.length}</b><em>${d.fuera.length ? d.fuera.length + ' con menos de ' + d.minV + ' viajes' : 'todos entran'}</em></div></div>
+<div class="x-tabla-wrap"><table class="modal-table x-tabla v30-tabla"><thead><tr><th class="text-center">#</th><th>Chofer</th><th class="text-right">Viajes</th><th class="text-right v30-pc">TON total</th><th class="text-right">Prom. TON</th><th class="text-right v30-pc">Límite prom.</th><th class="text-right v30-pc">% del límite</th><th class="text-right">Exceso</th></tr></thead>
+<tbody>${d.ent.map(fila).join('')}${d.fuera.length ? `<tr class="v30-sep"><td colspan="8">Con menos de ${d.minV} viajes (no entran en el ranking)</td></tr>` + d.fuera.map(f => fila(f, null)).join('') : ''}</tbody></table></div>
+<p class="x-sub" style="margin-top:8px">Promedio = TON descargadas ÷ viajes del chofer en ${rcTipo === 'S' ? 'semirremolque' : 'tritren'}. Si el chofer manejó también ${rcTipo === 'S' ? 'tritren' : 'semirremolque'}, esos viajes van en el otro ranking. El límite sale de Eficiencia${rcTipo === 'S' ? ' (los montes especiales cuentan con su límite)' : ''}.</p>`;
+        }
+        async function rcExportar() {
+            const hojas = ['S', 'T'].map(k => { const d = rcDatos(k), l = d.ent.concat(d.fuera);
+                return { nombre: V30_NOMBRE[k], titulo: `Ranking de carga — ${V30_NOMBRE[k]}`, sub: v30Periodo(),
+                    cols: [{ h: 'Pos.', a: 'c', w: 6 }, { h: 'Chofer', a: 'l', w: 24 }, { h: 'Viajes', a: 'r', d: 0, w: 8 }, { h: 'TON total', a: 'r', d: 2, w: 12 }, { h: 'Prom. TON', a: 'r', d: 2, w: 11 }, { h: 'Límite prom.', a: 'r', d: 2, w: 12 }, { h: '% del límite', a: 'r', d: 1, w: 12 }, { h: 'Con exceso', a: 'r', d: 0, w: 11 }],
+                    filas: l.map((f, i) => [i < d.ent.length ? i + 1 : '-', f.chofer, f.n, f.ton, f.prom, f.limP, f.pct, f.exc]), pie: [['FLOTA', `${l.length} choferes`, d.n, null, d.prom, null, d.pct, null]] }; });
+            await exportarExcelGenerico('ranking_carga', hojas);
+        }
+
+        /* ---------- 3) Carga por monte: promedio de los últimos 10 viajes de cada monte, por tipo ---------- */
+        const CM_N = 10;
+        function cmDatos() {
+            const h = xHoja(); if (!h) return null;
+            const per = xRegistrosPeriodo(), rango = obtenerRangoPeriodo();
+            // Fin del período: el cierre del corte, o el último viaje de la hoja. Los 10 viajes se buscan hacia atrás
+            // desde ahí en todo el libro, así un monte con pocos viajes en el mes completa sus 10 con el mes anterior.
+            let fin = rango ? rango.fin.getTime() : Math.max(0, ...per.map(r => r.fechaDescarga ? r.fechaDescarga.getTime() : 0));
+            const todos = xRegistrosLibro().filter(r => r.peso > 0 && r.fechaDescarga && r.fechaDescarga.getTime() <= fin);
+            const enPer = new Set(per.map(r => xLimpio(r.origen) || 'Sin monte')), g = {};
+            todos.forEach(r => { const m = xLimpio(r.origen) || 'Sin monte', x = g[m] || (g[m] = { monte: m, S: [], T: [] }); x[v30Tipo(r)].push(r); });
+            const res = k => l => { const u = l.sort((a, b) => b.fechaDescarga - a.fechaDescarga).slice(0, CM_N); if (!u.length) return null;
+                const ton = u.reduce((a, r) => a + r.peso, 0), lim = u.reduce((a, r) => a + v30Limite(r), 0);
+                return { u, prom: ton / u.length, min: Math.min(...u.map(r => r.peso)), max: Math.max(...u.map(r => r.peso)), lim: lim / u.length, pct: lim ? ton / lim * 100 : 0, ult: u[0].fechaDescarga, exc: u.filter(r => r.peso > v30Limite(r)).length }; };
+            const montes = Object.values(g).map(x => ({ monte: x.monte, enPer: enPer.has(x.monte), S: res('S')(x.S), T: res('T')(x.T) }))
+                .sort((a, b) => (b.enPer - a.enPer) || Math.max(b.S ? +b.S.ult : 0, b.T ? +b.T.ult : 0) - Math.max(a.S ? +a.S.ult : 0, a.T ? +a.T.ult : 0));
+            return { montes, fin };
+        }
+        let cmFiltro = '';
+        function cmRender() {
+            const cuerpo = document.getElementById('cmCuerpo');
+            if (!workbookData) { cuerpo.innerHTML = '<div class="x-info">Cargá la planilla para ver la carga por monte.</div>'; return; }
+            document.getElementById('cmPer').textContent = v30Periodo();
+            const d = cmDatos(), todos = document.getElementById('cmTodos').checked, q = cmFiltro.trim().toUpperCase();
+            let l = d.montes.filter(m => (todos || m.enPer) && (!q || m.monte.toUpperCase().includes(q)));
+            const f = dt => dt ? `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}` : '';
+            const celda = (x, k) => !x ? `<div class="v30-cm-c vacio"><span class="v30-chip ${k}">${k === 'S' ? 'Semi' : 'Tritren'}</span>sin viajes</div>` :
+                `<div class="v30-cm-c"><span class="v30-chip ${k}">${k === 'S' ? 'Semi' : 'Tritren'}</span><b>${v30N(x.prom, 2)} t</b><span class="v30-pct ${x.pct > 100 ? 'exc' : x.pct < 95 ? 'bajo' : ''}">${v30N(x.pct, 1)}%</span>
+                 <small>${x.u.length < CM_N ? `solo ${x.u.length} ${x.u.length === 1 ? 'viaje' : 'viajes'}` : `últimos ${CM_N}`} · ${v30N(x.min, 1)}–${v30N(x.max, 1)} t · límite ${v30N(x.lim, 0)}${x.exc ? ` · <span class="x-red">${x.exc} con exceso</span>` : ''}</small></div>`;
+            const det = x => !x ? '' : x.u.map(r => `<tr><td>${xEsc(r.viajeNum ?? '')}</td><td>${f(r.fechaDescarga)}</td><td class="wrap">${xEsc(r.chofer)}</td><td class="v30-pc">${xEsc(r.matricula)}</td><td class="text-right ${r.peso > v30Limite(r) ? 'x-red' : ''}">${v30N(r.peso, 2)}</td></tr>`).join('');
+            const tab = (x, k) => !x ? '' : `<div><div class="v30-det-hd"><span class="v30-chip ${k}">${k === 'S' ? 'Semi' : 'Tritren'}</span>${x.u.length} viajes usados</div><table class="modal-table x-tabla"><thead><tr><th>Nº</th><th>Desc.</th><th>Chofer</th><th class="v30-pc">Matrícula</th><th class="text-right">TON</th></tr></thead><tbody>${det(x)}</tbody></table></div>`;
+            cuerpo.innerHTML = !l.length ? '<div class="x-info">No hay montes con viajes en el período elegido.</div>' :
+                `<div class="v30-cm">${l.map(m => `<details class="v30-cm-f${m.enPer ? '' : ' fuera'}"><summary><span class="v30-cm-m"><b>${xEsc(m.monte)}</b><small>último viaje ${f(new Date(Math.max(m.S ? +m.S.ult : 0, m.T ? +m.T.ult : 0)))}${m.enPer ? '' : ' · sin viajes en el período'}</small></span>${celda(m.S, 'S')}${celda(m.T, 'T')}<span class="v30-ver">Ver viajes</span></summary><div class="v30-det">${tab(m.S, 'S')}${tab(m.T, 'T')}</div></details>`).join('')}</div>
+                <p class="x-sub" style="margin-top:8px">Cada monte usa sus ${CM_N} viajes más recientes de semirremolque y sus ${CM_N} de tritren, hasta el cierre del período elegido. Si en el mes tuvo menos de ${CM_N}, se completan con los viajes anteriores a ese mes.</p>`;
+        }
+        async function cmExportar() {
+            const d = cmDatos(); if (!d) return;
+            const fila = (m, k) => { const x = m[k]; return x ? [m.monte, k === 'S' ? 'Semirremolque' : 'Tritren', x.u.length, x.prom, x.min, x.max, x.lim, x.pct, x.exc] : null; };
+            await exportarExcelGenerico('carga_por_monte', [{ nombre: 'Carga por monte', titulo: `Carga por monte — últimos ${CM_N} viajes`, sub: v30Periodo(),
+                cols: [{ h: 'Monte', a: 'l', w: 26 }, { h: 'Unidad', a: 'l', w: 15 }, { h: 'Viajes usados', a: 'r', d: 0, w: 12 }, { h: 'Prom. TON', a: 'r', d: 2, w: 11 }, { h: 'Mín.', a: 'r', d: 2, w: 9 }, { h: 'Máx.', a: 'r', d: 2, w: 9 }, { h: 'Límite', a: 'r', d: 1, w: 9 }, { h: '% del límite', a: 'r', d: 1, w: 12 }, { h: 'Con exceso', a: 'r', d: 0, w: 11 }],
+                filas: d.montes.flatMap(m => [fila(m, 'S'), fila(m, 'T')].filter(Boolean)), pie: [] }]);
+        }
+
+        /* ---------- Pantallas, menú, acceso rápido y permisos ---------- */
+        (function () {
+            const icRank = '<svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9"></rect><rect x="10" y="7" width="4" height="14"></rect><rect x="17" y="3" width="4" height="18"></rect></svg>';
+            const icMonte = '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2 4 14h5l-3 6h12l-3-6h5z"></path><line x1="12" y1="20" x2="12" y2="23"></line></svg>';
+            const tri = document.getElementById('navRankingTri');
+            tri.insertAdjacentHTML('afterend', `<button class="side-nav-item" id="navRankingCarga" onclick="mostrarPantalla('rankingCarga')"><span class="ic">${icRank}</span>Ranking de Carga</button><button class="side-nav-item" id="navCargaMonte" onclick="mostrarPantalla('cargaMonte')"><span class="ic">${icMonte}</span>Carga por Monte</button>`);
+            const ina = document.getElementById('inactividadModal');
+            ina.insertAdjacentHTML('beforebegin', `
+<div class="modal screen-mode" id="rankingCargaModal"><div class="modal-content x-wide"><span class="close" onclick="cerrarModal('rankingCargaModal')">×</span>
+<div class="x-top"><div><h2>${icRank} Ranking de Carga</h2><p class="x-sub">Quién carga más en promedio por viaje. Semirremolques y tritrenes van por separado, cada uno con sus viajes y su límite. Sigue la hoja y el corte de Inicio.</p></div>
+<div class="x-acciones"><button class="btn-export" onclick="rcExportar()" type="button">⬇ Exportar Excel</button></div></div>
+<div class="v30-barra-ctl"><div class="nav-tabs" id="rcTabs"><button class="tab-button" data-v="S" onclick="rcTipo='S'; rcRender();" type="button">Semirremolques</button><button class="tab-button" data-v="T" onclick="rcTipo='T'; rcRender();" type="button">Tritrenes</button></div>
+<label>Ordenar por <select id="rcOrden" onchange="rcOrden=this.value; rcRender();"><option value="prom">Promedio de TON</option><option value="pct">% del límite</option></select></label>
+<label>Mín. viajes <input id="rcMinV" type="number" min="1" max="99" onchange="rcRender()"/></label><span class="x-mut" id="rcPer"></span></div>
+<div id="rcCuerpo"></div></div></div>
+<div class="modal screen-mode" id="cargaMonteModal"><div class="modal-content x-wide"><span class="close" onclick="cerrarModal('cargaMonteModal')">×</span>
+<div class="x-top"><div><h2>${icMonte} Carga por Monte</h2><p class="x-sub">Promedio de carga de cada monte con sus últimos ${CM_N} viajes, semirremolques y tritrenes por separado. Tocá un monte para ver los viajes que entran en el promedio.</p></div>
+<div class="x-acciones"><button class="btn-export" onclick="cmExportar()" type="button">⬇ Exportar Excel</button></div></div>
+<div class="v30-barra-ctl"><input id="cmBuscar" placeholder="Buscar monte…" oninput="cmFiltro=this.value; cmRender();" type="search"/><label class="v30-chk"><input id="cmTodos" type="checkbox" onchange="cmRender()"/> Mostrar también montes sin viajes en el período</label><span class="x-mut" id="cmPer"></span></div>
+<div id="cmCuerpo"></div></div></div>`);
+            PANTALLA_IDS.push('rankingCargaModal', 'cargaMonteModal');
+            NAV_BTN_IDS.rankingCarga = 'navRankingCarga'; NAV_BTN_IDS.cargaMonte = 'navCargaMonte';
+            CMDK_ITEMS.push({ label: 'Ranking de Carga', ic: icRank, grupo: 'Herramientas', accion: () => mostrarPantalla('rankingCarga') },
+                            { label: 'Carga por Monte', ic: icMonte, grupo: 'Herramientas', accion: () => mostrarPantalla('cargaMonte') });
+            const abrir = { rankingCarga: () => { const i = document.getElementById('rcMinV'); if (!i.value) i.value = rcMinVal(); rcRender(); },
+                            cargaMonte: cmRender };
+            const orig = window.mostrarPantalla;
+            window.mostrarPantalla = function (nombre) {
+                if (abrir[nombre]) {
+                    if (typeof usrPuedeVer === 'function' && !usrPuedeVer(nombre)) return orig.apply(this, arguments);
+                    ocultarTodasLasPantallas(); actualizarVisibilidadPanelDashboard(false); marcarNavActivo(nombre);
+                    document.getElementById(nombre + 'Modal').style.display = 'block'; abrir[nombre](); return;
+                }
+                return orig.apply(this, arguments);
+            };
+            const ps = window.processSheet;
+            window.processSheet = function () { const r = ps.apply(this, arguments); setTimeout(() => { try {
+                if (document.getElementById('rankingCargaModal').style.display === 'block') rcRender();
+                if (document.getElementById('cargaMonteModal').style.display === 'block') cmRender(); } catch (e) {} }, 90); return r; };
+        })();
+
+        /* ---------- 4) Liquidación: indicadores del período al final (pantalla y Excel) ---------- */
+        // Por tipo de unidad (si el chofer manejó semis y tritrenes, cada uno por separado), comparado con la flota del mismo tipo.
+        function liqIndicadores(chofer) {
+            const regs = xRegistrosPeriodo(), out = [];
+            ['S', 'T'].forEach(k => {
+                const g = regs.filter(r => v30Tipo(r) === k), mios = g.filter(r => r.chofer === chofer); if (!mios.length) return;
+                const ag = l => { const ton = l.reduce((a, r) => a + r.peso, 0), lim = l.reduce((a, r) => a + v30Limite(r), 0);
+                    return { n: l.length, ton, lim, prom: l.length ? ton / l.length : 0, efic: lim ? ton / lim * 100 : 0, dif: ton - lim, difProm: l.length ? (ton - lim) / l.length : 0, kml: v30Kml(l) }; };
+                const yo = ag(mios), fl = ag(g);
+                // Posición en el Ranking de Carga (mismo orden y mínimo de viajes que la herramienta).
+                const rc = rcDatos(k), iC = rc.ent.findIndex(f => f.chofer === chofer);
+                const posCarga = iC >= 0 ? { pos: iC + 1, de: rc.ent.length } : { fuera: true, min: rc.minV };
+                // Posición en el ranking de KM/L de su categoría (mismo cálculo que Ranking Semirremolques / Tritrenes).
+                let minCalif = 3; try { minCalif = cargarConfigPanel().minCalif; } catch (e) {}
+                const pk = {}; obtenerRegistrosPeriodoActual(xHoja()).filter(r => v30Tipo(r) === k).forEach(r => { const x = pk[r.chofer] = pk[r.chofer] || { n: 0, kc: 0, lc: 0 }; x.n++; x.kc += kmPar(r); x.lc += ltPar(r); });
+                const rk = Object.keys(pk).filter(c => pk[c].n >= minCalif && pk[c].lc > 0).map(c => ({ c, v: pk[c].kc / pk[c].lc })).sort((a, b) => b.v - a.v);
+                const iK = rk.findIndex(x => x.c === chofer);
+                const posKml = iK >= 0 ? { pos: iK + 1, de: rk.length } : { fuera: true, min: minCalif };
+                out.push({ k, yo, fl, posCarga, posKml, difGeneral: (yo.prom - fl.prom) * yo.n });
+            });
+            return out;
+        }
+        const liqPos = p => p.fuera ? `sin posición (menos de ${p.min} viajes)` : `${p.pos}° de ${p.de}`;
+        function liqFilasIndicadores(x) {
+            const sg = (v, d) => (v > 0 ? '+' : '') + v30N(v, d);
+            return [
+                ['Eficiencia de carga', v30N(x.yo.efic, 1) + ' %', v30N(x.fl.efic, 1) + ' %', sg(x.yo.efic - x.fl.efic, 1) + ' puntos', x.yo.efic - x.fl.efic],
+                ['Promedio de carga por viaje', v30N(x.yo.prom, 2) + ' t', v30N(x.fl.prom, 2) + ' t', sg(x.yo.prom - x.fl.prom, 2) + ' t por viaje', x.yo.prom - x.fl.prom],
+                ['Posición en el ranking de carga', liqPos(x.posCarga), '', 'Ranking de Carga · ' + V30_NOMBRE[x.k].toLowerCase(), null],
+                ['Promedio de combustible', v30N(x.yo.kml, 2) + ' km/l', v30N(x.fl.kml, 2) + ' km/l', sg(x.yo.kml - x.fl.kml, 2) + ' km/l', x.yo.kml - x.fl.kml],
+                ['Posición en el ranking de KM/L', liqPos(x.posKml), '', 'Ranking ' + V30_NOMBRE[x.k], null],
+                [x.yo.difProm < 0 ? 'Faltante promedio por carga' : 'Exceso promedio por carga', sg(x.yo.difProm, 2) + ' t', sg(x.fl.difProm, 2) + ' t', sg(x.yo.difProm - x.fl.difProm, 2) + ' t contra la flota', x.yo.difProm - x.fl.difProm],
+                ['Diferencia total de carga con el límite', sg(x.yo.dif, 2) + ' t', '', `suma de los ${x.yo.n} viajes contra su límite`, null],
+                ['Diferencia total con el promedio general', sg(x.difGeneral, 2) + ' t', '', `(su promedio − el de la flota) × ${x.yo.n} viajes`, x.difGeneral]
+            ];
+        }
+        const liqDetalleOrig = liqRenderDetalle;
+        liqRenderDetalle = function () {
+            liqDetalleOrig.apply(this, arguments);
+            try {
+                const det = document.getElementById('liqDetalle'); if (!det || !liqActual) return;
+                const ind = liqIndicadores(liqActual); if (!ind.length) return;
+                const col = v => v == null ? '' : v > 0.0001 ? 'v30-mas' : v < -0.0001 ? 'v30-menos' : '';
+                det.insertAdjacentHTML('beforeend', `<div class="x-card v30-ind"><div class="v30-ind-hd"><b>Indicadores del período</b><span class="x-mut">${ind.length > 1 ? 'Manejó semirremolque y tritren: cada uno por separado, comparado con la flota de su tipo' : 'Comparado con la flota de ' + V30_NOMBRE[ind[0].k].toLowerCase()}</span></div>
+<div class="v30-ind-g${ind.length > 1 ? ' dos' : ''}">${ind.map(x => `<div class="v30-ind-b"><div class="v30-tipo-hd"><span class="v30-chip ${x.k}">${V30_UNO[x.k]}</span>${x.yo.n} ${x.yo.n === 1 ? 'viaje' : 'viajes'}</div>
+<table class="modal-table x-tabla"><thead><tr><th>Indicador</th><th class="text-right">Chofer</th><th class="text-right">Flota</th><th class="v30-pc">Comparación</th></tr></thead><tbody>
+${liqFilasIndicadores(x).map(f => `<tr><td class="wrap">${f[0]}</td><td class="text-right"><b>${f[1]}</b></td><td class="text-right x-mut">${f[2] || '—'}</td><td class="v30-pc ${col(f[4])}">${f[3]}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div></div>`);
+            } catch (e) { console.warn('Indicadores de la liquidación:', e); }
+        };
+        // Excel: el mismo bloque, abajo del TOTAL de la hoja de cada chofer (antes de las firmas).
+        function liqIndicadoresExcel(ws, r, c, ultC) {
+            try {
+                const ind = liqIndicadores(c.chofer); if (!ind.length) return r;
+                r += 2; r = lxSeccion(ws, r, 'Indicadores del período', ultC, ind.length > 1 ? 'Semirremolque y tritren por separado, comparados con la flota de su tipo' : 'Comparado con la flota de ' + V30_NOMBRE[ind[0].k].toLowerCase());
+                const tramos = [[2, 5], [6, 7], [8, 9], [10, ultC]];
+                const fila = (vals, o) => {
+                    tramos.forEach(([a, b], i) => {
+                        for (let cc = a; cc <= b; cc++) { const cell = ws.getRow(r).getCell(cc); if (o.fondo) cell.fill = lxFill(o.fondo); cell.border = o.borde || lxLinea; }
+                        if (b > a) ws.mergeCells(r, a, r, b);
+                        const cell = ws.getRow(r).getCell(a); cell.value = vals[i];
+                        cell.font = lxFont({ bold: !!o.negrita || (i === 1 && !o.cab), size: o.cab ? 9.5 : 10, color: { argb: o.color || (o.colores && o.colores[i]) || (i === 2 ? LX.gris : LX.texto) } });
+                        cell.alignment = { horizontal: (i === 1 || i === 2) ? 'right' : 'left', vertical: 'middle', indent: (i === 1 || i === 2) ? 0 : 1, wrapText: true };
+                    });
+                    ws.getRow(r).height = o.alto || 20; r++;
+                };
+                ind.forEach(x => {
+                    fila([`${V30_UNO[x.k]} · ${x.yo.n} ${x.yo.n === 1 ? 'viaje' : 'viajes'}`, '', '', ''], { fondo: LX.accSuave, color: LX.accTexto, negrita: true, alto: 22, borde: {} });
+                    fila(['Indicador', 'Chofer', 'Flota', 'Comparación'], { fondo: LX.acc, color: LX.blanco, cab: true, negrita: true, borde: {} });
+                    liqFilasIndicadores(x).forEach((f, i) => fila(f.slice(0, 4), { fondo: i % 2 ? LX.zebra : null, colores: { 3: f[4] == null ? LX.gris : (f[4] > 0.0001 ? LX.verde : f[4] < -0.0001 ? LX.amb : LX.gris) } }));
+                    r++;
+                });
+                const n = ws.getRow(r).getCell(2); n.value = 'Flota = todos los viajes del mismo tipo de unidad en el período. Las posiciones usan el mismo orden y mínimo de viajes que el Ranking de Carga y el ranking de KM/L de cada categoría.';
+                n.font = lxFont({ size: 9, italic: true, color: { argb: LX.gris } });
+                return r;
+            } catch (e) { console.warn('Indicadores en el Excel:', e); return r; }
+        }
 
 </script>
 </body>
